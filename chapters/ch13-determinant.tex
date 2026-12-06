@@ -1,0 +1,359 @@
+\chapter{دترمینان}
+\label{ch:determinant}
+
+\term{دترمینان}{Determinant} یک عدد است که به هر ماتریس مربعی نسبت داده می‌شود و می‌گوید تبدیل $\vx\mapsto A\vx$ حجم را چند برابر می‌کند. در این فصل اول از هندسه شروع می‌کنیم، بعد با فرم‌های چندخطیِ متناوب دترمینان را دقیق تعریف می‌کنیم و در آخر ویژگی‌ها، بسط همسازه‌ای، قاعده‌ی کرامر و فرمول وارون را می‌بینیم.
+
+\section{مقدمه: دترمینان به‌عنوان حجم}
+
+برای ماتریس $2\times2$ داریم $\det(A)=a_{11}a_{22}-a_{12}a_{21}$. قدرمطلق دترمینان می‌گوید $A$ به‌عنوان تبدیل خطی \enterm{Linear Transformation} فضا را چقدر «باز» می‌کند: مربع واحد با اضلاع $\ve_1,\ve_2$ به متوازی‌الاضلاعی با اضلاع $A\ve_1,A\ve_2$ (ستون‌های $A$) می‌رود و مساحت آن $\abs{\det A}$ است.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,>=Latex]
+  \draw[->, gray] (-0.3,0)--(2.2,0) node[below] {\small $x$};
+  \draw[->, gray] (0,-0.3)--(0,2.2) node[left] {\small $y$};
+  \fill[primary!15] (0,0) rectangle (1,1);
+  \draw[->, very thick, primary] (0,0)--(1,0) node[below] {$\ve_1$};
+  \draw[->, very thick, primary] (0,0)--(0,1) node[left] {$\ve_2$};
+  \draw[->, thick] (2.7,1)--(4.1,1) node[midway, above] {$A$};
+  \begin{scope}[xshift=5cm]
+  \draw[->, gray] (-0.3,0)--(3.6,0) node[below] {\small $x$};
+  \draw[->, gray] (0,-0.3)--(0,2.2) node[left] {\small $y$};
+  \fill[excolor!18] (0,0)--(2.2,0.5)--(2.7,1.9)--(0.5,1.4)--cycle;
+  \draw[->, very thick, excolor] (0,0)--(2.2,0.5) node[below right] {$A\ve_1$};
+  \draw[->, very thick, excolor] (0,0)--(0.5,1.4) node[left] {$A\ve_2$};
+  \node at (1.35,0.95) {\small $\abs{\det A}$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+حجم \emph{علامت‌دار} \enterm{Signed Volume} $V(\va_1,\dots,\va_n)$ متوازی‌السطوح \enterm{Parallelepiped} با یال‌های $\va_1,\dots,\va_n$ این ویژگی‌ها را دارد:
+\begin{enumerate}
+  \item اگر یک یال در $\lambda$ ضرب شود، حجم $\lambda$ برابر می‌شود؛ مثلاً $V(2\va_1,\va_2)=2V(\va_1,\va_2)$.
+  \item اگر به یال $i$ام بردار $\vw$ اضافه شود، حجم برابر مجموع حجم‌ها با یال $\va_i$ و با یال $\vw$ است.
+  \item با جابه‌جا کردن دو یال، علامت حجم عوض می‌شود: $V(\va_1,\va_2)=-V(\va_2,\va_1)$. اگر دو یال هم‌راستا باشند حجم صفر است.
+  \item حجم مکعب واحد $\{\ve_1,\dots,\ve_n\}$ برابر ۱ است.
+\end{enumerate}
+یعنی حجم تابعی $V\times\dots\times V\to\R$ است که در هر ورودی خطی و نسبت به جابه‌جایی «متناوب» است. بخش‌های بعد همین ایده را دقیق می‌کنند. مثلاً دوران \enterm{Rotation} $R_\theta$ حجم را عوض نمی‌کند: $\det R_\theta=\cos^2\theta+\sin^2\theta=1$.
+
+\section{فرم دوخطی متناوب}
+
+مجموعه‌ی فرم‌های دوخطی \enterm{Bilinear Forms} روی $V$ را $V^{(2)}$ می‌نامیم (فصل ۸).
+
+\begin{definition}[فرم دوخطی متناوب و متقارن]
+$\alpha\in V^{(2)}$ \term{متناوب}{Alternating} است اگر برای هر $\vv\in V$، $\alpha(\vv,\vv)=0$. مجموعه‌ی فرم‌های متناوب را $V^{(2)}_{\mathrm{alt}}$ و فرم‌های متقارن ($\alpha(\vu,\vw)=\alpha(\vw,\vu)$) را $V^{(2)}_{\mathrm{sym}}$ می‌نامیم.
+\end{definition}
+
+مثلاً برای فرم‌های خطی $\varphi,\tau\in V^*$، فرم $\alpha(\vu,\vw)=\varphi(\vu)\tau(\vw)-\varphi(\vw)\tau(\vu)$ دوخطی و متناوب است، چون $\alpha(\vv,\vv)=\varphi(\vv)\tau(\vv)-\varphi(\vv)\tau(\vv)=0$.
+
+\begin{theorem}\label{thm:alt-antisym}
+فرم دوخطی $\alpha$ متناوب است اگر و تنها اگر برای هر $\vu,\vw$: $\alpha(\vu,\vw)=-\alpha(\vw,\vu)$.
+\end{theorem}
+\begin{proof}
+اگر $\alpha$ متناوب باشد، با دوخطی بودن
+$0=\alpha(\vu+\vw,\vu+\vw)=\alpha(\vu,\vu)+\alpha(\vu,\vw)+\alpha(\vw,\vu)+\alpha(\vw,\vw)=\alpha(\vu,\vw)+\alpha(\vw,\vu)$.
+برعکس، با $\vu=\vw=\vv$ داریم $\alpha(\vv,\vv)=-\alpha(\vv,\vv)$؛ پس $2\alpha(\vv,\vv)=0$ و $\alpha(\vv,\vv)=0$ (روی $\R$ یا $\C$).
+\end{proof}
+
+\begin{theorem}\label{thm:sym-alt-sum}
+$V^{(2)}_{\mathrm{sym}}$ و $V^{(2)}_{\mathrm{alt}}$ زیرفضاهای $V^{(2)}$ هستند و $V^{(2)}=V^{(2)}_{\mathrm{sym}}\oplus V^{(2)}_{\mathrm{alt}}$.
+\end{theorem}
+\begin{proof}
+فرم صفر در هر دو هست و ترکیب خطی دو فرم متقارن (متناوب) متقارن (متناوب) است. برای $\alpha\in V^{(2)}$ قرار دهید $\alpha^{t}(\vu,\vw)=\alpha(\vw,\vu)$؛ آن‌گاه
+\[
+\alpha=\underbrace{\tfrac12(\alpha+\alpha^{t})}_{\text{\fa{متقارن}}}+\underbrace{\tfrac12(\alpha-\alpha^{t})}_{\text{\fa{متناوب}}},
+\]
+که بخش دوم طبق قضیه‌ی \ref{thm:alt-antisym} متناوب است. اگر $\alpha$ هم متقارن و هم متناوب باشد، $\alpha(\vu,\vw)=\alpha(\vw,\vu)=-\alpha(\vu,\vw)$؛ پس $\alpha=0$ و طبق قضیه‌ی \ref{thm:direct-sum} جمع مستقیم است.
+\end{proof}
+
+\section{فرم چندخطی}
+
+\begin{definition}[فرم چندخطی]
+تابع $f:V_1\times\dots\times V_p\to\F$ یک \term{فرم چندخطی}{Multilinear Form} ($p$-خطی) است اگر با ثابت نگه داشتن همه‌ی ورودی‌ها جز ورودی $j$ام، تابع حاصل یک فرم خطی باشد (برای هر $j$). مجموعه‌ی فرم‌های $m$-خطی روی $V$ را $V^{(m)}$ می‌نامیم.
+\end{definition}
+
+مثلاً اگر $\alpha,\rho\in V^{(2)}$، آن‌گاه $\beta(\vv_1,\vv_2,\vv_3,\vv_4)=\alpha(\vv_1,\vv_2)\rho(\vv_3,\vv_4)$ یک فرم ۴-خطی است.
+
+\begin{definition}[فرم چندخطی متناوب]
+$\alpha\in V^{(m)}$ \textbf{متناوب} است اگر هر وقت دو ورودی برابر باشند ($\vv_j=\vv_k$ با $j\neq k$)، $\alpha(\vv_1,\dots,\vv_m)=0$. مجموعه‌ی آن‌ها را $V^{(m)}_{\mathrm{alt}}$ می‌نامیم.
+\end{definition}
+
+\begin{theorem}\label{thm:alt-subspace}
+$V^{(m)}_{\mathrm{alt}}$ زیرفضای $V^{(m)}$ است.
+\end{theorem}
+\begin{proof}
+فرم صفر متناوب است. اگر $\alpha,\beta$ متناوب باشند و ورودی‌ها دو بردار برابر داشته باشند، $(c\alpha+\beta)(\vv_1,\dots,\vv_m)=c\cdot0+0=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:alt-dependent}
+اگر $\alpha$ یک فرم $m$-خطی متناوب و $\vv_1,\dots,\vv_m$ وابسته‌ی خطی باشند، $\alpha(\vv_1,\dots,\vv_m)=0$.
+\end{theorem}
+\begin{proof}
+طبق قضیه‌ی \ref{thm:dep-char} یکی از بردارها، مثلاً $\vv_k$، ترکیب خطی بقیه است: $\vv_k=\sum_{j\neq k}c_j\vv_j$. با خطی بودن در ورودی $k$ام،
+$\alpha(\dots,\vv_k,\dots)=\sum_{j\neq k}c_j\,\alpha(\dots,\vv_j,\dots)$،
+و در هر جمله $\vv_j$ دو بار ورودی است؛ پس هر جمله صفر است.
+\end{proof}
+
+\begin{theorem}\label{thm:alt-zero-large}
+اگر $m>\dim V$، تنها فرم $m$-خطی متناوب روی $V$ فرم صفر است.\footnote{در اسلاید صورت قضیه به اشتباه «یک فرم $m$-خطی متناوب وجود دارد» نوشته شده بود؛ عنوان اسلاید (هیچ فرم ناصفری وجود ندارد) درست است.}
+\end{theorem}
+\begin{proof}
+هر $m>\dim V$ بردار در $V$ وابسته‌اند (قضیه‌ی \ref{thm:dim-bounds})؛ طبق قضیه‌ی قبل، مقدار $\alpha$ روی آن‌ها صفر است.
+\end{proof}
+
+\begin{theorem}\label{thm:alt-swap}
+در یک فرم $m$-خطی متناوب، جابه‌جا کردن هر دو ورودی مقدار را در $-1$ ضرب می‌کند.
+\end{theorem}
+\begin{proof}
+همه‌ی ورودی‌ها جز $j$ام و $k$ام را ثابت بگیرید. تابع $\beta(\vu,\vw)=\alpha(\dots,\vu,\dots,\vw,\dots)$ (با $\vu$ در جای $j$ و $\vw$ در جای $k$) دوخطی و متناوب است؛ طبق قضیه‌ی \ref{thm:alt-antisym}، $\beta(\vw,\vu)=-\beta(\vu,\vw)$.
+\end{proof}
+
+\section{جایگشت و علامت}
+
+\begin{definition}[جایگشت و علامت]
+یک \term{جایگشت}{Permutation} از $(1,\dots,m)$ فهرستی مثل $(j_1,\dots,j_m)$ است که هر عدد $1,\dots,m$ را دقیقاً یک بار دارد؛ مجموعه‌ی آن‌ها $\operatorname{perm}m$ است. \term{علامت}{Sign} جایگشت
+$\operatorname{sign}(j_1,\dots,j_m)=(-1)^N$
+است، که $N$ تعداد زوج‌های $k<l$ است که $k$ در فهرست بعد از $l$ آمده باشد (تعداد \term{وارونگی‌ها}{Inversions}).
+\end{definition}
+
+\begin{example}
+علامت $(1,\dots,m)$ برابر ۱ است. در $(2,1,3,4)$ فقط زوج $(1,2)$ وارونه است؛ پس علامت $-1$. در $(2,3,\dots,m,1)$ زوج‌های وارونه $(1,2),\dots,(1,m)$ هستند؛ پس علامت $(-1)^{m-1}$. برای $m=3$:
+$(1,2,3),(2,3,1),(3,1,2)$ علامت $+1$ و $(1,3,2),(2,1,3),(3,2,1)$ علامت $-1$ دارند.
+\end{example}
+
+\begin{lemma}\label{lem:sign-swap}
+جابه‌جا کردن دو عدد در یک جایگشت، علامت آن را عوض می‌کند.
+\end{lemma}
+\begin{proof}
+جابه‌جایی دو عدد \emph{مجاور} فقط ترتیب همان دو عدد را عوض می‌کند؛ پس $N$ دقیقاً یکی کم یا زیاد می‌شود. جابه‌جایی دو عدد که $d$ عدد بینشان است با $2d+1$ جابه‌جایی مجاور انجام می‌شود (اولی را $d+1$ قدم جلو و دومی را $d$ قدم عقب ببرید)؛ تعداد فرد است، پس علامت عوض می‌شود.
+\end{proof}
+
+مثلاً اگر $\alpha$ پنج‌خطی و متناوب باشد و $\alpha(\ve_1,\ve_2,\ve_3,\ve_4,\ve_5)=7$، آن‌گاه $\alpha(\ve_3,\ve_5,\ve_1,\ve_2,\ve_4)=\operatorname{sign}(3,5,1,2,4)\cdot7=(-1)^5\cdot7=-7$؛ و ترتیب جابه‌جایی‌ها مهم نیست.
+
+\begin{theorem}[فرمول فرم $n$-خطی متناوب]\label{thm:alt-formula}
+فرض کنید $n=\dim V$، $\ve_1,\dots,\ve_n$ پایه‌ی $V$ و $\vv_k=\sum_{j=1}^n b_{j,k}\ve_j$. آن‌گاه برای هر فرم $n$-خطی متناوب $\alpha$:
+\begin{keyformula}
+\[
+\alpha(\vv_1,\dots,\vv_n)=\alpha(\ve_1,\dots,\ve_n)\sum_{(j_1,\dots,j_n)\in\operatorname{perm}n}\operatorname{sign}(j_1,\dots,j_n)\,b_{j_1,1}\cdots b_{j_n,n}.
+\]
+\end{keyformula}
+\end{theorem}
+\begin{proof}
+با خطی بودن در هر ورودی:
+\[
+\alpha(\vv_1,\dots,\vv_n)=\sum_{j_1=1}^n\cdots\sum_{j_n=1}^n b_{j_1,1}\cdots b_{j_n,n}\,\alpha(\ve_{j_1},\dots,\ve_{j_n}).
+\]
+اگر دو اندیس $j$ برابر باشند، $\alpha(\ve_{j_1},\dots,\ve_{j_n})=0$ (متناوب)؛ پس فقط جایگشت‌ها می‌مانند. برای جایگشت $(j_1,\dots,j_n)$، با چند جابه‌جایی آن را به $(1,\dots,n)$ مرتب می‌کنیم؛ هر جابه‌جایی مقدار $\alpha$ را قرینه می‌کند (قضیه‌ی \ref{thm:alt-swap}) و علامت جایگشت را هم (لم \ref{lem:sign-swap}). پس $\alpha(\ve_{j_1},\dots,\ve_{j_n})=\operatorname{sign}(j_1,\dots,j_n)\,\alpha(\ve_1,\dots,\ve_n)$.
+\end{proof}
+
+\begin{note}
+یعنی هر فرم $n$-خطی متناوب روی فضای $n$-بعدی فقط با یک عدد، $\alpha(\ve_1,\dots,\ve_n)$، معلوم می‌شود؛ پس $\dim V^{(n)}_{\mathrm{alt}}=1$.
+\end{note}
+
+\section{دترمینان ماتریس}
+
+\begin{definition}[دترمینان]
+برای ماتریس مربعی $A_{n\times n}$:
+\begin{keyformula}
+\[
+\det A=\sum_{(j_1,\dots,j_n)\in\operatorname{perm}n}\operatorname{sign}(j_1,\dots,j_n)\,A_{j_1,1}\cdots A_{j_n,n}.
+\]
+\end{keyformula}
+یعنی $\det$ همان فرم $n$-خطی متناوب روی ستون‌های $A$ است که روی $I$ مقدار ۱ دارد (قضیه‌ی \ref{thm:alt-formula} با $\alpha(\ve_1,\dots,\ve_n)=1$). دترمینان فقط برای ماتریس مربعی تعریف می‌شود. گاهی $\abs{A}$ هم می‌نویسیم.
+\end{definition}
+
+\begin{example}[دترمینان $2\times2$]
+با خطی بودن و متناوب بودن نسبت به ستون‌ها:
+\[
+\det\begin{bmatrix}a&c\\b&d\end{bmatrix}=V(a\ve_1+b\ve_2,\ c\ve_1+d\ve_2),
+\]
+\[
+=ac\,V(\ve_1,\ve_1)+ad\,V(\ve_1,\ve_2)+bc\,V(\ve_2,\ve_1)+bd\,V(\ve_2,\ve_2)=ad-bc.
+\]
+\end{example}
+
+برای $3\times3$ شش جایگشت داریم:
+\[
+\det\begin{bmatrix}a&b&c\\d&e&f\\g&h&i\end{bmatrix}=aei+bfg+cdh-afh-bdi-ceg .
+\]
+
+\begin{note}[تبدیل خطی]
+برای $T\in\mathcal{L}(V)$ و $\alpha\in V^{(n)}_{\mathrm{alt}}$، تابع $\alpha_T(\vv_1,\dots,\vv_n)=\alpha(T\vv_1,\dots,T\vv_n)$ هم $n$-خطی متناوب است. چون این فضا یک‌بعدی است، $\alpha_T=(\det T)\,\alpha$؛ پس $\det I=1$، $\det(\lambda I)=\lambda^n$ و $\det(\lambda T)=\lambda^n\det T$. در $\R^2$ و $\R^3$:
+$\text{\fa{مساحت (حجم)}}\ T(S)=\abs{\det A}\cdot\text{\fa{مساحت (حجم)}}\ S$.
+\end{note}
+
+\section{بسط همسازه‌ای}
+
+\begin{definition}[زیرماتریس و همسازه]
+$A_{ij}$ \term{زیرماتریسی}{Submatrix} است که از حذف سطر $i$ و ستون $j$ ماتریس $A$ به دست می‌آید. عدد
+$C_{ij}=(-1)^{i+j}\det(A_{ij})$
+را \term{همسازه‌ی}{Cofactor} $(i,j)$ می‌نامیم.
+\end{definition}
+
+مثلاً برای
+\[
+A=\begin{bmatrix}1&-2&5&0\\2&0&4&-1\\3&1&0&7\\0&4&-2&0\end{bmatrix},\qquad
+A_{12}=\begin{bmatrix}2&4&-1\\3&0&7\\0&-2&0\end{bmatrix}.
+\]
+
+\begin{theorem}[بسط همسازه‌ای]\label{thm:cofactor}
+دترمینان را می‌توان با بسط روی \textbf{هر سطر یا هر ستون} حساب کرد:
+\begin{keyformula}
+\[
+\det A=a_{i1}C_{i1}+\dots+a_{in}C_{in}=a_{1j}C_{1j}+\dots+a_{nj}C_{nj}.
+\]
+\end{keyformula}
+\end{theorem}
+\begin{proof}
+ستون $j$ام را $\sum_i a_{ij}\ve_i$ بنویسید؛ با خطی بودن در ستون $j$، $\det A=\sum_i a_{ij}\det A^{(i)}$ که $A^{(i)}$ همان $A$ است با ستون $j$ برابر $\ve_i$. با $j-1$ جابه‌جایی ستون‌های مجاور و $i-1$ جابه‌جایی سطرهای مجاور (قضیه‌ی \ref{thm:det-props}) درایه‌ی ۱ به گوشه‌ی $(1,1)$ می‌رود و بقیه‌ی ماتریس $A_{ij}$ می‌شود؛ در فرمول جایگشتی فقط جایگشت‌هایی می‌مانند که ۱ را ثابت نگه می‌دارند و نتیجه $\det A_{ij}$ است. پس $\det A^{(i)}=(-1)^{i+j}\det A_{ij}=C_{ij}$. بسط سطری از ستونی با $\det A\T=\det A$ به دست می‌آید.
+\end{proof}
+
+\begin{example}
+$\det A$ را برای $A=\begin{bmatrix}1&0&1\\2&5&4\\5&3&-1\end{bmatrix}$ با بسط روی سطر اول و ستون دوم حساب کنید.
+\end{example}
+\begin{solution}
+علامت‌ها شطرنجی‌اند ($+,-,+,\dots$). سطر اول:
+$1\cdot(-5-12)-0+1\cdot(6-25)=-36$.
+ستون دوم:
+$-0+5\cdot(-1-5)-3\cdot(4-2)=-36$.
+\end{solution}
+
+\begin{definition}[الحاقی]
+ترانهاده‌ی ماتریس همسازه‌ها را \term{الحاقی}{Adjugate} می‌نامیم: $(\operatorname{adj}A)_{ij}=C_{ji}$.\footnote{در اسلاید خودِ ماتریس همسازه‌ها الحاقی نامیده شده بود؛ الحاقی ترانهاده‌ی آن است، و برای $2\times2$ ماتریس $\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ است.} برای $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$: $\operatorname{adj}A=\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.
+\end{definition}
+
+\section{ویژگی‌های دترمینان}
+
+\begin{theorem}[ترانهاده]\label{thm:det-transpose}
+$\det A\T=\det A$.
+\end{theorem}
+\begin{proof}
+هر جمله‌ی فرمول جایگشتی، $\prod_k A_{\sigma(k),k}$، برابر $\prod_k A_{k,\sigma^{-1}(k)}$ است. هر وارونگی $\sigma$ دقیقاً به یک وارونگی $\sigma^{-1}$ متناظر است؛ پس $\operatorname{sign}\sigma=\operatorname{sign}\sigma^{-1}$ و دو فرمول (برای $A$ و $A\T$) جمله‌به‌جمله برابرند.
+\end{proof}
+
+پس هر حکمی درباره‌ی ستون‌ها برای سطرها هم درست است.
+
+\begin{theorem}[عملیات سطری و ستونی]\label{thm:det-props}
+اگر $B$ از $A$ به دست آید:
+\begin{enumerate}
+  \item با افزودن مضربی از یک سطر (ستون) به سطر (ستون) دیگر: $\det B=\det A$؛
+  \item با جابه‌جایی دو سطر (ستون): $\det B=-\det A$؛
+  \item با ضرب یک سطر (ستون) در $k$: $\det B=k\det A$. در نتیجه $\det(kA)=k^n\det A$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+برای ستون‌ها: (۳) از خطی بودن، (۲) از قضیه‌ی \ref{thm:alt-swap}، و (۱) چون
+$\det(\dots,\va_i+c\va_j,\dots,\va_j,\dots)=\det(\dots,\va_i,\dots,\va_j,\dots)+c\det(\dots,\va_j,\dots,\va_j,\dots)$
+و جمله‌ی دوم دو ستون برابر دارد. برای سطرها از قضیه‌ی \ref{thm:det-transpose}.
+\end{proof}
+
+\begin{example}
+با این عملیات:
+\[
+\begin{vmatrix}1&-1&2\\0&2&-3\\0&0&-2\end{vmatrix}=\begin{vmatrix}1&-1&2\\1&1&-1\\1&-1&0\end{vmatrix}=\begin{vmatrix}1&-1&6\\1&1&3\\1&-1&4\end{vmatrix}=-4 .
+\]
+(دومی با افزودن سطر اول به سطرهای ۲ و ۳، سومی با افزودن ۴ برابر ستون اول به ستون سوم.)
+\end{example}
+
+\begin{theorem}[ضرب]\label{thm:det-product}
+برای $A,B$ از مرتبه‌ی $n$: $\det(AB)=\det(A)\det(B)$.
+\end{theorem}
+\begin{proof}
+$A$ را ثابت بگیرید. تابع $\beta(\vb_1,\dots,\vb_n)=\det(A\vb_1,\dots,A\vb_n)$ روی ستون‌های $B$، $n$-خطی و متناوب است و $\beta(\ve_1,\dots,\ve_n)=\det A$. طبق قضیه‌ی \ref{thm:alt-formula}،
+$\det(AB)=\beta(\vb_1,\dots,\vb_n)=\det A\cdot\det B$.
+\end{proof}
+
+\begin{warning}
+دترمینان برای $n\ge2$ خطی نیست: $\det(2I)=2^n\neq2=2\det I$؛ و در حالت کلی $\det(A+B)\neq\det A+\det B$.
+\end{warning}
+
+\begin{theorem}[وارون‌پذیری]\label{thm:det-invertible}
+$A$ وارون‌پذیر \enterm{Invertible} است اگر و تنها اگر $\det A\neq0$؛ و در این صورت $\det(A^{-1})=\dfrac{1}{\det A}$.
+\end{theorem}
+\begin{proof}
+اگر $A$ وارون‌پذیر باشد، $\det A\,\det A^{-1}=\det(AA^{-1})=\det I=1$؛ پس $\det A\neq0$ و $\det A^{-1}=1/\det A$. اگر $A$ وارون‌پذیر نباشد، ستون‌هایش وابسته‌اند (قضیه‌ی \ref{thm:imt}) و طبق قضیه‌ی \ref{thm:alt-dependent}، $\det A=0$.
+\end{proof}
+
+پس «$\det A\neq0$» هم به فهرست قضیه‌ی ماتریس وارون‌پذیر (قضیه‌ی \ref{thm:imt-full}) اضافه می‌شود.
+
+\begin{summary}[فهرست ویژگی‌ها]
+\begin{enumerate}
+  \item سطر یا ستون صفر $\Rightarrow\det A=0$ (خطی بودن)؛ دترمینان ماتریس صفر $0$ است.
+  \item دو سطر یا ستون برابر، یا یکی مضرب دیگری $\Rightarrow\det A=0$.
+  \item جابه‌جایی دو سطر یا ستون علامت را عوض می‌کند؛ $\det I=1$.
+  \item افزودن مضرب یک سطر به سطر دیگر دترمینان را عوض نمی‌کند؛ ضرب یک سطر در $k$ آن را $k$ برابر می‌کند و $\det(kA)=k^n\det A$.
+  \item ماتریس مثلثی: $\det A=a_{11}a_{22}\cdots a_{nn}$ (در فرمول جایگشتی فقط جایگشت همانی جمله‌ی ناصفر می‌دهد). پس $\det I=1$.
+  \item سطرها (ستون‌ها) وابسته $\iff\det A=0$؛ و $\det A\T=\det A$.
+  \item برای ماتریس متعامد \enterm{Orthogonal Matrix} $Q$ ($Q\T Q=I$): $(\det Q)^2=1$ و $\abs{\det Q}=1$.\footnote{در اسلاید «$\abs{\det U}=I$» آمده بود؛ مقدار درست عدد ۱ است.}
+\end{enumerate}
+\end{summary}
+
+\section{قاعده‌ی کرامر و فرمول وارون}
+
+برای ماتریس $A$ و بردار $\vb$، $A_j(\vb)$ را ماتریسی بگیرید که از جایگزینی ستون $j$ام $A$ با $\vb$ به دست می‌آید.
+
+\begin{theorem}[قاعده‌ی کرامر]\label{thm:cramer}
+\term{قاعده‌ی کرامر}{Cramer's Rule}: اگر $A_{n\times n}$ وارون‌پذیر باشد، جواب یکتای $A\vx=\vb$ این است:
+\begin{keyformula}
+\[
+x_j=\frac{\det A_j(\vb)}{\det A},\qquad j=1,\dots,n.
+\]
+\end{keyformula}
+\end{theorem}
+\begin{proof}
+$I_j(\vx)$، یعنی $I$ با ستون $j$ برابر $\vx$، را در نظر بگیرید. $AI_j(\vx)=\begin{bmatrix}A\ve_1&\cdots&A\vx&\cdots&A\ve_n\end{bmatrix}=A_j(\vb)$. سطر $j$ام $I_j(\vx)$ فقط درایه‌ی $x_j$ را دارد؛ با بسط روی آن، $\det I_j(\vx)=x_j$. طبق قضیه‌ی \ref{thm:det-product}، $\det A\cdot x_j=\det A_j(\vb)$.
+\end{proof}
+
+\begin{example}
+$x_2$ را در دستگاه زیر با قاعده‌ی کرامر بیابید:
+\[
+\begin{cases}x_1-x_2+2x_3=1\\ x_1+x_2-x_3=2\\ 2x_1-3x_2+x_3=-1\end{cases}
+\]
+\end{example}
+\begin{solution}
+\[
+x_2=\frac{\begin{vmatrix}1&1&2\\1&2&-1\\2&-1&1\end{vmatrix}}{\begin{vmatrix}1&-1&2\\1&1&-1\\2&-3&1\end{vmatrix}}=\frac{-12}{-9}=\frac43 .
+\]
+(بررسی: جواب کامل $\vx=(\frac{11}9,\frac43,\frac59)$ در هر سه معادله صدق می‌کند.)\footnote{در اسلاید مخرج $-3$ و جواب $x_2=4$ نوشته شده بود؛ مخرج درست $-9$ است.}
+\end{solution}
+
+\begin{theorem}[فرمول وارون]\label{thm:adj-inverse}
+اگر $A$ وارون‌پذیر باشد:
+\begin{keyformula}
+\[
+A^{-1}=\frac{1}{\det A}\operatorname{adj}A,\qquad (A^{-1})_{ij}=\frac{C_{ji}}{\det A}.
+\]
+\end{keyformula}
+\end{theorem}
+\begin{proof}
+ستون $j$ام $A^{-1}$ جواب $A\vx=\ve_j$ است. طبق قاعده‌ی کرامر $(A^{-1})_{ij}=\det A_i(\ve_j)/\det A$. ستون $i$ام $A_i(\ve_j)$ فقط در سطر $j$ ناصفر است؛ با بسط روی آن ستون، $\det A_i(\ve_j)=(-1)^{j+i}\det A_{ji}=C_{ji}$.\footnote{در اسلاید $\abs{A_{ij}}$ نوشته شده بود؛ زیرماتریس درست $A_{ji}$ است و برای همین الحاقی ترانهاده‌ی ماتریس همسازه‌هاست.}
+\end{proof}
+
+برای $2\times2$ همان فرمول آشنا به دست می‌آید: $A^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.
+
+\section{جمع‌بندی و تمرین}
+
+\begin{summary}
+\begin{itemize}
+  \item $\abs{\det A}$ ضریب تغییر حجم تبدیل $\vx\mapsto A\vx$ است؛ علامت آن جهت را نشان می‌دهد.
+  \item فرم متناوب: ورودی‌های برابر $\Rightarrow0$؛ معادلاً جابه‌جایی ورودی‌ها علامت را عوض می‌کند. روی ورودی‌های وابسته صفر است.
+  \item $\det A=\sum\operatorname{sign}(\sigma)A_{\sigma(1),1}\cdots A_{\sigma(n),n}$: تنها فرم $n$-خطی متناوب روی ستون‌ها با $\det I=1$.
+  \item بسط همسازه‌ای روی هر سطر یا ستون؛ $\det A\T=\det A$؛ $\det(AB)=\det A\det B$.
+  \item $A$ وارون‌پذیر $\iff\det A\neq0$؛ کرامر: $x_j=\det A_j(\vb)/\det A$؛ $A^{-1}=\operatorname{adj}A/\det A$.
+\end{itemize}
+\end{summary}
+
+\subsection*{تمرین‌ها}
+\begin{enumerate}
+  \item دترمینان $\begin{bmatrix}2&0&0&0\\1&3&0&0\\4&5&-1&0\\7&8&9&2\end{bmatrix}$ را بیابید.
+  \item اگر $\det A=3$ و $A$ از مرتبه‌ی ۴ باشد، $\det(2A)$، $\det(A^{-1})$ و $\det(A\T A)$ را بیابید.
+  \item به ازای چه $k$ ماتریس $\begin{bmatrix}1&k\\k&4\end{bmatrix}$ وارون‌پذیر نیست؟
+  \item وارون $\begin{bmatrix}1&2&0\\0&1&0\\0&0&2\end{bmatrix}$ را با فرمول الحاقی بیابید.
+\end{enumerate}
+
+\subsection*{پاسخ‌های کوتاه}
+\begin{enumerate}
+  \item پایین‌مثلثی است: $2\cdot3\cdot(-1)\cdot2=-12$.
+  \item $2^4\cdot3=48$؛ $\frac13$؛ $3\cdot3=9$.
+  \item $4-k^2=0$، یعنی $k=\pm2$.
+  \item $\det=2$ و $\operatorname{adj}A=\begin{bmatrix}2&-4&0\\0&2&0\\0&0&1\end{bmatrix}$؛ پس $A^{-1}=\begin{bmatrix}1&-2&0\\0&1&0\\0&0&\frac12\end{bmatrix}$.
+\end{enumerate}

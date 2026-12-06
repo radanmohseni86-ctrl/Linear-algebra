@@ -28,6 +28,7 @@ CHAPTERS = [
     ('ch-10', 'chapters/ch10-inverse.tex', 10),
     ('ch-11', 'chapters/ch11-linear-maps.tex', 11),
     ('ch-12', 'chapters/ch12-change-of-basis.tex', 12),
+    ('ch-13', 'chapters/ch13-determinant.tex', 13),
     ('appendix', 'chapters/appendix.tex', 'a'),
 ]
 
@@ -522,7 +523,7 @@ def main():
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<meta name="description" content="جزوه‌ی کامل درس جبر خطی (CE282) دانشگاه صنعتی شریف، با اثبات‌ها، مثال‌های حل‌شده و تمرین.">\n'
             '<meta property="og:title" content="جزوه‌ی جبر خطی">\n'
-            '<meta property="og:description" content="جزوه‌ی درس جبر خطی (CE282) دانشگاه صنعتی شریف: از دستگاه معادلات تا تبدیل خطی و تغییر پایه.">\n'
+            '<meta property="og:description" content="جزوه‌ی درس جبر خطی (CE282) دانشگاه صنعتی شریف: از دستگاه معادلات تا تبدیل خطی، تغییر پایه و دترمینان.">\n'
             '<meta property="og:type" content="website">\n'
             '<meta name="theme-color" content="#1d4e89">\n')
     full_doc = head + full.replace('<!--BODY-->', '</head>\n<body>', 1) + '\n</body>\n</html>\n'
