@@ -1649,7 +1649,7 @@ L=\begin{bmatrix}1&amp;0&amp;0\\ \frac32&amp;1&amp;0\\ \frac12&amp;4&amp;1\end{b
 <div class="box-proof"><div class="box-body"><p><span class="proof-label">اثبات.</span> <strong>(آ)<span class="math inline">\to</span>(د):</strong> <span class="math inline">\vx=A^{-1}A\vx=\zero</span>. <strong>(د)<span class="math inline">\leftrightarrow</span>(ه):</strong> تعریف استقلال. <strong>(د)<span class="math inline">\to</span>(ب):</strong> متغیر آزاد نداریم؛ پس <span class="math inline">n</span> محور و RREF برابر <span class="math inline">I_n</span> است. <strong>(ب)<span class="math inline">\to</span>(ح):</strong> از <span class="math inline">E_k\cdots E_1A=I</span> داریم <span class="math inline">A=E_1^{-1}\cdots E_k^{-1}</span> (نتیجه‌ی <a href="#cor-elem-invertible">۱‏-‏۲۰</a>). <strong>(ح)<span class="math inline">\to</span>(آ):</strong> حاصل‌ضرب وارون‌پذیرها وارون‌پذیر است (قضیه‌ی <a href="#thm-transpose">۱‏-‏۱۰</a>). <strong>(ب)<span class="math inline">\leftrightarrow</span>(ج):</strong> رتبه = تعداد محورها. <strong>(ج)<span class="math inline">\leftrightarrow</span>(و):</strong> زیرفضای <span class="math inline">n</span>-بعدی <span class="math inline">\R^n</span> خودش است (نتیجه‌ی <a href="#cor-proper-subspace">۶‏-‏۱۲</a>). <strong>(و)<span class="math inline">\leftrightarrow</span>(ز):</strong> قضیه‌ی <a href="#thm-solvable-combination">۲‏-‏۱۶</a>.</p>
 </div></div>
 <div class="box box-note"><div class="box-title"><span class="box-kind">نکته</span> <span class="box-name">(محاسبه‌ی وارون)</span></div><div class="box-body">
-<p>اگر <span class="math inline">[A\,|\,I]</span> با عملیات سطری به <span class="math inline">[I\,|\,X]</span> برسد، <span class="math inline">X=A^{-1}</span>؛ چون همان <span class="math inline">E_k\cdots E_1</span> که <span class="math inline">A</span> را به <span class="math inline">I</span> می‌برد، برابر <span class="math inline">A^{-1}</span> است. اگر سمت چپ سطر صفر بدهد، <span class="math inline">A</span> وارون‌پذیر نیست.</p>
+<p>اگر <span class="math inline">[A\,|\,I]</span> با عملیات سطری به <span class="math inline">[I\,|\,X]</span> برسد، <span class="math inline">X=A^{-1}</span>؛ اگر سمت چپ سطر صفر بدهد، <span class="math inline">A</span> وارون‌پذیر نیست. اثبات کامل در قضیه‌ی <a href="#thm-gauss-jordan-inverse">۱۰‏-‏۱۱</a> (فصل ۱۰) آمده است.</p>
 </div></div>
 </section>
 <section class="level2"><h2 id="s-7-5" data-num="۷-۵"><span class="secnum">۷-۵</span>چهار زیرفضای اساسی</h2>
@@ -1726,14 +1726,14 @@ L=\begin{bmatrix}1&amp;0&amp;0\\ \frac32&amp;1&amp;0\\ \frac12&amp;4&amp;1\end{b
 <li><p><span class="math inline">\Nul(A)\perp\Row(A)</span> و <span class="math inline">\Nul(A\T)\perp\Col(A)</span>؛ بُعدها: <span class="math inline">r,\ n-r,\ r,\ m-r</span>.</p></li>
 </ul>
 </div></div>
-<section class="level3 unnumbered"><h3 id="ch-7-h-83945" data-num="">تمرین‌ها</h3>
+<section class="level3 unnumbered"><h3 id="ch-7-h-83848" data-num="">تمرین‌ها</h3>
 <ol>
 <li><p>آیا یک ماتریس <span class="math inline">3\times5</span> می‌تواند پوچی ۱ داشته باشد؟</p></li>
 <li><p>برای <span class="math inline">A=\begin{bmatrix}1&amp;2&amp;0&amp;1\\2&amp;4&amp;1&amp;4\\3&amp;6&amp;1&amp;5\end{bmatrix}</span> پایه‌ی <span class="math inline">\Col(A)</span> و <span class="math inline">\Nul(A)</span> را بیابید.</p></li>
 <li><p>وارون <span lang="en">(Inverse)</span> <span class="math inline">\begin{bmatrix}1&amp;2\\3&amp;5\end{bmatrix}</span> را با روش گاوس-جردن <span lang="en">(Gauss–Jordan Elimination)</span> حساب کنید.</p></li>
 </ol>
 </section>
-<section class="level3 unnumbered"><h3 id="ch-7-h-84619" data-num="">پاسخ‌های کوتاه</h3>
+<section class="level3 unnumbered"><h3 id="ch-7-h-84522" data-num="">پاسخ‌های کوتاه</h3>
 <ol>
 <li><p>خیر؛ رتبه حداکثر ۳ است، پس پوچی دست‌کم ۲ است.</p></li>
 <li><p><span class="math inline">\RREF(A)=\begin{bmatrix}1&amp;2&amp;0&amp;1\\0&amp;0&amp;1&amp;2\\0&amp;0&amp;0&amp;0\end{bmatrix}</span>. <span class="math inline">\Col(A)</span>: <span class="math inline">\{(1,2,3),(0,1,1)\}</span>؛ <span class="math inline">\Nul(A)</span>: <span class="math inline">\{(-2,1,0,0),(-1,0,-2,1)\}</span>؛ و <span class="math inline">2+2=4</span>.</p></li>
@@ -2158,20 +2158,40 @@ C=\frac12\begin{bmatrix}0&amp;-1&amp;6\\0&amp;1&amp;-4\end{bmatrix}</span> وا�
 </div>
 </section>
 <section class="level2"><h2 id="s-10-6" data-num="۱۰-۶"><span class="secnum">۱۰-۶</span>محاسبه‌ی وارون</h2>
-<p>برای <span class="math inline">n\times n</span>: ماتریس <span class="math inline">[A\,|\,I_n]</span> را با عملیات سطری <span lang="en">(Row Operations)</span> به RREF می‌بریم. اگر نتیجه <span class="math inline">[I_n\,|\,B]</span> شد، <span class="math inline">B=A^{-1}</span>؛ اگر بخش چپ <span class="math inline">I_n</span> نشد، <span class="math inline">A</span> وارون ندارد. دلیل: <span class="math inline">AX=I</span> یعنی <span class="math inline">n</span> دستگاه <span class="math inline">A\vx_j=\ve_j</span> با ماتریس ضرایب <span lang="en">(Coefficient Matrix)</span> یکسان؛ پس یک کاهش سطری همه‌شان را حل می‌کند (روش فصل ۷ برای محاسبه‌ی وارون). یعنی <span class="math inline">n\times n</span> وارون‌پذیر است اگر و تنها اگر <span class="math inline">\RREF(A)=I_n</span>.</p>
-<div class="box box-example"><div class="box-title"><span class="box-kind">مثال ۱۰‏-‏۱۱</span></div><div class="box-body"><p>وارون <span class="math inline">A=\begin{bmatrix}1&amp;4\\-1&amp;-3\end{bmatrix}</span> را بیابید.</p>
+<p>روش: ماتریس <span class="math inline">n\times 2n</span> مثل <span class="math inline">[A\,|\,I_n]</span> را کنار هم می‌گذاریم و با عملیات سطری <span lang="en">(Row Operations)</span> بخش چپ را به RREF می‌بریم. اگر بخش چپ <span class="math inline">I_n</span> شد، بخش راست همان <span class="math inline">A^{-1}</span> است؛ اگر نشد، <span class="math inline">A</span> وارون ندارد. چرا؟ دو واقعیت ساده کل ماجراست.</p>
+<div class="box box-note"><div class="box-title"><span class="box-kind">نکته</span> <span class="box-name">(دو واقعیت پایه)</span></div><div class="box-body">
+<ol>
+<li><p><strong>هر عمل سطری یعنی ضرب از چپ در یک ماتریس مقدماتی:</strong> <span class="math inline">e(M)=EM</span> با <span class="math inline">E=e(I)</span> (قضیه‌ی <a href="#thm-elem-matrix">۱‏-‏۱۷</a>). این برای هر ماتریسی با <span class="math inline">n</span> سطر درست است، از جمله ماتریس پهن <span class="math inline">[A\,|\,I]</span>.</p></li>
+<li><p><strong>ضرب از چپ روی دو بخش کنار هم جدا جدا اثر می‌کند:</strong> <span class="math inline">E\,[A\,|\,I]=[EA\,|\,EI]=[EA\,|\,E]</span>؛ چون هر ستون حاصل‌ضرب، <span class="math inline">E</span> ضرب در همان ستون است.</p></li>
+</ol>
+</div></div>
+<div class="box box-theorem" id="thm-gauss-jordan-inverse"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۱</span> <span class="box-name">(روش گاوس-جردن برای وارون)</span></div><div class="box-body">
+<p>فرض کنید <span class="math inline">A</span> ماتریس <span class="math inline">n\times n</span> باشد و عملیات سطری <span class="math inline">e_1,\dots,e_k</span> (با ماتریس‌های مقدماتی <span class="math inline">E_1,\dots,E_k</span>) ماتریس <span class="math inline">[A\,|\,I]</span> را به <span class="math inline">[R\,|\,X]</span> ببرند، که <span class="math inline">R=\RREF(A)</span>. آن‌گاه:</p>
+<ol>
+<li><p>اگر <span class="math inline">R=I</span>، ماتریس <span class="math inline">A</span> وارون‌پذیر است و <span class="math inline">X=A^{-1}</span>.</p></li>
+<li><p>اگر <span class="math inline">R\neq I</span>، ماتریس <span class="math inline">A</span> وارون‌پذیر نیست.</p></li>
+</ol>
+</div></div>
+<div class="box-proof"><div class="box-body"><p><span class="proof-label">اثبات.</span> قرار دهید <span class="math inline">P=E_k\cdots E_2E_1</span>. طبق دو واقعیت بالا، بعد از اعمال همه‌ی عملیات: <span class="math display">[R\,|\,X]=E_k\cdots E_1\,[A\,|\,I]=P\,[A\,|\,I]=[PA\,|\,P].</span> پس دو چیز را هم‌زمان داریم: <span class="math inline">R=PA</span> و <span class="math inline">X=P</span>. یعنی <strong>بخش راست، حاصل‌ضرب همه‌ی ماتریس‌های مقدماتی است که روی <span class="math inline">A</span> اعمال کرده‌ایم</strong>؛ ستون‌های <span class="math inline">I</span> فقط مثل یک «دفترچه» این عملیات را ثبت می‌کنند.</p>
+<p><strong>(۱)</strong> اگر <span class="math inline">R=I</span>، آن‌گاه <span class="math inline">XA=PA=I</span>. هر <span class="math inline">E_i</span> وارون‌پذیر است (نتیجه‌ی <a href="#cor-elem-invertible">۱‏-‏۲۰</a>)، پس <span class="math inline">P</span> هم وارون‌پذیر است و <span class="math inline">P^{-1}=E_1^{-1}\cdots E_k^{-1}</span> (قضیه‌ی <a href="#thm-inv-props">۱۰‏-‏۱۴</a>). از <span class="math inline">PA=I</span>، با ضرب از چپ در <span class="math inline">P^{-1}</span>، داریم <span class="math inline">A=P^{-1}</span>. پس <span class="math inline">A</span> وارون‌پذیر است و <span class="math display">AX=P^{-1}P=I,\qquad XA=PP^{-1}=I ,</span> یعنی <span class="math inline">X</span> از هر دو طرف وارون <span class="math inline">A</span> است: <span class="math inline">X=A^{-1}</span>.</p>
+<p><strong>(۲)</strong> اگر <span class="math inline">R\neq I</span>، چون <span class="math inline">R</span> مربعی و در فرم RREF است، کمتر از <span class="math inline">n</span> محور دارد و سطر آخرش تمام‌صفر است. فرض کنید <span class="math inline">A</span> وارون‌پذیر بود؛ آن‌گاه <span class="math inline">R=PA</span> حاصل‌ضرب دو ماتریس وارون‌پذیر و خودش وارون‌پذیر بود. اما برای هر <span class="math inline">Y</span>، سطر آخر <span class="math inline">RY</span> صفر است، پس <span class="math inline">RY\neq I</span>؛ تناقض. پس <span class="math inline">A</span> وارون ندارد.</p>
+</div></div>
+<div class="box box-intuition"><div class="box-title"><span class="box-kind">شهود</span> <span class="box-name">(نگاه ستونی)</span></div><div class="box-body">
+<p><span class="math inline">AX=I</span> یعنی <span class="math inline">n</span> دستگاه <span class="math inline">A\vx_j=\ve_j</span> که <span class="math inline">\vx_j</span> ستون <span class="math inline">j</span>ام <span class="math inline">X</span> است. همه‌ی این دستگاه‌ها ماتریس ضرایب <span lang="en">(Coefficient Matrix)</span> یکسان <span class="math inline">A</span> دارند، پس به‌جای <span class="math inline">n</span> بار کاهش سطری <span class="math inline">[A\,|\,\ve_j]</span>، یک بار <span class="math inline">[A\,|\,\ve_1\ \cdots\ \ve_n]=[A\,|\,I]</span> را کاهش می‌دهیم. وقتی بخش چپ <span class="math inline">I</span> شد، ستون <span class="math inline">j</span>ام بخش راست جواب <span class="math inline">A\vx_j=\ve_j</span> است.</p>
+</div></div>
+<div class="box box-example"><div class="box-title"><span class="box-kind">مثال ۱۰‏-‏۱۲</span></div><div class="box-body"><p>وارون <span class="math inline">A=\begin{bmatrix}1&amp;4\\-1&amp;-3\end{bmatrix}</span> را بیابید.</p>
 </div></div>
 <div class="box-solution"><div class="box-body"><p><span class="proof-label">پاسخ.</span> <span class="math display">\left[\begin{array}{cc|cc}1&amp;4&amp;1&amp;0\\-1&amp;-3&amp;0&amp;1\end{array}\right]\sim
 \left[\begin{array}{cc|cc}1&amp;0&amp;-3&amp;-4\\0&amp;1&amp;1&amp;1\end{array}\right],
-\qquad A^{-1}=\begin{bmatrix}-3&amp;-4\\1&amp;1\end{bmatrix}.</span></p>
+\qquad A^{-1}=\begin{bmatrix}-3&amp;-4\\1&amp;1\end{bmatrix}.</span> عملیات انجام‌شده <span class="math inline">R_2\leftarrow R_2+R_1</span> و سپس <span class="math inline">R_1\leftarrow R_1-4R_2</span> بود، با ماتریس‌های مقدماتی <span class="math inline">E_1=\begin{bmatrix}1&amp;0\\1&amp;1\end{bmatrix}</span> و <span class="math inline">E_2=\begin{bmatrix}1&amp;-4\\0&amp;1\end{bmatrix}</span>. همان‌طور که اثبات می‌گوید، بخش راست دقیقاً <span class="math inline">E_2E_1=\begin{bmatrix}-3&amp;-4\\1&amp;1\end{bmatrix}</span> است. بررسی: <span class="math inline">AA^{-1}=\begin{bmatrix}1-4+0&amp;-4+4\\3-3&amp;4-3\end{bmatrix}=I</span>.</p>
 </div></div>
-<div class="box box-theorem" id="thm-elem-inv"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۲</span> <span class="box-name">(ماتریس مقدماتی)</span></div><div class="box-body">
+<div class="box box-theorem" id="thm-elem-inv"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۳</span> <span class="box-name">(ماتریس مقدماتی)</span></div><div class="box-body">
 <p>هر ماتریس مقدماتی <span lang="en">(Elementary Matrix)</span> وارون‌پذیر است و وارونش ماتریس مقدماتیِ همان نوع است که آن را به <span class="math inline">I</span> برمی‌گرداند (نتیجه‌ی <a href="#cor-elem-invertible">۱‏-‏۲۰</a>).</p>
 </div></div>
 <p>مثلاً برای <span class="math display">E=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\-4&amp;0&amp;1\end{bmatrix}</span> (عمل <span class="math inline">R_3\leftarrow R_3-4R_1</span>) وارون <span class="math display">E^{-1}=\begin{bmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\4&amp;0&amp;1\end{bmatrix}</span> است.</p>
 </section>
 <section class="level2"><h2 id="s-10-7" data-num="۱۰-۷"><span class="secnum">۱۰-۷</span>ویژگی‌های وارون</h2>
-<div class="box box-theorem" id="thm-inv-props"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۳</span></div><div class="box-body"><p>اگر <span class="math inline">A</span> و <span class="math inline">B</span> وارون‌پذیر <span class="math inline">n\times n</span> باشند، <span class="math inline">k</span> عدد صحیح مثبت و <span class="math inline">c\neq0</span>:</p>
+<div class="box box-theorem" id="thm-inv-props"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۴</span></div><div class="box-body"><p>اگر <span class="math inline">A</span> و <span class="math inline">B</span> وارون‌پذیر <span class="math inline">n\times n</span> باشند، <span class="math inline">k</span> عدد صحیح مثبت و <span class="math inline">c\neq0</span>:</p>
 <ol>
 <li><p><span class="math inline">A^{-1}</span> وارون‌پذیر است و <span class="math inline">(A^{-1})^{-1}=A</span>.</p></li>
 <li><p><span class="math inline">(AB)^{-1}=B^{-1}A^{-1}</span>؛ و در حالت کلی <span class="math inline">(A_1\cdots A_k)^{-1}=A_k^{-1}\cdots A_1^{-1}</span>.</p></li>
@@ -2182,21 +2202,21 @@ C=\frac12\begin{bmatrix}0&amp;-1&amp;6\\0&amp;1&amp;-4\end{bmatrix}</span> وا�
 </div></div>
 <div class="box-proof"><div class="box-body"><p><span class="proof-label">اثبات.</span> (۱) از <span class="math inline">AA^{-1}=A^{-1}A=I</span>. (۲) <span class="math inline">(AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=I</span> و برعکس‌اش مشابه؛ بقیه با استقرا. (۳) از (۲) با <span class="math inline">A_i=A</span>. (۴) <span class="math inline">(cA)(\frac1cA^{-1})=I</span>. (۵) با ترانهاده گرفتن از <span class="math inline">AA^{-1}=I</span> و <span class="math inline">A^{-1}A=I</span>: <span class="math inline">(A^{-1})\T A\T=A\T(A^{-1})\T=I</span>.</p>
 </div></div>
-<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۴</span> <span class="box-name">(دستگاه مربعی)</span></div><div class="box-body">
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۵</span> <span class="box-name">(دستگاه مربعی)</span></div><div class="box-body">
 <p><span class="math inline">A\vx=\vb</span> (<span class="math inline">n</span> معادله، <span class="math inline">n</span> مجهول) <strong>دقیقاً یک جواب</strong> <span class="math inline">C\vb</span> دارد اگر و تنها اگر <span class="math inline">A</span> وارون‌پذیر و <span class="math inline">C=A^{-1}</span> باشد.</p>
 </div></div>
 <div class="box-proof"><div class="box-body"><p><span class="proof-label">اثبات.</span> اگر <span class="math inline">A</span> وارون‌پذیر باشد، <span class="math inline">\vx=A^{-1}\vb</span> تنها جواب است. برعکس، اگر برای هر <span class="math inline">\vb</span> جواب یکتا باشد، <span class="math inline">\Nul(A)=\{\zero\}</span> (چون <span class="math inline">\zero</span> جواب <span class="math inline">\vb=\zero</span> است) و طبق قضیه‌ی <a href="#thm-imt">۷‏-‏۱۹</a>، <span class="math inline">A</span> وارون‌پذیر است.</p>
 </div></div>
-<div class="box box-theorem" id="thm-triangular-inv"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۵</span> <span class="box-name">(ماتریس مثلثی)</span></div><div class="box-body">
+<div class="box box-theorem" id="thm-triangular-inv"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۶</span> <span class="box-name">(ماتریس مثلثی)</span></div><div class="box-body">
 <p>ماتریس بالامثلثی یا پایین‌مثلثی با درایه‌های قطری ناصفر وارون‌پذیر است.</p>
 </div></div>
-<div class="box-proof"><div class="box-body"><p><span class="proof-label">اثبات.</span> فرض کنید <span class="math inline">L</span> پایین‌مثلثی و <span class="math inline">L\vx=\zero</span>. معادله‌ی اول <span class="math inline">l_{11}x_1=0</span> است و چون <span class="math inline">l_{11}\neq0</span>، <span class="math inline">x_1=0</span>. معادله‌ی دوم <span class="math inline">l_{21}x_1+l_{22}x_2=0</span> و در نتیجه <span class="math inline">x_2=0</span> و همین‌طور تا آخر (جایگذاری پیشرو). پس <span class="math inline">\Nul(L)=\{\zero\}</span> و طبق قضیه‌ی <a href="#thm-imt">۷‏-‏۱۹</a> <span class="math inline">L</span> وارون‌پذیر است. برای بالامثلثی <span class="math inline">R</span>، ماتریس <span class="math inline">R\T</span> پایین‌مثلثی با همان قطر است؛ پس وارون‌پذیر است و طبق بند ۵ قضیه‌ی <a href="#thm-inv-props">۱۰‏-‏۱۳</a>، <span class="math inline">R</span> هم وارون‌پذیر است.</p>
+<div class="box-proof"><div class="box-body"><p><span class="proof-label">اثبات.</span> فرض کنید <span class="math inline">L</span> پایین‌مثلثی و <span class="math inline">L\vx=\zero</span>. معادله‌ی اول <span class="math inline">l_{11}x_1=0</span> است و چون <span class="math inline">l_{11}\neq0</span>، <span class="math inline">x_1=0</span>. معادله‌ی دوم <span class="math inline">l_{21}x_1+l_{22}x_2=0</span> و در نتیجه <span class="math inline">x_2=0</span> و همین‌طور تا آخر (جایگذاری پیشرو). پس <span class="math inline">\Nul(L)=\{\zero\}</span> و طبق قضیه‌ی <a href="#thm-imt">۷‏-‏۱۹</a> <span class="math inline">L</span> وارون‌پذیر است. برای بالامثلثی <span class="math inline">R</span>، ماتریس <span class="math inline">R\T</span> پایین‌مثلثی با همان قطر است؛ پس وارون‌پذیر است و طبق بند ۵ قضیه‌ی <a href="#thm-inv-props">۱۰‏-‏۱۴</a>، <span class="math inline">R</span> هم وارون‌پذیر است.</p>
 </div></div>
 <div class="box box-note"><div class="box-title"><span class="box-kind">نکته</span></div><div class="box-body"><p>ماتریس تغییر پایه <span lang="en">(Basis)</span> همیشه وارون‌پذیر است، چون ستون‌هایش یک پایه‌اند و در نتیجه مستقل (قضیه‌ی <a href="#thm-square-inv-indep">۱۰‏-‏۳</a>).</p>
 </div></div>
 </section>
 <section class="level2"><h2 id="s-10-8" data-num="۱۰-۸"><span class="secnum">۱۰-۸</span>رتبه و وارون</h2>
-<div class="box box-theorem" id="thm-rank-inverse"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۶</span></div><div class="box-body"><p>(الف) اگر <span class="math inline">M</span> وارون‌پذیر باشد، <span class="math inline">\rank(M)=\rank(M^{-1})=n</span>. (ب) اگر <span class="math inline">A_{m\times n}</span> و <span class="math inline">B_{n\times n}</span> وارون‌پذیر باشد، <span class="math inline">\rank(AB)=\rank(A)</span>.</p>
+<div class="box box-theorem" id="thm-rank-inverse"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۷</span></div><div class="box-body"><p>(الف) اگر <span class="math inline">M</span> وارون‌پذیر باشد، <span class="math inline">\rank(M)=\rank(M^{-1})=n</span>. (ب) اگر <span class="math inline">A_{m\times n}</span> و <span class="math inline">B_{n\times n}</span> وارون‌پذیر باشد، <span class="math inline">\rank(AB)=\rank(A)</span>.</p>
 </div></div>
 <div class="box-proof"><div class="box-body"><p><span class="proof-label">اثبات.</span> (ب) طبق قضیه‌ی <a href="#thm-rank-AB">۷‏-‏۱۷</a>، <span class="math inline">\rank(AB)\le\rank(A)</span>. از <span class="math inline">A=(AB)B^{-1}</span> هم <span class="math inline">\rank(A)\le\rank(AB)</span>. (الف) رتبه‌ی <span lang="en">(Rank)</span> وارون‌پذیر <span class="math inline">n</span> است (قضیه‌ی <a href="#thm-imt">۷‏-‏۱۹</a>) و <span class="math inline">M^{-1}</span> هم وارون‌پذیر است.</p>
 </div></div>
@@ -2210,14 +2230,14 @@ C=\frac12\begin{bmatrix}0&amp;-1&amp;6\\0&amp;1&amp;-4\end{bmatrix}</span> وا�
 <li><p>مثلثی با قطر ناصفر وارون‌پذیر است؛ <span class="math inline">\rank(AB)=\rank(A)</span> وقتی <span class="math inline">B</span> وارون‌پذیر باشد.</p></li>
 </ul>
 </div></div>
-<section class="level3 unnumbered"><h3 id="ch-10-h-69542" data-num="">تمرین‌ها</h3>
+<section class="level3 unnumbered"><h3 id="ch-10-h-74397" data-num="">تمرین‌ها</h3>
 <ol>
 <li><p>آیا <span class="math inline">\begin{bmatrix}1&amp;1\\0&amp;1\\3&amp;0\end{bmatrix}</span> چپ‌وارون‌پذیر است؟ یک وارون چپ بیابید.</p></li>
 <li><p>وارون <span class="math inline">\begin{bmatrix}2&amp;1\\5&amp;3\end{bmatrix}</span> را به دو روش (فرمول <span class="math inline">2\times2</span> و گاوس-جردن <span lang="en">(Gauss–Jordan Elimination)</span>) بیابید.</p></li>
 <li><p>ثابت کنید اگر <span class="math inline">A</span> و <span class="math inline">B</span> مربعی باشند و <span class="math inline">AB</span> وارون‌پذیر باشد، هر دو وارون‌پذیرند.</p></li>
 </ol>
 </section>
-<section class="level3 unnumbered"><h3 id="ch-10-h-70223" data-num="">پاسخ‌های کوتاه</h3>
+<section class="level3 unnumbered"><h3 id="ch-10-h-75078" data-num="">پاسخ‌های کوتاه</h3>
 <ol>
 <li><p>بله (دو ستون مستقل‌اند). <span class="math inline">X=(A\T A)^{-1}A\T</span> با <span class="math inline">A\T A=\begin{bmatrix}10&amp;1\\1&amp;2\end{bmatrix}</span> یک وارون چپ است؛ وارون چپ ساده‌تر: <span class="math inline">\begin{bmatrix}1&amp;-1&amp;0\\0&amp;1&amp;0\end{bmatrix}</span>.</p></li>
 <li><p><span class="math inline">\begin{bmatrix}3&amp;-1\\-5&amp;2\end{bmatrix}</span>.</p></li>
@@ -2416,7 +2436,7 @@ C=\frac12\begin{bmatrix}0&amp;-1&amp;6\\0&amp;1&amp;-4\end{bmatrix}</span> وا�
 <li><p><span class="math inline">A</span> وارون چپ <span lang="en">(Left Inverse)</span> دارد؛ <span class="math inline">A</span> وارون راست <span lang="en">(Right Inverse)</span> دارد؛ <span class="math inline">A\T</span> وارون‌پذیر است؛ سطرهای <span class="math inline">A</span> مستقل‌اند.</p></li>
 </ol>
 </div></div>
-<div class="box-proof"><div class="box-body"><p><span class="proof-label">اثبات.</span> قضیه‌ی <a href="#thm-imt">۷‏-‏۱۹</a> را بخوانید و تبدیل <span class="math inline">T_A</span> را به آن اضافه کنید: یک‌به‌یک بودن <span class="math inline">\iff\Nul(A)=\{\zero\}</span> (قضیه‌ی <a href="#thm-injective-null">۱۱‏-‏۹</a>) و پوشا بودن <span class="math inline">\iff\Col(A)=\R^n</span>. بند ۴ از قضیه‌ی <a href="#thm-left-right-square">۱۰‏-‏۱۰</a> و قضیه‌ی <a href="#thm-inv-props">۱۰‏-‏۱۳</a> می‌آید.</p>
+<div class="box-proof"><div class="box-body"><p><span class="proof-label">اثبات.</span> قضیه‌ی <a href="#thm-imt">۷‏-‏۱۹</a> را بخوانید و تبدیل <span class="math inline">T_A</span> را به آن اضافه کنید: یک‌به‌یک بودن <span class="math inline">\iff\Nul(A)=\{\zero\}</span> (قضیه‌ی <a href="#thm-injective-null">۱۱‏-‏۹</a>) و پوشا بودن <span class="math inline">\iff\Col(A)=\R^n</span>. بند ۴ از قضیه‌ی <a href="#thm-left-right-square">۱۰‏-‏۱۰</a> و قضیه‌ی <a href="#thm-inv-props">۱۰‏-‏۱۴</a> می‌آید.</p>
 </div></div>
 </section>
 <section class="level2"><h2 id="s-11-8" data-num="۱۱-۸"><span class="secnum">۱۱-۸</span>جمع‌بندی و تمرین</h2>
