@@ -29,14 +29,18 @@ CHAPTERS = [
     ('ch-11', 'chapters/ch11-linear-maps.tex', 11),
     ('ch-12', 'chapters/ch12-change-of-basis.tex', 12),
     ('ch-13', 'chapters/ch13-determinant.tex', 13),
-    ('appendix', 'chapters/appendix.tex', 'a'),
+    ('summary', 'chapters/summary.tex', 'a'),
+    ('appendix', 'chapters/appendix.tex', 'b'),
 ]
 
 NUMBERED = {'definition': 'تعریف', 'theorem': 'قضیه', 'lemma': 'لم', 'corollary': 'نتیجه',
             'example': 'مثال', 'exercise': 'تمرین'}
-UNNUMBERED = {'note': 'نکته', 'warning': 'مراقب باشید!', 'intuition': 'شهود', 'summary': 'جمع‌بندی'}
+UNNUMBERED = {'sumthm': '', 'sumlem': '', 'note': 'نکته', 'warning': 'مراقب باشید!', 'intuition': 'شهود', 'summary': 'جمع‌بندی'}
 PROOFS = {'proof': 'اثبات', 'solution': 'پاسخ'}
 
+APPX = {'a': 'آ', 'b': 'ب'}
+SUMMARY_DL = ('<p class="sum-dl"><a class="btn btn-primary" href="{{SUMMARY_URL}}" target="_blank" rel="noopener" download>'
+              'دانلود <span lang="en">PDF</span> خلاصه‌ی میان‌ترم</a></p>')
 FA_DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 
 
@@ -232,6 +236,7 @@ class Converter:
         s = re.sub(r'\\vspace\{[^}]*\}', '', s)
         s = re.sub(r'\\(semifont|lightfont|headfont|mediumfont|small|normalsize|large|Large|scriptsize|footnotesize)(?![A-Za-z])', '', s)
 
+        s = replace_cmd(s, 'sumnum', 2, lambda a, b: fa('%s-%s' % (a.strip(), b.strip())))
         s = replace_cmd(s, 'ref', 1, self.ref_text)
         s = replace_cmd(s, 'term', 2, lambda a, b: '\\textbf{%s} \\foreignlanguage{english}{(%s)}' % (a, b))
         s = replace_cmd(s, 'enterm', 1, lambda a: '\\foreignlanguage{english}{(%s)}' % a)
@@ -295,8 +300,8 @@ class Converter:
                     counter[0] += 1
                     if chap_num is None:
                         num = fa('2-5')
-                    elif chap_num == 'a':
-                        num = 'آ-' + fa(counter[0])
+                    elif chap_num in APPX:
+                        num = APPX[chap_num] + '-' + fa(counter[0])
                     else:
                         num = fa('%s-%d' % (chap_num, counter[0]))
                 out.append('\n\nJZBOX:%s:%s:%s\n\n' % (kind, num, label))
@@ -341,6 +346,10 @@ class Converter:
                 for lab in names:
                     self.ref_map[lab] = bid
                 ident = ' id="%s"' % bid
+            if kind in ('sumthm', 'sumlem'):
+                head = '<span class="box-kind">%s</span>' % (title or '')
+                css = 'theorem' if kind == 'sumthm' else 'lemma'
+                return '<div class="box box-%s"%s><div class="box-title">%s</div><div class="box-body">' % (css, ident, head)
             head = '<span class="box-kind">%s%s</span>' % (name, (' ' + num) if num else '')
             if title:
                 head += ' <span class="box-name">(%s)</span>' % title
@@ -365,7 +374,7 @@ class Converter:
 
         h = re.sub(r'<section id="([^"]*)" class="(level\d[^"]*)">\s*<h(\d)([^>]*)>', r'<section class="\2"><h\3 id="\1"\4>', h)
         sec = [0, 0]
-        cn = 'a' if chap_num == 'a' else chap_num
+        cn = chap_num
 
         def heading(m):
             level, attrs, inner = int(m.group(1)), m.group(2), m.group(3)
@@ -377,12 +386,12 @@ class Converter:
                 sec[1] = 0
                 new_id = 's-%s-%d' % (cn, sec[0])
                 if chap_num is not None:
-                    num = ('آ' if chap_num == 'a' else fa(chap_num)) + '-' + fa(sec[0])
+                    num = (APPX[chap_num] if chap_num in APPX else fa(chap_num)) + '-' + fa(sec[0])
             elif level == 3 and not unnumbered:
                 sec[1] += 1
                 new_id = 's-%s-%d-%d' % (cn, sec[0], sec[1])
                 if chap_num is not None:
-                    num = ('آ' if chap_num == 'a' else fa(chap_num)) + '-' + fa(sec[0]) + '-' + fa(sec[1])
+                    num = (APPX[chap_num] if chap_num in APPX else fa(chap_num)) + '-' + fa(sec[0]) + '-' + fa(sec[1])
             else:
                 new_id = '%s-h-%d' % (view_id, m.start())
             if chap_num is None:
@@ -487,8 +496,8 @@ def main():
     for v in views:
         if v['id'] == 'preface':
             label = ''
-        elif v['num'] == 'a':
-            label = 'پیوست'
+        elif v['num'] in APPX:
+            label = 'پیوست ' + APPX[v['num']]
         else:
             label = 'فصل ' + fa(v['num'])
         nav_idx = views.index(v)
@@ -501,10 +510,10 @@ def main():
         chapter_html.append(
             '<article class="view chapter" id="%s" hidden>'
             '<header class="chapter-head"><p class="chapter-label">%s</p><h1>%s</h1><span class="chapter-mark" aria-hidden="true">%s</span></header>'
-            '%s%s</article>' % (v['id'], label, html.escape(v['title']), ('آ' if v['num'] == 'a' else fa(v['num'])) if v['num'] is not None else '', v['html'], nav))
+            '%s%s%s</article>' % (v['id'], label, html.escape(v['title']), (APPX[v['num']] if v['num'] in APPX else fa(v['num'])) if v['num'] is not None else '', SUMMARY_DL if v['id'] == 'summary' else '', v['html'], nav))
 
     terms = collect_terms()
-    toc = [{'id': v['id'], 'label': ('' if v['id'] == 'preface' else ('پیوست' if v['num'] == 'a' else 'فصل ' + fa(v['num']))),
+    toc = [{'id': v['id'], 'label': ('' if v['id'] == 'preface' else ('پیوست ' + APPX[v['num']] if v['num'] in APPX else 'فصل ' + fa(v['num']))),
             'title': v['title'], 'sections': v['sections']} for v in views]
 
     page = template
@@ -517,8 +526,8 @@ def main():
 
     os.makedirs(OUT, exist_ok=True)
     pdf_local = 'jozve.pdf'
-    full = page.replace('{{PDF_URL}}', pdf_local)
-    art = page.replace('{{PDF_URL}}', 'https://github.com/radanmohseni86-ctrl/Linear-algebra/blob/ccr-42ffc7e1-6vj25y/jozve.pdf')
+    full = page.replace('{{PDF_URL}}', pdf_local).replace('{{SUMMARY_URL}}', 'kholase.pdf')
+    art = page.replace('{{PDF_URL}}', 'https://github.com/radanmohseni86-ctrl/Linear-algebra/blob/ccr-42ffc7e1-6vj25y/jozve.pdf').replace('{{SUMMARY_URL}}', 'https://github.com/radanmohseni86-ctrl/Linear-algebra/blob/ccr-42ffc7e1-6vj25y/kholase.pdf')
     head = ('<!doctype html>\n<html lang="fa" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<meta name="description" content="جزوه‌ی کامل درس جبر خطی (CE282) دانشگاه صنعتی شریف، با اثبات‌ها، مثال‌های حل‌شده و تمرین.">\n'
@@ -532,6 +541,7 @@ def main():
     open(os.path.join(OUT, 'artifact.html'), 'w', encoding='utf-8').write(art_doc)
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     shutil.copy(os.path.join(ROOT, 'jozve.pdf'), os.path.join(OUT, 'jozve.pdf'))
+    shutil.copy(os.path.join(ROOT, 'kholase.pdf'), os.path.join(OUT, 'kholase.pdf'))
     print('figures:', len(conv.figures))
     print('index.html: %.1f KB' % (os.path.getsize(os.path.join(OUT, 'index.html')) / 1024))
 

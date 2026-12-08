@@ -391,3 +391,4 @@ main { min-width: 0; padding-block: 1.5rem 4rem; }
 }
 .term-tip[hidden] { display: none; }
 .hero-hint { margin: .9rem 0 0; color: var(--hero-sub); font-size: .82rem; }
+.sum-dl { margin: 0 0 1.6rem; }

@@ -1,0 +1,34 @@
+\documentclass[11pt,twoside,openany]{book}
+\input{tex/preamble}
+\usepackage{xr}
+\externaldocument{build/jozve}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[primary] (current page.north west) rectangle ([yshift=-11cm]current page.north east);
+  \node[anchor=north east, text=white] at ([xshift=-2.2cm, yshift=-3cm]current page.north east)
+    {\rl{\lightfont\Large جزوه‌ی جبر خطی \lr{(CE282)}}};
+  \node[anchor=north east, text=white] at ([xshift=-2.2cm, yshift=-4.2cm]current page.north east)
+    {\rl{\headfont\fontsize{40}{48}\selectfont خلاصه‌ی میان‌ترم}};
+  \node[anchor=north east, text=white] at ([xshift=-2.2cm, yshift=-6.6cm]current page.north east)
+    {\rl{\lightfont\large همه‌ی قضیه‌ها و نکته‌های کلیدی، از فصل ۰ تا تغییر پایه}};
+  \fill[accent] ([yshift=-11cm]current page.north west) rectangle ([yshift=-11.25cm]current page.north east);
+  \node[anchor=north east, align=right, text width=15cm] at ([xshift=-2.2cm, yshift=-13cm]current page.north east) {\rl{%
+    {\large\color{ink} دانشکده‌ی مهندسی کامپیوتر \,|\, دانشگاه صنعتی شریف}\\[2mm]
+    {\large\color{muted} نیم‌سال اول ۱۴۰۵--۱۴۰۶}\\[6mm]
+    {\color{muted} شماره‌ی هر قضیه همان شماره‌ی آن در جزوه‌ی کامل است.}}};
+\end{tikzpicture}
+\end{titlepage}
+
+\pagestyle{fancy}
+\renewcommand{\chapter}[1]{}
+\setcounter{secnumdepth}{0}
+\renewcommand{\sectionmark}[1]{\markboth{خلاصه‌ی میان‌ترم}{#1}}
+\tableofcontents
+\clearpage
+\input{chapters/summary}
+
+\end{document}

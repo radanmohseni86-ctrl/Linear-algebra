@@ -186,6 +186,18 @@
   boxed title style={colback=excolor!70!black},
   step=boxnum, before upper=\setboxlabel, title={\boxtitle{تمرین \theboxnum}{#1}}}
 
+\makeatletter
+\newcommand{\sumnum}[2]{\number#1\@SepMark\number#2}
+\makeatother
+
+\newtcolorbox{sumthm}[1][]{jozvebase, colback=thmbg, colframe=thmcolor,
+  borderline east={3pt}{0pt}{thmcolor},
+  boxed title style={colback=thmcolor}, title={#1}}
+
+\newtcolorbox{sumlem}[1][]{jozvebase, colback=lembg, colframe=lemcolor,
+  borderline east={3pt}{0pt}{lemcolor},
+  boxed title style={colback=lemcolor}, title={#1}}
+
 \newcommand{\qedsymbolbox}{\textcolor{proofcolor}{$\blacksquare$}}
 \newtcolorbox{proof}[1][]{enhanced, breakable, frame hidden, sharp corners,
   colback=proofbg, left=4.5mm, right=4mm, top=2mm, bottom=2mm,
