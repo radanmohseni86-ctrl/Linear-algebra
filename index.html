@@ -408,6 +408,7 @@ main { min-width: 0; padding-block: 1.5rem 4rem; }
 }
 .term-tip[hidden] { display: none; }
 .hero-hint { margin: .9rem 0 0; color: var(--hero-sub); font-size: .82rem; }
+.sum-dl { margin: 0 0 1.6rem; }
 </style>
 </head>
 <body>
@@ -441,6 +442,7 @@ main { min-width: 0; padding-block: 1.5rem 4rem; }
                 <a class="btn btn-primary" href="#ch-1">شروع از فصل ۱</a>
                 <a class="btn btn-ghost" href="#preface">درباره‌ی جزوه</a>
                 <a class="btn btn-ghost" href="jozve.pdf" target="_blank" rel="noopener">نسخه‌ی <span lang="en">PDF</span></a>
+                <a class="btn btn-ghost" href="#summary">خلاصه‌ی میان‌ترم</a>
               </div>
               <p class="hero-hint">روی اصطلاح‌های فارسی نگه دارید (در موبایل بزنید) تا معادل انگلیسی‌شان را ببینید.</p>
               <p class="hero-meta">نیم‌سال اول ۱۴۰۵–۱۴۰۶ · بر پایه‌ی اسلایدهای حمیدرضا ربیعی و مریم رمضانی</p>
@@ -2789,10 +2791,528 @@ A_{12}=\begin{bmatrix}2&amp;4&amp;-1\\3&amp;0&amp;7\\0&amp;-2&amp;0\end{bmatrix}
 <li id="ch-13-fn5"><p>در اسلاید <span class="math inline">\abs{A_{ij}}</span> نوشته شده بود؛ زیرماتریس درست <span class="math inline">A_{ji}</span> است و برای همین الحاقی ترانهاده‌ی ماتریس همسازه‌هاست.<a href="#ch-13-fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </aside>
-<nav class="pager" aria-label="فصل قبل و بعد"><a class="pager-prev" href="#ch-12"><span>قبلی</span>تغییر پایه</a><a class="pager-next" href="#appendix"><span>بعدی</span>واژه‌نامه</a></nav></article>
-<article class="view chapter" id="appendix" hidden><header class="chapter-head"><p class="chapter-label">پیوست</p><h1>واژه‌نامه</h1><span class="chapter-mark" aria-hidden="true">آ</span></header><p><span id="appendix-app:glossary" label="app:glossary"></span></p>
+<nav class="pager" aria-label="فصل قبل و بعد"><a class="pager-prev" href="#ch-12"><span>قبلی</span>تغییر پایه</a><a class="pager-next" href="#summary"><span>بعدی</span>خلاصه‌ی میان‌ترم</a></nav></article>
+<article class="view chapter" id="summary" hidden><header class="chapter-head"><p class="chapter-label">پیوست آ</p><h1>خلاصه‌ی میان‌ترم</h1><span class="chapter-mark" aria-hidden="true">آ</span></header><p class="sum-dl"><a class="btn btn-primary" href="kholase.pdf" target="_blank" rel="noopener" download>دانلود <span lang="en">PDF</span> خلاصه‌ی میان‌ترم</a></p><p><span id="summary-app:summary" label="app:summary"></span></p>
+<p>این پیوست همه‌ی قضیه‌ها، لم‌ها و نتیجه‌های فصل ۰ تا فصل ۱۲ (تا پایان تغییر پایه) را به ترتیب و بدون اثبات کنار هم آورده است؛ در پایان هر بخش هم نکته‌های کلیدی همان فصل آمده است. شماره‌ی هر قضیه همان شماره‌ی آن در متن جزوه است تا اثباتش را راحت پیدا کنید.</p>
+<section class="level2"><h2 id="s-a-1" data-num="آ-۱"><span class="secnum">آ-۱</span>فصل ۱: دستگاه معادلات خطی، بردار و ماتریس</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱‏-‏۲ (تعداد جواب‌ها)</span></div><div class="box-body">
+<p>یک دستگاه خطی روی <span class="math inline">\R</span> یا <span class="math inline">\C</span> یا جواب ندارد، یا یک جواب، یا بی‌شمار جواب دارد.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱‏-‏۴ (ویژگی‌های ضرب داخلی)</span></div><div class="box-body">
+<p>برای هر <span class="math inline">\va,\vb,\vc\in\R^n</span> و عدد <span class="math inline">\alpha</span>: <span class="math inline">\va\cdot\vb=\vb\cdot\va</span>،  <span class="math inline">\va\cdot(\vb+\vc)=\va\cdot\vb+\va\cdot\vc</span>،  <span class="math inline">(\alpha\va)\cdot\vb=\alpha(\va\cdot\vb)</span>، و <span class="math inline">\va\cdot\va\ge0</span> که فقط برای <span class="math inline">\va=\zero</span> صفر است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱‏-‏۵ (ضرب داخلی و زاویه)</span></div><div class="box-body">
+<p>اگر <span class="math inline">\theta</span> زاویه‌ی بین دو بردار ناصفر <span class="math inline">\va,\vb</span> در <span class="math inline">\R^2</span> یا <span class="math inline">\R^3</span> باشد: <span class="math inline">\va\cdot\vb=\norm{\va}\,\norm{\vb}\cos\theta</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱‏-‏۱۰ (ترانهاده و وارون)</span></div><div class="box-body">
+<ol>
+<li><p><span class="math inline">(AB)\T=B\T A\T</span>.</p></li>
+<li><p>ماتریس مربعی <span class="math inline">A</span> <strong>وارون‌پذیر</strong> <span lang="en">(Invertible)</span> است اگر ماتریسی مثل <span class="math inline">A^{-1}</span> باشد که <span class="math inline">AA^{-1}=A^{-1}A=I</span>. وارون <span lang="en">(Inverse)</span> یکتاست و اگر <span class="math inline">A,B</span> وارون‌پذیر باشند، <span class="math inline">(AB)^{-1}=B^{-1}A^{-1}</span>.</p></li>
+</ol>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱‏-‏۱۲ (وارون عمل سطری)</span></div><div class="box-body">
+<p>هر عمل سطری مقدماتی <span class="math inline">e</span> یک وارون <span class="math inline">e_1</span> از <strong>همان نوع</strong> دارد: <span class="math inline">e_1(e(A))=e(e_1(A))=A</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱‏-‏۱۴</span></div><div class="box-body">
+<p>اگر ماتریس‌های افزوده‌ی دو دستگاه هم‌ارز سطری باشند، دو دستگاه جواب‌های یکسانی دارند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱‏-‏۱۷</span></div><div class="box-body">
+<p>اگر <span class="math inline">e</span> یک عمل سطری مقدماتی و <span class="math inline">E=e(I_m)</span> باشد، برای هر ماتریس <span class="math inline">m\times n</span> مثل <span class="math inline">A</span>: <span class="math display">e(A)=EA .</span></p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱‏-‏۱۹</span></div><div class="box-body">
+<p>ماتریس <span class="math inline">B</span> با <span class="math inline">A</span> هم‌ارز سطری است اگر و تنها اگر <span class="math inline">B=PA</span> که <span class="math inline">P</span> حاصل‌ضرب چند ماتریس مقدماتی <span lang="en">(Elementary Matrix)</span> <span class="math inline">m\times m</span> است.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">نتیجه ۱‏-‏۲۰</span></div><div class="box-body">
+<p>هر ماتریس مقدماتی وارون‌پذیر است و وارونش ماتریس مقدماتیِ عمل وارون است؛ پس <span class="math inline">P</span> در قضیه‌ی بالا وارون‌پذیر است.</p>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>هر دستگاه خطی به شکل <span class="math inline">A\vx=\vb</span> است و یا جواب ندارد، یا یک جواب، یا بی‌شمار جواب.</p></li>
+<li><p><span class="math inline">\va\cdot\vb=\va\T\vb</span> یک عدد است و <span class="math inline">\norm{\va}^2=\va\T\va</span>.</p></li>
+<li><p><span class="math inline">A\vx</span> ترکیب خطی ستون‌های <span class="math inline">A</span> است. ضرب ماتریس‌ها شرکت‌پذیر است اما جابه‌جایی نیست.</p></li>
+<li><p>هر عمل سطری مقدماتی وارون‌پذیر است و برابر ضرب از چپ در یک ماتریس مقدماتی است: <span class="math inline">e(A)=EA</span>. پس <span class="math inline">A\sim B\iff B=PA</span>.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-2" data-num="آ-۲"><span class="secnum">آ-۲</span>فصل ۲: فرم‌های پلکانی و حل دستگاه‌های خطی</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۲‏-‏۳</span></div><div class="box-body">
+<p>هر ماتریس <span class="math inline">m\times n</span> با یک ماتریس سطری‌-تحویل‌یافته هم‌ارز سطری <span lang="en">(Row Equivalent)</span> است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۲‏-‏۶</span></div><div class="box-body">
+<p>هر ماتریس با یک ماتریس RREF هم‌ارز سطری است.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">لم ۲‏-‏۸ (عملیات سطری روابط بین ستون‌ها را حفظ می‌کنند)</span></div><div class="box-body">
+<p>اگر <span class="math inline">A</span> و <span class="math inline">B</span> هم‌ارز سطری باشند، برای هر <span class="math inline">\vx</span>:  <span class="math inline">A\vx=\zero\iff B\vx=\zero</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۲‏-‏۱۰ (شرط سازگاری)</span></div><div class="box-body">
+<p>یک دستگاه خطی سازگار <span lang="en">(Consistent)</span> است اگر و تنها اگر آخرین ستون ماتریس افزوده <span lang="en">(Augmented Matrix)</span> محوری <em>نباشد</em>؛ یعنی در فرم پلکانی آن سطری به شکل <span class="math inline">\begin{bmatrix}0&amp;\cdots&amp;0&amp;|&amp;b\end{bmatrix}</span> با <span class="math inline">b\neq0</span> وجود نداشته باشد.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۲‏-‏۱۱ (یکتایی)</span></div><div class="box-body">
+<p>اگر دستگاه سازگار باشد: بدون متغیر آزاد <span lang="en">(Free Variable)</span> <strong>دقیقاً یک جواب</strong> دارد و با دست‌کم یک متغیر آزاد <strong>بی‌شمار جواب</strong>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۲‏-‏۱۴</span></div><div class="box-body">
+<p><span class="math inline">A\vx=\zero</span> جواب نابدیهی دارد اگر و تنها اگر دست‌کم یک متغیر آزاد داشته باشد.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">نتیجه ۲‏-‏۱۵ (مجهول‌های بیشتر از معادله‌ها)</span></div><div class="box-body">
+<p>اگر دستگاه همگن <span lang="en">(Homogeneous)</span> <span class="math inline">n</span> مجهول و <span class="math inline">m</span> معادله داشته باشد و <span class="math inline">n&gt;m</span>، جواب نابدیهی دارد.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۲‏-‏۱۶</span></div><div class="box-body">
+<p><span class="math inline">A\vx=\vb</span> جواب دارد اگر و تنها اگر <span class="math inline">\vb</span> ترکیب خطی <span lang="en">(Linear Combination)</span> ستون‌های <span class="math inline">A</span> باشد.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۲‏-‏۱۷ (جواب عمومی)</span></div><div class="box-body">
+<p>اگر <span class="math inline">\vp</span> یک جواب <span class="math inline">A\vx=\vb</span> باشد، همه‌ی جواب‌ها به شکل <span class="math inline">\vp+\vv_h</span> هستند که <span class="math inline">A\vv_h=\zero</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۲‏-‏۲۰ (وجود تجزیه‌ی <span class="math inline">LU</span>)</span></div><div class="box-body">
+<p>اگر ماتریس مربعی <span class="math inline">A</span> را بتوان <strong>بدون جابه‌جایی سطرها</strong> به فرم پلکانی رساند، <span class="math inline">A</span> تجزیه‌ی <span class="math inline">LU</span> دارد.</p>
+</div></div>
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">A\vx=\vb\iff L\underbrace{(U\vx)}_{\vy}=\vb\iff
+\begin{cases}L\vy=\vb &amp; \text{(از بالا به پایین)}\\ U\vx=\vy &amp; \text{(از پایین به بالا)}\end{cases}</span></p>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>هر ماتریس با یک و فقط یک ماتریس RREF هم‌ارز سطری است؛ عملیات سطری روابط بین ستون‌ها را حفظ می‌کنند.</p></li>
+<li><p>دستگاه سازگار است <span class="math inline">\iff</span> ستون آخر ماتریس افزوده محوری نیست. اگر سازگار باشد: بدون متغیر آزاد یک جواب، با متغیر آزاد بی‌شمار جواب.</p></li>
+<li><p><span class="math inline">A\vx=\zero</span> جواب نابدیهی دارد <span class="math inline">\iff</span> متغیر آزاد دارد (مثلاً وقتی <span class="math inline">n&gt;m</span>).</p></li>
+<li><p><span class="math inline">A\vx=\vb</span> جواب دارد <span class="math inline">\iff</span> <span class="math inline">\vb</span> ترکیب خطی ستون‌های <span class="math inline">A</span> است؛ جواب عمومی = یک جواب خصوصی + جواب‌های همگن.</p></li>
+<li><p>اگر حذف بدون جابه‌جایی ممکن باشد <span class="math inline">A=LU</span> و درایه‌های <span class="math inline">L</span> همان ضرب‌کننده‌های حذف‌اند.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-3" data-num="آ-۳"><span class="secnum">آ-۳</span>فصل ۳: فضای برداری</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۳‏-‏۳ (ویژگی‌های پایه)</span></div><div class="box-body">
+<p>در هر فضای برداری، برای هر <span class="math inline">\vx,\vy,\vz\in V</span> و <span class="math inline">\alpha\in\F</span>:</p>
+<ol>
+<li><p><strong>قانون حذف:</strong> اگر <span class="math inline">\vx+\vy=\vx+\vz</span> آن‌گاه <span class="math inline">\vy=\vz</span>.</p></li>
+<li><p>بردار صفر و قرینه‌ی هر بردار یکتاست.</p></li>
+<li><p><span class="math inline">0\vx=\zero</span> و <span class="math inline">\alpha\zero=\zero</span>.</p></li>
+<li><p><span class="math inline">(-1)\vx=-\vx</span>.</p></li>
+<li><p>اگر <span class="math inline">\alpha\vx=\zero</span> آن‌گاه <span class="math inline">\alpha=0</span> یا <span class="math inline">\vx=\zero</span>.</p></li>
+</ol>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>فضای برداری: مجموعه‌ای بسته تحت جمع و ضرب اسکالر که هشت اصل در آن برقرار است.</p></li>
+<li><p>نتایج: صفر و قرینه یکتا هستند، <span class="math inline">0\vx=\zero</span>، <span class="math inline">\alpha\zero=\zero</span>، <span class="math inline">(-1)\vx=-\vx</span> و اگر <span class="math inline">\alpha\vx=\zero</span> آن‌گاه <span class="math inline">\alpha=0</span> یا <span class="math inline">\vx=\zero</span>.</p></li>
+<li><p>مثال‌ها: <span class="math inline">\R^n</span>، <span class="math inline">M_{m,n}</span>، <span class="math inline">\F^X</span>، <span class="math inline">P(\R)</span>، <span class="math inline">P_n(\R)</span> و توابع پیوسته.</p></li>
+<li><p>برای رد کردن، یک مثال نقض برای یک اصل (یا بستاری) کافی است.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-4" data-num="آ-۴"><span class="secnum">آ-۴</span>فصل ۴: زیرفضا</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۴‏-‏۲ (محک زیرفضا)</span></div><div class="box-body">
+<p>زیرمجموعه‌ی <span class="math inline">H\subseteq V</span> زیرفضاست اگر و تنها اگر</p>
+<ol>
+<li><p><span class="math inline">\zero\in H</span>؛</p></li>
+<li><p><span class="math inline">\vu,\vv\in H\Rightarrow\vu+\vv\in H</span>؛</p></li>
+<li><p><span class="math inline">\vu\in H\Rightarrow c\vu\in H</span>.</p></li>
+</ol>
+<p>معادلاً: <span class="math inline">H</span> ناتهی باشد و برای هر <span class="math inline">\vb,\vc\in H</span> و هر اسکالر <span class="math inline">\alpha</span>، <span class="math inline">\alpha\vb+\vc\in H</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۴‏-‏۴</span></div><div class="box-body">
+<p>اشتراک هر تعداد زیرفضای <span class="math inline">V</span>، زیرفضای <span class="math inline">V</span> است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۴‏-‏۵ (اجتماع زیرفضاها)</span></div><div class="box-body">
+<p><span class="math inline">W_1\cup W_2</span> زیرفضاست اگر و تنها اگر <span class="math inline">W_1\subseteq W_2</span> یا <span class="math inline">W_2\subseteq W_1</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۴‏-‏۷</span></div><div class="box-body">
+<p><span class="math inline">\Span\{\vv_1,\dots,\vv_p\}</span> زیرفضای <span class="math inline">V</span> است و کوچک‌ترین زیرفضایی است که همه‌ی <span class="math inline">\vv_i</span>ها را دارد.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۴‏-‏۱۰</span></div><div class="box-body">
+<p><span class="math inline">W_1+\dots+W_m</span> زیرفضای <span class="math inline">V</span> و کوچک‌ترین زیرفضای شامل همه‌ی <span class="math inline">W_i</span>هاست.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۴‏-‏۱۲ (محک جمع مستقیم)</span></div><div class="box-body">
+<p><span class="math inline">U+W</span> جمع مستقیم است اگر و تنها اگر <span class="math inline">U\cap W=\{\zero\}</span>.</p>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>محک زیرفضا: ناتهی و <span class="math inline">\alpha\vb+\vc\in U</span>. اگر <span class="math inline">\zero\notin U</span>، زیرفضا نیست.</p></li>
+<li><p>اشتراک زیرفضاها زیرفضاست؛ اجتماع فقط وقتی که یکی درون دیگری باشد.</p></li>
+<li><p><span class="math inline">\Span</span> کوچک‌ترین زیرفضای شامل بردارهاست؛ <span class="math inline">W_1+W_2</span> کوچک‌ترین زیرفضای شامل هر دو.</p></li>
+<li><p><span class="math inline">U\oplus W\iff U\cap W=\{\zero\}</span>.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-5" data-num="آ-۵"><span class="secnum">آ-۵</span>فصل ۵: استقلال خطی</h2>
+<div class="keyformula"><div class="box-body">
+<p>ستون‌های <span class="math inline">A</span> مستقل‌اند  <span class="math inline">\iff</span> <span class="math inline">A\vx=\zero</span> فقط جواب بدیهی دارد  <span class="math inline">\iff</span> همه‌ی ستون‌ها محوری‌اند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۵‏-‏۳</span></div><div class="box-body">
+<p>هر مجموعه‌ی شامل <span class="math inline">\zero</span> وابسته است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۵‏-‏۴ (مشخصه‌ی مجموعه‌های وابسته)</span></div><div class="box-body">
+<p>مجموعه‌ی <span class="math inline">\{\vv_1,\dots,\vv_n\}</span> (<span class="math inline">n\ge2</span>) وابسته است اگر و تنها اگر یکی از بردارها ترکیب خطی بقیه باشد. در واقع اگر وابسته باشد و <span class="math inline">\vv_1\neq\zero</span>، یک <span class="math inline">\vv_j</span> (<span class="math inline">j&gt;1</span>) ترکیب خطی <strong>بردارهای قبل از خودش</strong> است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۵‏-‏۵</span></div><div class="box-body">
+<p>هر <span class="math inline">p</span> بردار در <span class="math inline">\R^n</span> با <span class="math inline">p&gt;n</span> وابسته‌اند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۵‏-‏۷ (حذف بردار اضافی)</span></div><div class="box-body">
+<p>اگر <span class="math inline">c_1\vv_1+\dots+c_n\vv_n=\zero</span> و <span class="math inline">c_1\neq0</span>، آن‌گاه <span class="math inline">\Span\{\vv_1,\dots,\vv_n\}=\Span\{\vv_2,\dots,\vv_n\}</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۵‏-‏۸ (یکتایی نمایش)</span></div><div class="box-body">
+<p>اگر <span class="math inline">\vv_1,\dots,\vv_n</span> مستقل باشند، ضرایب نمایش <span class="math inline">\vx=\beta_1\vv_1+\dots+\beta_n\vv_n</span> یکتا هستند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۵‏-‏۹</span></div><div class="box-body">
+<p>ابرمجموعه‌ی هر مجموعه‌ی وابسته، وابسته است؛ و زیرمجموعه‌ی ناتهی هر مجموعه‌ی مستقل، مستقل است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۵‏-‏۱۰</span></div><div class="box-body">
+<p>بردارهای شکل برداری جواب عمومی <span class="math inline">A\vx=\zero</span> (یکی برای هر متغیر آزاد <span lang="en">(Free Variable)</span>) مستقل‌اند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۵‏-‏۱۳</span></div><div class="box-body">
+<p><span class="math inline">1,x,\dots,x^n</span> مستقل خطی‌اند.</p>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>مستقل: <span class="math inline">\sum\lambda_i\vv_i=\zero</span> فقط جواب بدیهی دارد؛ یعنی هیچ برداری ترکیب خطی بقیه نیست.</p></li>
+<li><p>ستون‌های <span class="math inline">A</span> مستقل‌اند <span class="math inline">\iff</span> همه‌ی ستون‌ها محوری‌اند.</p></li>
+<li><p>شامل <span class="math inline">\zero</span> یا بیش از <span class="math inline">n</span> بردار در <span class="math inline">\R^n</span> <span class="math inline">\Rightarrow</span> وابسته.</p></li>
+<li><p>بردار وابسته را می‌شود بدون تغییر پوشش حذف کرد؛ نمایش بر حسب بردارهای مستقل یکتاست.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-6" data-num="آ-۶"><span class="secnum">آ-۶</span>فصل ۶: پایه و بُعد</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۶‏-‏۴ (قضیه‌ی مجموعه‌ی مولد)</span></div><div class="box-body">
+<p>اگر <span class="math inline">S=\{\vv_1,\dots,\vv_p\}</span> زیرفضای <span class="math inline">H\neq\{\zero\}</span> را تولید کند، زیرمجموعه‌ای از <span class="math inline">S</span> پایه‌ی <span class="math inline">H</span> است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۶‏-‏۵ (مستقل‌ها حداکثر به تعداد مولدها)</span></div><div class="box-body">
+<p>اگر <span class="math inline">V</span> توسط <span class="math inline">\{\vx_1,\dots,\vx_m\}</span> تولید شود، هر مجموعه‌ی مستقل در <span class="math inline">V</span> حداکثر <span class="math inline">m</span> عضو دارد.</p>
+<div class="center">
+<p><strong>تعداد بردارهای مستقل  <span class="math inline">\le</span>  تعداد بردارهای مولد</strong></p>
+</div>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۶‏-‏۶ (همه‌ی پایه‌ها هم‌اندازه‌اند)</span></div><div class="box-body">
+<p>هر دو پایه‌ی یک فضای متناهی‌البُعد تعداد عضو یکسانی دارند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۶‏-‏۸</span></div><div class="box-body">
+<p>اگر <span class="math inline">\dim V=m</span>، آن‌گاه (آ) هر مجموعه با بیش از <span class="math inline">m</span> بردار وابسته است؛ (ب) هیچ مجموعه با کمتر از <span class="math inline">m</span> بردار <span class="math inline">V</span> را تولید نمی‌کند.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">لم ۶‏-‏۹</span></div><div class="box-body">
+<p>اگر <span class="math inline">S</span> مستقل باشد و <span class="math inline">\vu\notin\Span(S)</span>، آن‌گاه <span class="math inline">S\cup\{\vu\}</span> مستقل است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۶‏-‏۱۰ (گسترش به پایه)</span></div><div class="box-body">
+<p>اگر <span class="math inline">W</span> زیرفضای فضای متناهی‌البُعد <span class="math inline">V</span> باشد، هر زیرمجموعه‌ی مستقل <span class="math inline">W</span> متناهی است و به یک پایه‌ی <span class="math inline">W</span> گسترش می‌یابد.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">نتیجه ۶‏-‏۱۱</span></div><div class="box-body">
+<p>در فضای متناهی‌البُعد <span class="math inline">V</span>، هر مجموعه‌ی مستقل بخشی از یک پایه‌ی <span class="math inline">V</span> است (<span class="math inline">W=V</span>).</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">نتیجه ۶‏-‏۱۲</span></div><div class="box-body">
+<p>اگر <span class="math inline">W</span> زیرفضای <strong>سره</strong> <span lang="en">(Proper)</span> (<span class="math inline">W\neq V</span>) فضای متناهی‌البُعد <span class="math inline">V</span> باشد، <span class="math inline">\dim W&lt;\dim V</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۶‏-‏۱۳</span></div><div class="box-body">
+<p>اگر <span class="math inline">\dim V=n</span>:</p>
+<ol>
+<li><p>هر فهرست مستقل به یک پایه گسترش می‌یابد؛ هر فهرست مولد یک پایه در خود دارد.</p></li>
+<li><p>هر <span class="math inline">n</span> بردار <strong>مستقل</strong>، پایه است؛ و هر <span class="math inline">n</span> بردار <strong>مولد</strong>، پایه است.</p></li>
+</ol>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۶‏-‏۱۴ (فرمول بُعد)</span></div><div class="box-body">
+<p>برای زیرفضاهای متناهی‌البُعد <span class="math inline">W_1,W_2</span>:</p>
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">\dim W_1+\dim W_2=\dim(W_1\cap W_2)+\dim(W_1+W_2).</span></p>
+</div></div>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۶‏-‏۱۸ (نگاشت مختصات)</span></div><div class="box-body">
+<p><span class="math inline">\coord{\vu+\vv}{\mathcal{B}}=\coord{\vu}{\mathcal{B}}+\coord{\vv}{\mathcal{B}}</span> و <span class="math inline">\coord{c\vu}{\mathcal{B}}=c\coord{\vu}{\mathcal{B}}</span>. به‌علاوه <span class="math inline">\vu_1,\dots,\vu_k</span> مستقل‌اند اگر و تنها اگر بردارهای مختصاتشان مستقل باشند.</p>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>پایه = مستقل + مولد. هر مجموعه‌ی مولد <span lang="en">(Spanning Set)</span> متناهی یک پایه در خود دارد و هر مجموعه‌ی مستقل به پایه گسترش می‌یابد.</p></li>
+<li><p>تعداد مستقل‌ها <span class="math inline">\le</span> تعداد مولدها؛ پس همه‌ی پایه‌ها هم‌اندازه‌اند و <span class="math inline">\dim V</span> خوش‌تعریف است.</p></li>
+<li><p>در فضای <span class="math inline">n</span>-بعدی: <span class="math inline">n</span> بردار مستقل یا <span class="math inline">n</span> بردار مولد، پایه‌اند؛ زیرفضای سره <span lang="en">(Proper Subspace)</span> بُعد کمتری دارد.</p></li>
+<li><p><span class="math inline">\dim W_1+\dim W_2=\dim(W_1\cap W_2)+\dim(W_1+W_2)</span>.</p></li>
+<li><p>مختصات نسبت به پایه‌ی مرتب یکتاست و با جمع و ضرب اسکالر سازگار <span lang="en">(Consistent)</span> است.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-7" data-num="آ-۷"><span class="secnum">آ-۷</span>فصل ۷: رتبه‌ی ماتریس و چهار زیرفضای اساسی</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۲</span></div><div class="box-body">
+<p>ماتریس‌های هم‌ارز سطری <span lang="en">(Row Equivalent)</span> فضای سطری <span lang="en">(Row Space)</span> یکسانی دارند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۳</span></div><div class="box-body">
+<p>اگر <span class="math inline">B</span> فرم پلکانی <span lang="en">(Echelon Form)</span> <span class="math inline">A</span> باشد، <strong>سطرهای ناصفر <span class="math inline">B</span></strong> پایه‌ای برای <span class="math inline">\Row(A)</span> هستند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۴ (ستون‌های محوری)</span></div><div class="box-body">
+<p>ستون‌های محوری <span lang="en">(Pivot Columns)</span> <strong>خودِ</strong> <span class="math inline">A</span> (ستون‌هایی که در <span class="math inline">\RREF(A)</span> محوری‌اند) پایه‌ای برای <span class="math inline">\Col(A)</span> هستند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۷</span></div><div class="box-body">
+<p><span class="math inline">\Nul(A)</span> زیرفضای <span class="math inline">\F^n</span> است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۱۰ (رتبه-پوچی، نسخه‌ی ستونی)</span></div><div class="box-body">
+<p><span class="math inline">\nullity(A)+\ColRank(A)=n</span>.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">لم ۷‏-‏۱۱</span></div><div class="box-body">
+<p>برای ماتریس حقیقی <span class="math inline">A</span>: <span class="math inline">\Nul(A\T A)=\Nul(A)</span>.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">لم ۷‏-‏۱۲</span></div><div class="box-body">
+<p><span class="math inline">\ColRank(A\T A)=\ColRank(A)</span>.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">لم ۷‏-‏۱۳</span></div><div class="box-body">
+<p><span class="math inline">\Col(BD)\subseteq\Col(B)</span>؛ پس <span class="math inline">\ColRank(BD)\le\ColRank(B)</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۱۴ (رتبه‌ی ستونی = رتبه‌ی سطری)</span></div><div class="box-body">
+<p>برای هر ماتریس <span class="math inline">A</span>: <span class="math inline">\ColRank(A)=\RowRank(A)</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۱۶ (قضیه‌ی رتبه-پوچی)</span></div><div class="box-body">
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">\rank(A)+\nullity(A)=n=\text{تعداد ستون‌ها}.</span></p>
+</div></div>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۱۷</span></div><div class="box-body">
+<p><span class="math inline">\rank(AB)\le\min\{\rank(A),\rank(B)\}</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۱۹ (قضیه‌ی ماتریس وارون‌پذیر)</span></div><div class="box-body">
+<p>برای <span class="math inline">A_{n\times n}</span> این گزاره‌ها هم‌ارزند:</p>
+<ol type="a">
+<li><p><span class="math inline">A</span> وارون‌پذیر <span lang="en">(Invertible)</span> است.</p></li>
+<li><p><span class="math inline">\RREF(A)=I_n</span>.</p></li>
+<li><p><span class="math inline">\rank(A)=n</span>.</p></li>
+<li><p><span class="math inline">\Nul(A)=\{\zero\}</span>.</p></li>
+<li><p>ستون‌های <span class="math inline">A</span> مستقل‌اند.</p></li>
+<li><p>ستون‌های <span class="math inline">A</span>، <span class="math inline">\R^n</span> را تولید می‌کنند.</p></li>
+<li><p><span class="math inline">A\vx=\vb</span> برای هر <span class="math inline">\vb</span> جواب دارد.</p></li>
+<li><p><span class="math inline">A</span> حاصل‌ضرب ماتریس‌های مقدماتی است.</p></li>
+</ol>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۷‏-‏۲۰ (تعامد)</span></div><div class="box-body">
+<p><span class="math inline">\Nul(A)\perp\Row(A)</span> و <span class="math inline">\Nul(A\T)\perp\Col(A)</span>.</p>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>عملیات سطری <span class="math inline">\Row</span> و <span class="math inline">\Nul</span> را حفظ می‌کنند، اما <span class="math inline">\Col</span> را نه.</p></li>
+<li><p>پایه‌ها: سطرهای ناصفر فرم پلکانی (<span class="math inline">\Row</span>)، ستون‌های محوری خودِ <span class="math inline">A</span> (<span class="math inline">\Col</span>)، بردارهای جواب برداری-پارامتری (<span class="math inline">\Nul</span>).</p></li>
+<li><p><span class="math inline">\rank(A)=\ColRank=\RowRank</span> و <span class="math inline">\rank(A)+\nullity(A)=n</span>؛ <span class="math inline">\rank(AB)\le\min(\rank A,\rank B)</span>.</p></li>
+<li><p><span class="math inline">A_{n\times n}</span> وارون‌پذیر <span class="math inline">\iff\rank A=n\iff\Nul(A)=\{\zero\}\iff\RREF(A)=I</span>.</p></li>
+<li><p><span class="math inline">\Nul(A)\perp\Row(A)</span> و <span class="math inline">\Nul(A\T)\perp\Col(A)</span>؛ بُعدها: <span class="math inline">r,\ n-r,\ r,\ m-r</span>.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-8" data-num="آ-۸"><span class="secnum">آ-۸</span>فصل ۸: فرم‌های خطی، ضرب داخلی و نُرم</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۸‏-‏۲</span></div><div class="box-body">
+<p>برای بردار ثابت <span class="math inline">\va</span>، تابع <span class="math inline">f(\vx)=\va\T\vx</span> خطی است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۸‏-‏۳</span></div><div class="box-body">
+<p>برعکس، هر تابع خطی <span class="math inline">f:\R^n\to\R</span> به شکل <span class="math inline">f(\vx)=\va\T\vx</span> است، با <span class="math inline">\va=\big(f(\ve_1),\dots,f(\ve_n)\big)</span> که <strong>یکتاست</strong>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۸‏-‏۷</span></div><div class="box-body">
+<p>هر فرم دوخطی روی <span class="math inline">\R^n\times\R^n</span> به شکل <span class="math inline">f(\vv,\vw)=\vv\T A\vw</span> با <span class="math inline">A_{ij}=f(\ve_i,\ve_j)</span> است؛ و <span class="math inline">f</span> متقارن است اگر و تنها اگر <span class="math inline">A\T=A</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۸‏-‏۱۴ (نامساوی کوشی-شوارتز)</span></div><div class="box-body">
+<p>با <span class="math inline">\norm{\vx}=\sqrt{\inner{\vx}{\vx}}</span>:</p>
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">\abs{\inner{\vx}{\vy}}\le\norm{\vx}\,\norm{\vy},</span></p>
+</div></div>
+<p>و تساوی فقط وقتی است که یکی مضرب دیگری باشد.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۸‏-‏۱۵</span></div><div class="box-body">
+<p><span class="math inline">\norm{\vx}=\sqrt{\inner{\vx}{\vx}}</span> یک نُرم است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۸‏-‏۱۷ (نُرم مجموع)</span></div><div class="box-body">
+<p>در <span class="math inline">\R^n</span>: <span class="math inline">\norm{\vx+\vy}^2=\norm{\vx}^2+2\vx\T\vy+\norm{\vy}^2</span>. پس <span class="math inline">\vx\perp\vy</span> اگر و تنها اگر <span class="math inline">\norm{\vx+\vy}^2=\norm{\vx}^2+\norm{\vy}^2</span> (<strong>فیثاغورس</strong>).</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۸‏-‏۱۹</span></div><div class="box-body">
+<p>اگر <span class="math inline">\norm{\cdot}</span> نُرم باشد، <span class="math inline">d(\vx,\vy)=\norm{\vx-\vy}</span> متر است.</p>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>هر تابع خطی <span class="math inline">\R^n\to\R</span> به شکل یکتای <span class="math inline">\va\T\vx</span> است؛ هر فرم دوخطی به شکل <span class="math inline">\vv\T A\vw</span> و <span class="math inline">[f]_{\mathcal B}=P\T AP</span>.</p></li>
+<li><p>ضرب داخلی: (مزدوج‌)متقارن، خطی در آرگومان اول، مثبت معین. نمونه‌ها: <span class="math inline">\vx\T\vy</span>، <span class="math inline">\tr(X\T Y)</span>، <span class="math inline">\int fg</span>.</p></li>
+<li><p>کوشی-شوارتز: <span class="math inline">\abs{\inner{\vx}{\vy}}\le\norm\vx\norm\vy</span>.</p></li>
+<li><p>ضرب داخلی <span class="math inline">\to</span> نُرم <span class="math inline">\to</span> متر، اما برعکسشان لزوماً نه.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-9" data-num="آ-۹"><span class="secnum">آ-۹</span>فصل ۹: تعامد</h2>
+<div class="keyformula"><div class="box-body">
+<p><span class="math inline">\vu\perp\vv\iff\norm{\vu+\vv}^2=\norm{\vu}^2+\norm{\vv}^2</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۹‏-‏۲</span></div><div class="box-body">
+<p>اگر <span class="math inline">S=\{\va_1,\dots,\va_k\}</span> مجموعه‌ای متعامد از بردارهای <strong>ناصفر</strong> در <span class="math inline">\R^n</span> باشد، <span class="math inline">S</span> مستقل خطی <span lang="en">(Linearly Independent)</span> است و پایه‌ای برای <span class="math inline">\Span(S)</span> است. به‌ویژه اگر <span class="math inline">k=n</span>، <span class="math inline">S</span> پایه‌ای برای <span class="math inline">\R^n</span> است.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">نتیجه ۹‏-‏۳ (ضرایب با ضرب داخلی)</span></div><div class="box-body">
+<p>اگر <span class="math inline">\va_1,\dots,\va_k</span> متعامد و ناصفر باشند و <span class="math inline">\vy=c_1\va_1+\dots+c_k\va_k</span>، آن‌گاه <span class="math display">c_j=\frac{\vy\T\va_j}{\va_j\T\va_j}.</span> اگر یکامتعامد باشند، <span class="math inline">c_j=\va_j\T\vy</span>؛ پس <span class="math inline">\vy</span> ترکیب خطی آن‌هاست اگر و تنها اگر</p>
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">\vy=(\va_1\T\vy)\,\va_1+\dots+(\va_k\T\vy)\,\va_k .</span></p>
+</div></div>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۹‏-‏۶</span></div><div class="box-body">
+<p>اگر هر بردار پایه‌ی <span class="math inline">W_1</span> بر هر بردار پایه‌ی <span class="math inline">W_2</span> عمود باشد، <span class="math inline">W_1\perp W_2</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۹‏-‏۹</span></div><div class="box-body">
+<p><span class="math inline">W^\perp</span> زیرفضای <span class="math inline">\R^n</span> است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۹‏-‏۱۰</span></div><div class="box-body">
+<p><span class="math inline">W\cap W^\perp=\{\zero\}</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۹‏-‏۱۳ (درستی گرام-اشمیت)</span></div><div class="box-body">
+<p>اگر <span class="math inline">\va_1,\dots,\va_k</span> مستقل باشند، الگوریتم متوقف نمی‌شود و برای هر <span class="math inline">i</span>:</p>
+<ol>
+<li><p><span class="math inline">\vq_1,\dots,\vq_i</span> یکامتعامدند؛</p></li>
+<li><p><span class="math inline">\vq_i</span> ترکیب خطی <span class="math inline">\va_1,\dots,\va_i</span> است و <span class="math inline">\va_i</span> ترکیب خطی <span class="math inline">\vq_1,\dots,\vq_i</span>؛</p></li>
+<li><p><span class="math inline">\Span\{\vq_1,\dots,\vq_i\}=\Span\{\va_1,\dots,\va_i\}</span>.</p></li>
+</ol>
+<p>پس <span class="math inline">\{\vq_1,\dots,\vq_k\}</span> پایه‌ای یکامتعامد برای <span class="math inline">\Span\{\va_1,\dots,\va_k\}</span> است.</p>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">نتیجه ۹‏-‏۱۴ (وجود پایه‌ی یکامتعامد)</span></div><div class="box-body">
+<p>هر فضای ضرب داخلی متناهی‌البُعد <span lang="en">(Finite-Dimensional)</span> یک پایه‌ی یکامتعامد دارد.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۹‏-‏۱۵</span></div><div class="box-body">
+<p>برای <span class="math inline">A_{m\times n}</span> حقیقی:</p>
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">\Nul(A)=\Row(A)^\perp\subseteq\R^n,</span> <span class="math display">\Nul(A\T)=\Col(A)^\perp\subseteq\R^m .</span></p>
+</div></div>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>یکامتعامد یعنی <span class="math inline">\va_i\T\va_j=\delta_{ij}</span>. هر مجموعه‌ی متعامدِ ناصفر مستقل است.</p></li>
+<li><p>ضرایب ترکیب خطی: <span class="math inline">c_j=\frac{\vy\T\va_j}{\va_j\T\va_j}</span>؛ برای یکامتعامد <span class="math inline">c_j=\va_j\T\vy</span>.</p></li>
+<li><p><span class="math inline">W^\perp</span> زیرفضاست و <span class="math inline">W\cap W^\perp=\{\zero\}</span>. متعامد بودن با مکمل بودن فرق دارد.</p></li>
+<li><p>گرام-اشمیت: کم کردن سایه‌ها و نرمال‌سازی؛ پوشش را حفظ می‌کند، وابستگی را تشخیص می‌دهد و <span class="math inline">O(nk^2)</span> هزینه دارد.</p></li>
+<li><p>هر فضای ضرب داخلی متناهی‌البُعد پایه‌ی یکامتعامد دارد.</p></li>
+<li><p><span class="math inline">\Nul(A)=\Row(A)^\perp</span> و <span class="math inline">\Nul(A\T)=\Col(A)^\perp</span>.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-10" data-num="آ-۱۰"><span class="secnum">آ-۱۰</span>فصل ۱۰: وارون ماتریس</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۲ (یکتایی وارون)</span></div><div class="box-body">
+<p>وارون ماتریس مربعی یکتاست.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۳</span></div><div class="box-body">
+<p>ماتریس مربعی وارون‌پذیر است اگر و تنها اگر ستون‌هایش مستقل باشند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۵ (وارون چپ و استقلال ستون‌ها)</span></div><div class="box-body">
+<p>ماتریس چپ‌وارون‌پذیر است اگر و تنها اگر ستون‌هایش مستقل باشند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۸ (وارون راست و استقلال سطرها)</span></div><div class="box-body">
+<p>ماتریس راست‌وارون‌پذیر است اگر و تنها اگر سطرهایش مستقل باشند. چنین ماتریسی پهن یا مربعی است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۰</span></div><div class="box-body">
+<p>برای ماتریس مربعی <span class="math inline">A</span>: اگر <span class="math inline">A</span> وارون چپ یا راست داشته باشد، وارون‌پذیر است و آن وارون همان <span class="math inline">A^{-1}</span> است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۱ (روش گاوس-جردن برای وارون)</span></div><div class="box-body">
+<p>فرض کنید <span class="math inline">A</span> ماتریس <span class="math inline">n\times n</span> باشد و عملیات سطری <span class="math inline">e_1,\dots,e_k</span> (با ماتریس‌های مقدماتی <span class="math inline">E_1,\dots,E_k</span>) ماتریس <span class="math inline">[A\,|\,I]</span> را به <span class="math inline">[R\,|\,X]</span> ببرند، که <span class="math inline">R=\RREF(A)</span>. آن‌گاه:</p>
+<ol>
+<li><p>اگر <span class="math inline">R=I</span>، ماتریس <span class="math inline">A</span> وارون‌پذیر است و <span class="math inline">X=A^{-1}</span>.</p></li>
+<li><p>اگر <span class="math inline">R\neq I</span>، ماتریس <span class="math inline">A</span> وارون‌پذیر نیست.</p></li>
+</ol>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۳ (ماتریس مقدماتی)</span></div><div class="box-body">
+<p>هر ماتریس مقدماتی <span lang="en">(Elementary Matrix)</span> وارون‌پذیر است و وارونش ماتریس مقدماتیِ همان نوع است که آن را به <span class="math inline">I</span> برمی‌گرداند (نتیجه‌ی <a href="#cor-elem-invertible">۱‏-‏۲۰</a>).</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۴</span></div><div class="box-body">
+<p>اگر <span class="math inline">A</span> و <span class="math inline">B</span> وارون‌پذیر <span class="math inline">n\times n</span> باشند، <span class="math inline">k</span> عدد صحیح مثبت و <span class="math inline">c\neq0</span>:</p>
+<ol>
+<li><p><span class="math inline">A^{-1}</span> وارون‌پذیر است و <span class="math inline">(A^{-1})^{-1}=A</span>.</p></li>
+<li><p><span class="math inline">(AB)^{-1}=B^{-1}A^{-1}</span>؛ و در حالت کلی <span class="math inline">(A_1\cdots A_k)^{-1}=A_k^{-1}\cdots A_1^{-1}</span>.</p></li>
+<li><p><span class="math inline">(A^k)^{-1}=(A^{-1})^k=:A^{-k}</span> و <span class="math inline">A^kA^l=A^{k+l}</span> برای هر <span class="math inline">k,l\in\Z</span> (با <span class="math inline">A^0=I</span>).</p></li>
+<li><p><span class="math inline">(cA)^{-1}=\frac1cA^{-1}</span>.</p></li>
+<li><p><span class="math inline">A\T</span> وارون‌پذیر است و <span class="math inline">(A\T)^{-1}=(A^{-1})\T</span>.</p></li>
+</ol>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۵ (دستگاه مربعی)</span></div><div class="box-body">
+<p><span class="math inline">A\vx=\vb</span> (<span class="math inline">n</span> معادله، <span class="math inline">n</span> مجهول) <strong>دقیقاً یک جواب</strong> <span class="math inline">C\vb</span> دارد اگر و تنها اگر <span class="math inline">A</span> وارون‌پذیر و <span class="math inline">C=A^{-1}</span> باشد.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۶ (ماتریس مثلثی)</span></div><div class="box-body">
+<p>ماتریس بالامثلثی یا پایین‌مثلثی با درایه‌های قطری ناصفر وارون‌پذیر است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۰‏-‏۱۷</span></div><div class="box-body">
+<p>(الف) اگر <span class="math inline">M</span> وارون‌پذیر باشد، <span class="math inline">\rank(M)=\rank(M^{-1})=n</span>. (ب) اگر <span class="math inline">A_{m\times n}</span> و <span class="math inline">B_{n\times n}</span> وارون‌پذیر باشد، <span class="math inline">\rank(AB)=\rank(A)</span>.</p>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p>چپ‌وارون‌پذیر <span class="math inline">\iff</span> ستون‌ها مستقل (وارون: <span class="math inline">(A\T A)^{-1}A\T</span>)؛ راست‌وارون‌پذیر <span class="math inline">\iff</span> سطرها مستقل. وارون یک‌طرفه یکتا نیست.</p></li>
+<li><p>وارون چپ: حداکثر یک جواب (باید بررسی شود)؛ وارون راست: همیشه جواب هست.</p></li>
+<li><p>برای ماتریس مربعی وارون چپ و راست یکی‌اند و ستون‌ها و سطرها هر دو مستقل‌اند.</p></li>
+<li><p><span class="math inline">[A\,|\,I]\to[I\,|\,A^{-1}]</span>؛ <span class="math inline">(AB)^{-1}=B^{-1}A^{-1}</span> و <span class="math inline">(A\T)^{-1}=(A^{-1})\T</span>.</p></li>
+<li><p>مثلثی با قطر ناصفر وارون‌پذیر است؛ <span class="math inline">\rank(AB)=\rank(A)</span> وقتی <span class="math inline">B</span> وارون‌پذیر باشد.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-11" data-num="آ-۱۱"><span class="secnum">آ-۱۱</span>فصل ۱۱: تبدیل خطی</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۱‏-‏۲ (تعیین تبدیل با تصویر پایه)</span></div><div class="box-body">
+<p>اگر <span class="math inline">(\vv_1,\dots,\vv_n)</span> پایه‌ی <span lang="en">(Basis)</span> مرتب <span lang="en">(Ordered Basis)</span> <span class="math inline">V</span> باشد و <span class="math inline">\vw_1,\dots,\vw_n\in W</span> دلخواه، تبدیل خطی یکتای <span class="math inline">T:V\to W</span> با <span class="math inline">T(\vv_i)=\vw_i</span> وجود دارد.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۱‏-‏۴</span></div><div class="box-body">
+<p><span class="math inline">S+T</span>، <span class="math inline">\lambda T</span> و <span class="math inline">ST</span> خطی‌اند و <span class="math inline">\mathcal{L}(V,W)</span> با این جمع و ضرب اسکالر یک فضای برداری است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۱‏-‏۶</span></div><div class="box-body">
+<p><span class="math inline">\Null(T)</span> زیرفضای <span class="math inline">V</span> و <span class="math inline">\Range(T)</span> زیرفضای <span class="math inline">W</span> است.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۱‏-‏۹</span></div><div class="box-body">
+<p><span class="math inline">T</span> یک‌به‌یک است اگر و تنها اگر <span class="math inline">\Null(T)=\{\zero\}</span> (یعنی <span class="math inline">T(\vx)=\zero</span> فقط جواب بدیهی دارد).</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۱‏-‏۱۰ (رتبه-پوچی برای تبدیل خطی)</span></div><div class="box-body">
+<p>اگر <span class="math inline">V</span> متناهی‌البُعد <span lang="en">(Finite-Dimensional)</span> و <span class="math inline">T\in\mathcal{L}(V,W)</span> باشد، <span class="math inline">\Range(T)</span> متناهی‌البُعد است و</p>
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">\dim V=\dim\Null(T)+\dim\Range(T).</span></p>
+</div></div>
+</div></div>
+<div class="box box-lemma"><div class="box-title"><span class="box-kind">نتیجه ۱۱‏-‏۱۱</span></div><div class="box-body">
+<p>تبدیل خطی به فضایی با بُعد <span lang="en">(Dimension)</span> کمتر هرگز یک‌به‌یک نیست و تبدیل خطی به فضایی با بُعد بیشتر هرگز پوشا نیست.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۱‏-‏۱۳</span></div><div class="box-body">
+<p>وارون تبدیل وارون‌پذیر یکتاست و با <span class="math inline">T^{-1}</span> نشان داده می‌شود.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۱‏-‏۱۵</span></div><div class="box-body">
+<p>(الف) <span class="math inline">T</span> وارون‌پذیر است اگر و تنها اگر یک‌به‌یک و پوشا باشد. (ب) اگر <span class="math inline">\dim V=\dim W&lt;\infty</span>، سه شرط «وارون‌پذیر»، «یک‌به‌یک» و «پوشا» هم‌ارزند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۱‏-‏۱۷</span></div><div class="box-body">
+<p>دو فضای متناهی‌البُعد روی <span class="math inline">\F</span> یکریختند اگر و تنها اگر بُعد یکسان داشته باشند.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۱‏-‏۱۹ (قضیه‌ی ماتریس وارون‌پذیر، نسخه‌ی کامل)</span></div><div class="box-body">
+<p>برای <span class="math inline">A_{n\times n}</span> این‌ها هم‌ارزند:</p>
+<ol>
+<li><p><span class="math inline">A</span> وارون‌پذیر (منفرد نیست) است؛ <span class="math inline">A</span> هم‌ارز سطری <span lang="en">(Row Equivalent)</span> <span class="math inline">I_n</span> است؛ <span class="math inline">A</span> دارای <span class="math inline">n</span> محور است.</p></li>
+<li><p><span class="math inline">A\vx=\zero</span> فقط جواب بدیهی دارد؛ ستون‌های <span class="math inline">A</span> مستقل‌اند؛ <span class="math inline">\vx\mapsto A\vx</span> یک‌به‌یک است.</p></li>
+<li><p><span class="math inline">A\vx=\vb</span> برای هر <span class="math inline">\vb</span> جواب دارد؛ ستون‌های <span class="math inline">A</span>، <span class="math inline">\R^n</span> را تولید می‌کنند؛ <span class="math inline">\vx\mapsto A\vx</span> پوشاست.</p></li>
+<li><p><span class="math inline">A</span> وارون چپ <span lang="en">(Left Inverse)</span> دارد؛ <span class="math inline">A</span> وارون راست <span lang="en">(Right Inverse)</span> دارد؛ <span class="math inline">A\T</span> وارون‌پذیر است؛ سطرهای <span class="math inline">A</span> مستقل‌اند.</p></li>
+</ol>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p><span class="math inline">T</span> خطی است اگر <span class="math inline">T(\alpha\vx+\beta\vy)=\alpha T\vx+\beta T\vy</span>؛ <span class="math inline">T(\zero)=\zero</span> و <span class="math inline">T</span> با تصویر پایه یکتا تعیین می‌شود. ماتریس هر تبدیل <span class="math inline">\R^n\to\R^m</span> ستون‌هایش <span class="math inline">T(\ve_j)</span> است.</p></li>
+<li><p>دوران <span class="math inline">R_\theta</span>، تصویر <span class="math inline">P=\vu\vu\T</span> (<span class="math inline">P^2=P</span>) و بازتاب <span class="math inline">2P-I</span> (<span class="math inline">R^2=I</span>) نمونه‌های اصلی در <span class="math inline">\R^2</span> هستند. انتقال خطی نیست.</p></li>
+<li><p><span class="math inline">\Null(T)</span> و <span class="math inline">\Range(T)</span> زیرفضا هستند؛ <span class="math inline">T</span> یک‌به‌یک است <span class="math inline">\iff\Null(T)=\{\zero\}</span>.</p></li>
+<li><p><span class="math inline">\dim V=\dim\Null(T)+\dim\Range(T)</span>؛ به فضای کوچک‌تر یک‌به‌یک نیست و به فضای بزرگ‌تر پوشا نیست.</p></li>
+<li><p><span class="math inline">T</span> وارون‌پذیر <span class="math inline">\iff</span> یک‌به‌یک و پوشا؛ در بُعد برابر کافی است یکی را بررسی کنیم. دو فضای متناهی‌البُعد یکریختند <span class="math inline">\iff</span> هم‌بُعدند.</p></li>
+</ul>
+</div></div>
+</section>
+<section class="level2"><h2 id="s-a-12" data-num="آ-۱۲"><span class="secnum">آ-۱۲</span>فصل ۱۲: تغییر پایه</h2>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۲‏-‏۲ (ماتریس تغییر پایه)</span></div><div class="box-body">
+<p>اگر <span class="math inline">\mathcal{B}=\{\vb_1,\dots,\vb_n\}</span> و <span class="math inline">\mathcal{C}=\{\vc_1,\dots,\vc_n\}</span> دو پایه‌ی <span class="math inline">V</span> باشند، ماتریس یکتای <span class="math inline">n\times n</span> مثل <span class="math inline">P_{\mathcal{C}\leftarrow\mathcal{B}}</span> هست که</p>
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">\coord{\vx}{\mathcal{C}}=P_{\mathcal{C}\leftarrow\mathcal{B}}\,\coord{\vx}{\mathcal{B}}\qquad(\vx\in V),</span></p>
+</div></div>
+<p>و ستون‌های آن مختصات بردارهای پایه‌ی <span class="math inline">\mathcal{B}</span> نسبت به <span class="math inline">\mathcal{C}</span> هستند: <span class="math inline">P_{\mathcal{C}\leftarrow\mathcal{B}}=\begin{bmatrix}\coord{\vb_1}{\mathcal{C}}&amp;\cdots&amp;\coord{\vb_n}{\mathcal{C}}\end{bmatrix}</span>. به‌علاوه <span class="math inline">P_{\mathcal{C}\leftarrow\mathcal{B}}</span> وارون‌پذیر است و <span class="math inline">(P_{\mathcal{C}\leftarrow\mathcal{B}})^{-1}=P_{\mathcal{B}\leftarrow\mathcal{C}}</span>.</p>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۲‏-‏۶ (ماتریس تبدیل در پایه‌ی دلخواه)</span></div><div class="box-body">
+<p>فرض کنید <span class="math inline">T\in\mathcal{L}(V,W)</span> و <span class="math inline">\mathcal{E}=\{\ve_1,\dots,\ve_n\}</span> و <span class="math inline">\mathcal{B}=\{\vb_1,\dots,\vb_m\}</span> پایه‌های <span class="math inline">V</span> و <span class="math inline">W</span> باشند. ماتریس <span class="math display">[T]_{\mathcal{B}\leftarrow\mathcal{E}}=\begin{bmatrix}\coord{T\ve_1}{\mathcal{B}}&amp;\cdots&amp;\coord{T\ve_n}{\mathcal{B}}\end{bmatrix}\quad(m\times n)</span> یکتا ماتریسی است که برای هر <span class="math inline">\vu\in V</span>:</p>
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">\coord{T\vu}{\mathcal{B}}=[T]_{\mathcal{B}\leftarrow\mathcal{E}}\,\coord{\vu}{\mathcal{E}}.</span></p>
+</div></div>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۲‏-‏۸ (تشابه)</span></div><div class="box-body">
+<p>فرض کنید <span class="math inline">T:\R^n\to\R^n</span> با <span class="math inline">T(\vx)=A\vx</span> و <span class="math inline">\mathcal{B}=\{\vv_1,\dots,\vv_n\}</span> پایه‌ای از <span class="math inline">\R^n</span> و <span class="math inline">P=\begin{bmatrix}\vv_1&amp;\cdots&amp;\vv_n\end{bmatrix}</span> باشد. آن‌گاه</p>
+<div class="keyformula"><div class="box-body">
+<p><span class="math display">\coord{T\vx}{\mathcal{B}}=P^{-1}AP\,\coord{\vx}{\mathcal{B}},\qquad [T]_{\mathcal{B}}=P^{-1}[T]_{\mathcal{E}}P .</span></p>
+</div></div>
+</div></div>
+<div class="box box-theorem"><div class="box-title"><span class="box-kind">قضیه ۱۲‏-‏۹</span></div><div class="box-body">
+<p>اگر <span class="math inline">\dim V=\dim W=n</span> و <span class="math inline">T\in\mathcal{L}(V,W)</span>، آن‌گاه <span class="math inline">T</span> وارون‌پذیر است اگر و تنها اگر <span class="math inline">[T]_{\mathcal{B}\leftarrow\mathcal{E}}</span> وارون‌پذیر باشد.</p>
+</div></div>
+<div class="box box-summary"><div class="box-title"><span class="box-kind">جمع‌بندی</span> <span class="box-name">(نکته‌های کلیدی)</span></div><div class="box-body">
+<ul>
+<li><p><span class="math inline">P_{\mathcal{C}\leftarrow\mathcal{B}}</span> ستون‌هایش <span class="math inline">\coord{\vb_j}{\mathcal{C}}</span> است و <span class="math inline">\coord{\vx}{\mathcal{C}}=P_{\mathcal{C}\leftarrow\mathcal{B}}\coord{\vx}{\mathcal{B}}</span>؛ وارون‌پذیر است و <span class="math inline">P_{\mathcal{B}\leftarrow\mathcal{C}}=P_{\mathcal{C}\leftarrow\mathcal{B}}^{-1}</span>. در <span class="math inline">\R^n</span>: <span class="math inline">P_{\mathcal{C}\leftarrow\mathcal{B}}=P_{\mathcal{C}}^{-1}P_{\mathcal{B}}</span>.</p></li>
+<li><p><span class="math inline">[T]_{\mathcal{B}\leftarrow\mathcal{E}}</span> ستون‌هایش <span class="math inline">\coord{T\ve_j}{\mathcal{B}}</span> است و <span class="math inline">\coord{T\vu}{\mathcal{B}}=[T]_{\mathcal{B}\leftarrow\mathcal{E}}\coord{\vu}{\mathcal{E}}</span>.</p></li>
+<li><p>برای <span class="math inline">T:\R^n\to\R^n</span>: <span class="math inline">[T]_{\mathcal{B}}=P^{-1}AP</span>؛ ماتریس‌های متشابه یک تبدیل را در دو پایه نشان می‌دهند.</p></li>
+<li><p><span class="math inline">T</span> وارون‌پذیر است <span class="math inline">\iff</span> ماتریسش (در هر جفت پایه) وارون‌پذیر است.</p></li>
+</ul>
+</div></div>
+</section>
+<nav class="pager" aria-label="فصل قبل و بعد"><a class="pager-prev" href="#ch-13"><span>قبلی</span>دترمینان</a><a class="pager-next" href="#appendix"><span>بعدی</span>واژه‌نامه</a></nav></article>
+<article class="view chapter" id="appendix" hidden><header class="chapter-head"><p class="chapter-label">پیوست ب</p><h1>واژه‌نامه</h1><span class="chapter-mark" aria-hidden="true">ب</span></header><p><span id="appendix-app:glossary" label="app:glossary"></span></p>
 <p>اصطلاحات به ترتیب الفبای انگلیسی آمده‌اند تا هنگام خواندن اسلایدها یا کتاب‌های انگلیسی، معادل فارسی آن‌ها را راحت پیدا کنید.</p>
-<dl class="glossary"><div class="gl-row"><dt lang="en" dir="ltr">Additivity</dt><dd>جمع‌پذیری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Adjugate</dt><dd>الحاقی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Alternating Form</dt><dd>فرم متناوب</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Associated Matrix</dt><dd>ماتریس وابسته</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Augmented Matrix</dt><dd>ماتریس افزوده</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Back Substitution</dt><dd>جایگذاری پسرو</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Basic Variable</dt><dd>متغیر پایه‌ای</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Basis</dt><dd>پایه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Bijective</dt><dd>دوسویی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Bilinear Form</dt><dd>فرم دوخطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Binary Operation</dt><dd>عمل دوتایی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Change-of-Basis Matrix</dt><dd>ماتریس تغییر پایه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Closure</dt><dd>بستاری (بسته بودن)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Codomain</dt><dd>هم‌دامنه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Coefficient Matrix</dt><dd>ماتریس ضرایب</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Cofactor</dt><dd>همسازه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Cofactor Expansion</dt><dd>بسط همسازه‌ای</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Column Rank</dt><dd>رتبه‌ی ستونی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Column Space</dt><dd>فضای ستونی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Consistent</dt><dd>سازگار</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Coordinate Vector</dt><dd>بردار مختصات</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Counterexample</dt><dd>مثال نقض</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Cramer’s Rule</dt><dd>قاعده‌ی کرامر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Determinant</dt><dd>دترمینان</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Dimension</dt><dd>بُعد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Direct Sum</dt><dd>جمع مستقیم</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Domain</dt><dd>دامنه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Dot / Inner Product</dt><dd>ضرب داخلی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Dual Space</dt><dd>فضای دوگان</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Echelon Form</dt><dd>فرم پلکانی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Elementary Matrix</dt><dd>ماتریس مقدماتی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Elementary Row Operation</dt><dd>عمل سطری مقدماتی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Euclidean Norm</dt><dd>نُرم اقلیدسی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Euclidean Space</dt><dd>فضای اقلیدسی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Field</dt><dd>میدان</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Finite-Dimensional</dt><dd>متناهی‌البُعد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Forward Substitution</dt><dd>جایگذاری پیشرو</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Free Variable</dt><dd>متغیر آزاد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Gaussian Elimination</dt><dd>حذف گاوسی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Gram–Schmidt Algorithm</dt><dd>الگوریتم گرام-اشمیت</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Homogeneous</dt><dd>همگن</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Inconsistent</dt><dd>ناسازگار</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Infinite-Dimensional</dt><dd>نامتناهی‌البُعد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Injective / One-to-One</dt><dd>یک‌به‌یک</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Inner Product Space</dt><dd>فضای ضرب داخلی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Interchange</dt><dd>جابه‌جایی (سطرها)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Inversion (of a permutation)</dt><dd>وارونگی (جایگشت)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Invertible</dt><dd>وارون‌پذیر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Isomorphic</dt><dd>یکریخت</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Isomorphism</dt><dd>یکریختی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Kernel</dt><dd>هسته</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Leading Entry</dt><dd>درایه‌ی پیشرو</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Left Inverse</dt><dd>وارون چپ</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Left-Invertible</dt><dd>چپ‌وارون‌پذیر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Left Null Space</dt><dd>فضای پوچ چپ</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linear Combination</dt><dd>ترکیب خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linear Form / Functional</dt><dd>فرم خطی (تابعک خطی)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linear Transformation / Map</dt><dd>تبدیل خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linearly Dependent</dt><dd>وابسته‌ی خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linearly Independent</dt><dd>مستقل خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">LU Factorization</dt><dd>تجزیه‌ی <span lang="en">LU</span></dd></div><div class="gl-row"><dt lang="en" dir="ltr">Matrix Factorization</dt><dd>تجزیه‌ی ماتریسی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Metric</dt><dd>متر (تابع فاصله)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Metric Space</dt><dd>فضای متری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Multilinear Form</dt><dd>فرم چندخطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Norm</dt><dd>نُرم</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Normal Vector</dt><dd>بردار نرمال</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Normalized</dt><dd>نرمال‌شده</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Normed Space</dt><dd>فضای نُرم‌دار</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Null Space</dt><dd>فضای پوچ</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Nullity</dt><dd>پوچی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">One-Hot Encoding</dt><dd>کدگذاری یک‌داغ</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Ordered Basis</dt><dd>پایه‌ی مرتب</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Orthogonal</dt><dd>متعامد (عمود)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Orthogonal Complement</dt><dd>مکمل متعامد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Orthonormal</dt><dd>یکامتعامد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Orthonormal Basis</dt><dd>پایه‌ی یکامتعامد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Outer Product</dt><dd>ضرب خارجی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Parallelepiped</dt><dd>متوازی‌السطوح</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Permutation</dt><dd>جایگشت</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Pivot</dt><dd>محور</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Pivot Column</dt><dd>ستون محوری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Pivot Position</dt><dd>مکان محوری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Proper Subspace</dt><dd>زیرفضای سره</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Range</dt><dd>برد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Rank</dt><dd>رتبه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Rank–Nullity Theorem</dt><dd>قضیه‌ی رتبه-پوچی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Reduced Row Echelon Form</dt><dd>فرم پلکانی سطری‌-تحویل‌یافته</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Replacement</dt><dd>جایگزینی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Right Inverse</dt><dd>وارون راست</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Right-Invertible</dt><dd>راست‌وارون‌پذیر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Row Equivalent</dt><dd>هم‌ارز سطری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Row Rank</dt><dd>رتبه‌ی سطری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Row-Reduced</dt><dd>سطری‌-تحویل‌یافته</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Row Space</dt><dd>فضای سطری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Scalar</dt><dd>اسکالر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Scaling</dt><dd>مقیاس‌دهی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Sesquilinear Form</dt><dd>فرم یک‌ونیم‌خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Similar</dt><dd>متشابه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Singular</dt><dd>منفرد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Solution Set</dt><dd>مجموعه‌ی جواب</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Span</dt><dd>پوشش خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Spanning Set</dt><dd>مجموعه‌ی مولد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Standard Basis</dt><dd>پایه‌ی استاندارد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Submatrix</dt><dd>زیرماتریس</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Subspace</dt><dd>زیرفضا</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Superposition</dt><dd>برهم‌نهی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Surjective / Onto</dt><dd>پوشا</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Symmetric</dt><dd>متقارن</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Transpose</dt><dd>ترانهاده</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Trivial Solution</dt><dd>جواب بدیهی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Unit Lower Triangular</dt><dd>پایین‌مثلثی واحد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Unit Vector</dt><dd>بردار یکه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Unitary Space</dt><dd>فضای یکانی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Upper Triangular</dt><dd>بالامثلثی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Vector Space</dt><dd>فضای برداری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Zero Subspace</dt><dd>زیرفضای صفر</dd></div></dl><nav class="pager" aria-label="فصل قبل و بعد"><a class="pager-prev" href="#ch-13"><span>قبلی</span>دترمینان</a></nav></article>
+<dl class="glossary"><div class="gl-row"><dt lang="en" dir="ltr">Additivity</dt><dd>جمع‌پذیری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Adjugate</dt><dd>الحاقی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Alternating Form</dt><dd>فرم متناوب</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Associated Matrix</dt><dd>ماتریس وابسته</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Augmented Matrix</dt><dd>ماتریس افزوده</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Back Substitution</dt><dd>جایگذاری پسرو</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Basic Variable</dt><dd>متغیر پایه‌ای</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Basis</dt><dd>پایه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Bijective</dt><dd>دوسویی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Bilinear Form</dt><dd>فرم دوخطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Binary Operation</dt><dd>عمل دوتایی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Change-of-Basis Matrix</dt><dd>ماتریس تغییر پایه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Closure</dt><dd>بستاری (بسته بودن)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Codomain</dt><dd>هم‌دامنه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Coefficient Matrix</dt><dd>ماتریس ضرایب</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Cofactor</dt><dd>همسازه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Cofactor Expansion</dt><dd>بسط همسازه‌ای</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Column Rank</dt><dd>رتبه‌ی ستونی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Column Space</dt><dd>فضای ستونی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Consistent</dt><dd>سازگار</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Coordinate Vector</dt><dd>بردار مختصات</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Counterexample</dt><dd>مثال نقض</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Cramer’s Rule</dt><dd>قاعده‌ی کرامر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Determinant</dt><dd>دترمینان</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Dimension</dt><dd>بُعد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Direct Sum</dt><dd>جمع مستقیم</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Domain</dt><dd>دامنه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Dot / Inner Product</dt><dd>ضرب داخلی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Dual Space</dt><dd>فضای دوگان</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Echelon Form</dt><dd>فرم پلکانی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Elementary Matrix</dt><dd>ماتریس مقدماتی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Elementary Row Operation</dt><dd>عمل سطری مقدماتی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Euclidean Norm</dt><dd>نُرم اقلیدسی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Euclidean Space</dt><dd>فضای اقلیدسی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Field</dt><dd>میدان</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Finite-Dimensional</dt><dd>متناهی‌البُعد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Forward Substitution</dt><dd>جایگذاری پیشرو</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Free Variable</dt><dd>متغیر آزاد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Gaussian Elimination</dt><dd>حذف گاوسی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Gram–Schmidt Algorithm</dt><dd>الگوریتم گرام-اشمیت</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Homogeneous</dt><dd>همگن</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Inconsistent</dt><dd>ناسازگار</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Infinite-Dimensional</dt><dd>نامتناهی‌البُعد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Injective / One-to-One</dt><dd>یک‌به‌یک</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Inner Product Space</dt><dd>فضای ضرب داخلی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Interchange</dt><dd>جابه‌جایی (سطرها)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Inversion (of a permutation)</dt><dd>وارونگی (جایگشت)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Invertible</dt><dd>وارون‌پذیر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Isomorphic</dt><dd>یکریخت</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Isomorphism</dt><dd>یکریختی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Kernel</dt><dd>هسته</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Leading Entry</dt><dd>درایه‌ی پیشرو</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Left Inverse</dt><dd>وارون چپ</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Left-Invertible</dt><dd>چپ‌وارون‌پذیر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Left Null Space</dt><dd>فضای پوچ چپ</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linear Combination</dt><dd>ترکیب خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linear Form / Functional</dt><dd>فرم خطی (تابعک خطی)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linear Transformation / Map</dt><dd>تبدیل خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linearly Dependent</dt><dd>وابسته‌ی خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Linearly Independent</dt><dd>مستقل خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">LU Factorization</dt><dd>تجزیه‌ی <span lang="en">LU</span></dd></div><div class="gl-row"><dt lang="en" dir="ltr">Matrix Factorization</dt><dd>تجزیه‌ی ماتریسی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Metric</dt><dd>متر (تابع فاصله)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Metric Space</dt><dd>فضای متری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Multilinear Form</dt><dd>فرم چندخطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Norm</dt><dd>نُرم</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Normal Vector</dt><dd>بردار نرمال</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Normalized</dt><dd>نرمال‌شده</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Normed Space</dt><dd>فضای نُرم‌دار</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Null Space</dt><dd>فضای پوچ</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Nullity</dt><dd>پوچی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">One-Hot Encoding</dt><dd>کدگذاری یک‌داغ</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Ordered Basis</dt><dd>پایه‌ی مرتب</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Orthogonal</dt><dd>متعامد (عمود)</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Orthogonal Complement</dt><dd>مکمل متعامد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Orthonormal</dt><dd>یکامتعامد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Orthonormal Basis</dt><dd>پایه‌ی یکامتعامد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Outer Product</dt><dd>ضرب خارجی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Parallelepiped</dt><dd>متوازی‌السطوح</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Permutation</dt><dd>جایگشت</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Pivot</dt><dd>محور</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Pivot Column</dt><dd>ستون محوری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Pivot Position</dt><dd>مکان محوری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Proper Subspace</dt><dd>زیرفضای سره</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Range</dt><dd>برد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Rank</dt><dd>رتبه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Rank–Nullity Theorem</dt><dd>قضیه‌ی رتبه-پوچی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Reduced Row Echelon Form</dt><dd>فرم پلکانی سطری‌-تحویل‌یافته</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Replacement</dt><dd>جایگزینی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Right Inverse</dt><dd>وارون راست</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Right-Invertible</dt><dd>راست‌وارون‌پذیر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Row Equivalent</dt><dd>هم‌ارز سطری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Row Rank</dt><dd>رتبه‌ی سطری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Row-Reduced</dt><dd>سطری‌-تحویل‌یافته</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Row Space</dt><dd>فضای سطری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Scalar</dt><dd>اسکالر</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Scaling</dt><dd>مقیاس‌دهی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Sesquilinear Form</dt><dd>فرم یک‌ونیم‌خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Similar</dt><dd>متشابه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Singular</dt><dd>منفرد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Solution Set</dt><dd>مجموعه‌ی جواب</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Span</dt><dd>پوشش خطی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Spanning Set</dt><dd>مجموعه‌ی مولد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Standard Basis</dt><dd>پایه‌ی استاندارد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Submatrix</dt><dd>زیرماتریس</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Subspace</dt><dd>زیرفضا</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Superposition</dt><dd>برهم‌نهی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Surjective / Onto</dt><dd>پوشا</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Symmetric</dt><dd>متقارن</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Transpose</dt><dd>ترانهاده</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Trivial Solution</dt><dd>جواب بدیهی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Unit Lower Triangular</dt><dd>پایین‌مثلثی واحد</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Unit Vector</dt><dd>بردار یکه</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Unitary Space</dt><dd>فضای یکانی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Upper Triangular</dt><dd>بالامثلثی</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Vector Space</dt><dd>فضای برداری</dd></div><div class="gl-row"><dt lang="en" dir="ltr">Zero Subspace</dt><dd>زیرفضای صفر</dd></div></dl><nav class="pager" aria-label="فصل قبل و بعد"><a class="pager-prev" href="#summary"><span>قبلی</span>خلاصه‌ی میان‌ترم</a></nav></article>
     </main>
   </div>
 
@@ -2812,7 +3332,7 @@ A_{12}=\begin{bmatrix}2&amp;4&amp;-1\\3&amp;0&amp;7\\0&amp;-2&amp;0\end{bmatrix}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
-const TOC = [{"id": "preface", "label": "", "title": "درباره‌ی این جزوه", "sections": [{"id": "pre-2-397", "num": "", "title": "راهنمای جعبه‌ها"}, {"id": "pre-2-1272", "num": "", "title": "نمادگذاری"}]}, {"id": "ch-0", "label": "فصل ۰", "title": "پیش‌درآمد: نمادهای پایه", "sections": [{"id": "s-0-1", "num": "۰-۱", "title": "نمادهای مجموعه و منطق"}, {"id": "s-0-2", "num": "۰-۲", "title": "نماد سیگما"}, {"id": "s-0-3", "num": "۰-۳", "title": "اعداد مختلط"}, {"id": "s-0-4", "num": "۰-۴", "title": "میدان"}]}, {"id": "ch-1", "label": "فصل ۱", "title": "دستگاه معادلات خطی، بردار و ماتریس", "sections": [{"id": "s-1-1", "num": "۱-۱", "title": "دستگاه معادلات خطی"}, {"id": "s-1-2", "num": "۱-۲", "title": "بردارها و ضرب داخلی"}, {"id": "s-1-3", "num": "۱-۳", "title": "ماتریس‌ها و ضرب آن‌ها"}, {"id": "s-1-4", "num": "۱-۴", "title": "عملیات سطری مقدماتی"}, {"id": "s-1-5", "num": "۱-۵", "title": "ماتریس‌های مقدماتی"}, {"id": "s-1-6", "num": "۱-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-2", "label": "فصل ۲", "title": "فرم‌های پلکانی و حل دستگاه‌های خطی", "sections": [{"id": "s-2-1", "num": "۲-۱", "title": "ماتریس سطری‌-تحویل‌یافته"}, {"id": "s-2-2", "num": "۲-۲", "title": "فرم پلکانی و RREF"}, {"id": "s-2-3", "num": "۲-۳", "title": "جواب‌های یک دستگاه خطی"}, {"id": "s-2-4", "num": "۲-۴", "title": "تجزیه‌ی LU"}, {"id": "s-2-5", "num": "۲-۵", "title": "تعبیر هندسی"}, {"id": "s-2-6", "num": "۲-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-3", "label": "فصل ۳", "title": "فضای برداری", "sections": [{"id": "s-3-1", "num": "۳-۱", "title": "عمل دوتایی و بستاری"}, {"id": "s-3-2", "num": "۳-۲", "title": "تعریف فضای برداری"}, {"id": "s-3-3", "num": "۳-۳", "title": "نتایج اولیه‌ی اصول"}, {"id": "s-3-4", "num": "۳-۴", "title": "نمونه‌هایی از فضای برداری"}, {"id": "s-3-5", "num": "۳-۵", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-4", "label": "فصل ۴", "title": "زیرفضا", "sections": [{"id": "s-4-1", "num": "۴-۱", "title": "تعریف و محک زیرفضا"}, {"id": "s-4-2", "num": "۴-۲", "title": "اشتراک و اجتماع"}, {"id": "s-4-3", "num": "۴-۳", "title": "پوشش خطی (Span)"}, {"id": "s-4-4", "num": "۴-۴", "title": "جمع و جمع مستقیم"}, {"id": "s-4-5", "num": "۴-۵", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-5", "label": "فصل ۵", "title": "استقلال خطی", "sections": [{"id": "s-5-1", "num": "۵-۱", "title": "انگیزه: قیمت خانه"}, {"id": "s-5-2", "num": "۵-۲", "title": "تعریف"}, {"id": "s-5-3", "num": "۵-۳", "title": "ویژگی‌ها"}, {"id": "s-5-4", "num": "۵-۴", "title": "استقلال توابع و چندجمله‌ای‌ها"}, {"id": "s-5-5", "num": "۵-۵", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-6", "label": "فصل ۶", "title": "پایه و بُعد", "sections": [{"id": "s-6-1", "num": "۶-۱", "title": "پایه"}, {"id": "s-6-2", "num": "۶-۲", "title": "بُعد"}, {"id": "s-6-3", "num": "۶-۳", "title": "زیرفضاهای فضای متناهی‌البُعد"}, {"id": "s-6-4", "num": "۶-۴", "title": "فرمول بُعد"}, {"id": "s-6-5", "num": "۶-۵", "title": "مختصات"}, {"id": "s-6-6", "num": "۶-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-7", "label": "فصل ۷", "title": "رتبه‌ی ماتریس و چهار زیرفضای اساسی", "sections": [{"id": "s-7-1", "num": "۷-۱", "title": "فضای سطری و فضای ستونی"}, {"id": "s-7-2", "num": "۷-۲", "title": "فضای پوچ"}, {"id": "s-7-3", "num": "۷-۳", "title": "رتبه و پوچی"}, {"id": "s-7-4", "num": "۷-۴", "title": "ماتریس‌های وارون‌پذیر"}, {"id": "s-7-5", "num": "۷-۵", "title": "چهار زیرفضای اساسی"}, {"id": "s-7-6", "num": "۷-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-8", "label": "فصل ۸", "title": "فرم‌های خطی، ضرب داخلی و نُرم", "sections": [{"id": "s-8-1", "num": "۸-۱", "title": "فرم خطی"}, {"id": "s-8-2", "num": "۸-۲", "title": "فرم دوخطی"}, {"id": "s-8-3", "num": "۸-۳", "title": "ضرب داخلی"}, {"id": "s-8-4", "num": "۸-۴", "title": "نُرم"}, {"id": "s-8-5", "num": "۸-۵", "title": "متر و فاصله"}, {"id": "s-8-6", "num": "۸-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-9", "label": "فصل ۹", "title": "تعامد", "sections": [{"id": "s-9-1", "num": "۹-۱", "title": "مجموعه‌های متعامد"}, {"id": "s-9-2", "num": "۹-۲", "title": "زیرفضاهای متعامد"}, {"id": "s-9-3", "num": "۹-۳", "title": "مکمل متعامد"}, {"id": "s-9-4", "num": "۹-۴", "title": "الگوریتم گرام-اشمیت"}, {"id": "s-9-5", "num": "۹-۵", "title": "دوباره چهار زیرفضای اساسی"}, {"id": "s-9-6", "num": "۹-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-10", "label": "فصل ۱۰", "title": "وارون ماتریس", "sections": [{"id": "s-10-1", "num": "۱۰-۱", "title": "وارون ماتریس مربعی"}, {"id": "s-10-2", "num": "۱۰-۲", "title": "وارون چپ"}, {"id": "s-10-3", "num": "۱۰-۳", "title": "وارون راست"}, {"id": "s-10-4", "num": "۱۰-۴", "title": "وارون و حل دستگاه"}, {"id": "s-10-5", "num": "۱۰-۵", "title": "وارون چپ و راست یکی می‌شوند"}, {"id": "s-10-6", "num": "۱۰-۶", "title": "محاسبه‌ی وارون"}, {"id": "s-10-7", "num": "۱۰-۷", "title": "ویژگی‌های وارون"}, {"id": "s-10-8", "num": "۱۰-۸", "title": "رتبه و وارون"}, {"id": "s-10-9", "num": "۱۰-۹", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-11", "label": "فصل ۱۱", "title": "تبدیل خطی", "sections": [{"id": "s-11-1", "num": "۱۱-۱", "title": "تعریف و مثال"}, {"id": "s-11-2", "num": "۱۱-۲", "title": "جبر تبدیل‌های خطی"}, {"id": "s-11-3", "num": "۱۱-۳", "title": "دوران، تصویر و بازتاب در صفحه"}, {"id": "s-11-4", "num": "۱۱-۴", "title": "هسته و برد"}, {"id": "s-11-5", "num": "۱۱-۵", "title": "یک‌به‌یک و پوشا"}, {"id": "s-11-6", "num": "۱۱-۶", "title": "قضیه‌ی بنیادی تبدیل‌های خطی"}, {"id": "s-11-7", "num": "۱۱-۷", "title": "تبدیل وارون‌پذیر و یکریختی"}, {"id": "s-11-8", "num": "۱۱-۸", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-12", "label": "فصل ۱۲", "title": "تغییر پایه", "sections": [{"id": "s-12-1", "num": "۱۲-۱", "title": "مرور: مختصات نسبت به پایه"}, {"id": "s-12-2", "num": "۱۲-۲", "title": "ماتریس تغییر پایه"}, {"id": "s-12-3", "num": "۱۲-۳", "title": "تبدیل خطی و تغییر پایه"}, {"id": "s-12-4", "num": "۱۲-۴", "title": "یکریختی و ماتریس"}, {"id": "s-12-5", "num": "۱۲-۵", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-13", "label": "فصل ۱۳", "title": "دترمینان", "sections": [{"id": "s-13-1", "num": "۱۳-۱", "title": "مقدمه: دترمینان به‌عنوان حجم"}, {"id": "s-13-2", "num": "۱۳-۲", "title": "فرم دوخطی متناوب"}, {"id": "s-13-3", "num": "۱۳-۳", "title": "فرم چندخطی"}, {"id": "s-13-4", "num": "۱۳-۴", "title": "جایگشت و علامت"}, {"id": "s-13-5", "num": "۱۳-۵", "title": "دترمینان ماتریس"}, {"id": "s-13-6", "num": "۱۳-۶", "title": "بسط همسازه‌ای"}, {"id": "s-13-7", "num": "۱۳-۷", "title": "ویژگی‌های دترمینان"}, {"id": "s-13-8", "num": "۱۳-۸", "title": "قاعده‌ی کرامر و فرمول وارون"}, {"id": "s-13-9", "num": "۱۳-۹", "title": "جمع‌بندی و تمرین"}]}, {"id": "appendix", "label": "پیوست", "title": "واژه‌نامه", "sections": []}];
+const TOC = [{"id": "preface", "label": "", "title": "درباره‌ی این جزوه", "sections": [{"id": "pre-2-397", "num": "", "title": "راهنمای جعبه‌ها"}, {"id": "pre-2-1272", "num": "", "title": "نمادگذاری"}]}, {"id": "ch-0", "label": "فصل ۰", "title": "پیش‌درآمد: نمادهای پایه", "sections": [{"id": "s-0-1", "num": "۰-۱", "title": "نمادهای مجموعه و منطق"}, {"id": "s-0-2", "num": "۰-۲", "title": "نماد سیگما"}, {"id": "s-0-3", "num": "۰-۳", "title": "اعداد مختلط"}, {"id": "s-0-4", "num": "۰-۴", "title": "میدان"}]}, {"id": "ch-1", "label": "فصل ۱", "title": "دستگاه معادلات خطی، بردار و ماتریس", "sections": [{"id": "s-1-1", "num": "۱-۱", "title": "دستگاه معادلات خطی"}, {"id": "s-1-2", "num": "۱-۲", "title": "بردارها و ضرب داخلی"}, {"id": "s-1-3", "num": "۱-۳", "title": "ماتریس‌ها و ضرب آن‌ها"}, {"id": "s-1-4", "num": "۱-۴", "title": "عملیات سطری مقدماتی"}, {"id": "s-1-5", "num": "۱-۵", "title": "ماتریس‌های مقدماتی"}, {"id": "s-1-6", "num": "۱-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-2", "label": "فصل ۲", "title": "فرم‌های پلکانی و حل دستگاه‌های خطی", "sections": [{"id": "s-2-1", "num": "۲-۱", "title": "ماتریس سطری‌-تحویل‌یافته"}, {"id": "s-2-2", "num": "۲-۲", "title": "فرم پلکانی و RREF"}, {"id": "s-2-3", "num": "۲-۳", "title": "جواب‌های یک دستگاه خطی"}, {"id": "s-2-4", "num": "۲-۴", "title": "تجزیه‌ی LU"}, {"id": "s-2-5", "num": "۲-۵", "title": "تعبیر هندسی"}, {"id": "s-2-6", "num": "۲-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-3", "label": "فصل ۳", "title": "فضای برداری", "sections": [{"id": "s-3-1", "num": "۳-۱", "title": "عمل دوتایی و بستاری"}, {"id": "s-3-2", "num": "۳-۲", "title": "تعریف فضای برداری"}, {"id": "s-3-3", "num": "۳-۳", "title": "نتایج اولیه‌ی اصول"}, {"id": "s-3-4", "num": "۳-۴", "title": "نمونه‌هایی از فضای برداری"}, {"id": "s-3-5", "num": "۳-۵", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-4", "label": "فصل ۴", "title": "زیرفضا", "sections": [{"id": "s-4-1", "num": "۴-۱", "title": "تعریف و محک زیرفضا"}, {"id": "s-4-2", "num": "۴-۲", "title": "اشتراک و اجتماع"}, {"id": "s-4-3", "num": "۴-۳", "title": "پوشش خطی (Span)"}, {"id": "s-4-4", "num": "۴-۴", "title": "جمع و جمع مستقیم"}, {"id": "s-4-5", "num": "۴-۵", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-5", "label": "فصل ۵", "title": "استقلال خطی", "sections": [{"id": "s-5-1", "num": "۵-۱", "title": "انگیزه: قیمت خانه"}, {"id": "s-5-2", "num": "۵-۲", "title": "تعریف"}, {"id": "s-5-3", "num": "۵-۳", "title": "ویژگی‌ها"}, {"id": "s-5-4", "num": "۵-۴", "title": "استقلال توابع و چندجمله‌ای‌ها"}, {"id": "s-5-5", "num": "۵-۵", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-6", "label": "فصل ۶", "title": "پایه و بُعد", "sections": [{"id": "s-6-1", "num": "۶-۱", "title": "پایه"}, {"id": "s-6-2", "num": "۶-۲", "title": "بُعد"}, {"id": "s-6-3", "num": "۶-۳", "title": "زیرفضاهای فضای متناهی‌البُعد"}, {"id": "s-6-4", "num": "۶-۴", "title": "فرمول بُعد"}, {"id": "s-6-5", "num": "۶-۵", "title": "مختصات"}, {"id": "s-6-6", "num": "۶-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-7", "label": "فصل ۷", "title": "رتبه‌ی ماتریس و چهار زیرفضای اساسی", "sections": [{"id": "s-7-1", "num": "۷-۱", "title": "فضای سطری و فضای ستونی"}, {"id": "s-7-2", "num": "۷-۲", "title": "فضای پوچ"}, {"id": "s-7-3", "num": "۷-۳", "title": "رتبه و پوچی"}, {"id": "s-7-4", "num": "۷-۴", "title": "ماتریس‌های وارون‌پذیر"}, {"id": "s-7-5", "num": "۷-۵", "title": "چهار زیرفضای اساسی"}, {"id": "s-7-6", "num": "۷-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-8", "label": "فصل ۸", "title": "فرم‌های خطی، ضرب داخلی و نُرم", "sections": [{"id": "s-8-1", "num": "۸-۱", "title": "فرم خطی"}, {"id": "s-8-2", "num": "۸-۲", "title": "فرم دوخطی"}, {"id": "s-8-3", "num": "۸-۳", "title": "ضرب داخلی"}, {"id": "s-8-4", "num": "۸-۴", "title": "نُرم"}, {"id": "s-8-5", "num": "۸-۵", "title": "متر و فاصله"}, {"id": "s-8-6", "num": "۸-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-9", "label": "فصل ۹", "title": "تعامد", "sections": [{"id": "s-9-1", "num": "۹-۱", "title": "مجموعه‌های متعامد"}, {"id": "s-9-2", "num": "۹-۲", "title": "زیرفضاهای متعامد"}, {"id": "s-9-3", "num": "۹-۳", "title": "مکمل متعامد"}, {"id": "s-9-4", "num": "۹-۴", "title": "الگوریتم گرام-اشمیت"}, {"id": "s-9-5", "num": "۹-۵", "title": "دوباره چهار زیرفضای اساسی"}, {"id": "s-9-6", "num": "۹-۶", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-10", "label": "فصل ۱۰", "title": "وارون ماتریس", "sections": [{"id": "s-10-1", "num": "۱۰-۱", "title": "وارون ماتریس مربعی"}, {"id": "s-10-2", "num": "۱۰-۲", "title": "وارون چپ"}, {"id": "s-10-3", "num": "۱۰-۳", "title": "وارون راست"}, {"id": "s-10-4", "num": "۱۰-۴", "title": "وارون و حل دستگاه"}, {"id": "s-10-5", "num": "۱۰-۵", "title": "وارون چپ و راست یکی می‌شوند"}, {"id": "s-10-6", "num": "۱۰-۶", "title": "محاسبه‌ی وارون"}, {"id": "s-10-7", "num": "۱۰-۷", "title": "ویژگی‌های وارون"}, {"id": "s-10-8", "num": "۱۰-۸", "title": "رتبه و وارون"}, {"id": "s-10-9", "num": "۱۰-۹", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-11", "label": "فصل ۱۱", "title": "تبدیل خطی", "sections": [{"id": "s-11-1", "num": "۱۱-۱", "title": "تعریف و مثال"}, {"id": "s-11-2", "num": "۱۱-۲", "title": "جبر تبدیل‌های خطی"}, {"id": "s-11-3", "num": "۱۱-۳", "title": "دوران، تصویر و بازتاب در صفحه"}, {"id": "s-11-4", "num": "۱۱-۴", "title": "هسته و برد"}, {"id": "s-11-5", "num": "۱۱-۵", "title": "یک‌به‌یک و پوشا"}, {"id": "s-11-6", "num": "۱۱-۶", "title": "قضیه‌ی بنیادی تبدیل‌های خطی"}, {"id": "s-11-7", "num": "۱۱-۷", "title": "تبدیل وارون‌پذیر و یکریختی"}, {"id": "s-11-8", "num": "۱۱-۸", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-12", "label": "فصل ۱۲", "title": "تغییر پایه", "sections": [{"id": "s-12-1", "num": "۱۲-۱", "title": "مرور: مختصات نسبت به پایه"}, {"id": "s-12-2", "num": "۱۲-۲", "title": "ماتریس تغییر پایه"}, {"id": "s-12-3", "num": "۱۲-۳", "title": "تبدیل خطی و تغییر پایه"}, {"id": "s-12-4", "num": "۱۲-۴", "title": "یکریختی و ماتریس"}, {"id": "s-12-5", "num": "۱۲-۵", "title": "جمع‌بندی و تمرین"}]}, {"id": "ch-13", "label": "فصل ۱۳", "title": "دترمینان", "sections": [{"id": "s-13-1", "num": "۱۳-۱", "title": "مقدمه: دترمینان به‌عنوان حجم"}, {"id": "s-13-2", "num": "۱۳-۲", "title": "فرم دوخطی متناوب"}, {"id": "s-13-3", "num": "۱۳-۳", "title": "فرم چندخطی"}, {"id": "s-13-4", "num": "۱۳-۴", "title": "جایگشت و علامت"}, {"id": "s-13-5", "num": "۱۳-۵", "title": "دترمینان ماتریس"}, {"id": "s-13-6", "num": "۱۳-۶", "title": "بسط همسازه‌ای"}, {"id": "s-13-7", "num": "۱۳-۷", "title": "ویژگی‌های دترمینان"}, {"id": "s-13-8", "num": "۱۳-۸", "title": "قاعده‌ی کرامر و فرمول وارون"}, {"id": "s-13-9", "num": "۱۳-۹", "title": "جمع‌بندی و تمرین"}]}, {"id": "summary", "label": "پیوست آ", "title": "خلاصه‌ی میان‌ترم", "sections": [{"id": "s-a-1", "num": "آ-۱", "title": "فصل ۱: دستگاه معادلات خطی، بردار و ماتریس"}, {"id": "s-a-2", "num": "آ-۲", "title": "فصل ۲: فرم‌های پلکانی و حل دستگاه‌های خطی"}, {"id": "s-a-3", "num": "آ-۳", "title": "فصل ۳: فضای برداری"}, {"id": "s-a-4", "num": "آ-۴", "title": "فصل ۴: زیرفضا"}, {"id": "s-a-5", "num": "آ-۵", "title": "فصل ۵: استقلال خطی"}, {"id": "s-a-6", "num": "آ-۶", "title": "فصل ۶: پایه و بُعد"}, {"id": "s-a-7", "num": "آ-۷", "title": "فصل ۷: رتبه‌ی ماتریس و چهار زیرفضای اساسی"}, {"id": "s-a-8", "num": "آ-۸", "title": "فصل ۸: فرم‌های خطی، ضرب داخلی و نُرم"}, {"id": "s-a-9", "num": "آ-۹", "title": "فصل ۹: تعامد"}, {"id": "s-a-10", "num": "آ-۱۰", "title": "فصل ۱۰: وارون ماتریس"}, {"id": "s-a-11", "num": "آ-۱۱", "title": "فصل ۱۱: تبدیل خطی"}, {"id": "s-a-12", "num": "آ-۱۲", "title": "فصل ۱۲: تغییر پایه"}]}, {"id": "appendix", "label": "پیوست ب", "title": "واژه‌نامه", "sections": []}];
 const TERMS = {"مزدوج": "Conjugate", "قدرمطلق": "Modulus", "میدان": "Field", "همگن": "Homogeneous", "ماتریس ضرایب": "Coefficient Matrix", "ماتریس افزوده": "Augmented Matrix", "بالامثلثی": "Upper Triangular", "ناسازگار": "Inconsistent", "سازگار": "Consistent", "کدگذاری یک‌داغ": "One-Hot Encoding", "ضرب داخلی": "Inner/Dot Product", "ترانهاده": "Transpose", "ترکیب خطی": "Linear Combination", "وارون‌پذیر": "Invertible", "عمل سطری مقدماتی": "Elementary Row Operation", "هم‌ارز سطری": "Row-Equivalent", "سطری‌-تحویل‌یافته": "Row-Reduced", "درایه‌ی پیشرو": "Leading Entry", "فرم پلکانی": "Echelon Form", "فرم پلکانی سطری‌-تحویل‌یافته": "Reduced Row Echelon Form, RREF", "مکان محوری": "Pivot Position", "ستون محوری": "Pivot Column", "متغیرهای پایه‌ای": "Basic Variables", "متغیرهای آزاد": "Free Variables", "جواب بدیهی": "Trivial Solution", "نابدیهی": "Nontrivial", "تجزیه‌ی ماتریسی": "Matrix Factorization", "پایین‌مثلثی واحد": "Unit Lower Triangular", "بردار نرمال": "Normal Vector", "عمل دوتایی": "Binary Operation", "قانون بستاری": "Closure Law", "فضای برداری": "Vector Space", "زیرفضا": "Subspace", "زیرفضای صفر": "Zero Subspace", "پوشش خطی": "Span", "مجموعه‌ی مولد": "Spanning Set", "جمع مستقیم": "Direct Sum", "مستقل خطی": "Linearly Independent", "وابسته‌ی خطی": "Linearly Dependent", "پایه": "Basis", "پایه‌ی استاندارد": "Standard Basis", "متناهی‌البُعد": "Finite-Dimensional", "بُعد": "Dimension", "پایه‌ی مرتب": "Ordered Basis", "بردار مختصات": "Coordinate Vector", "فضای پوچ": "Null Space", "هسته‌ی": "Kernel", "فضای پوچ چپ": "Left Null Space", "رتبه": "Rank", "برهم‌نهی": "Superposition", "فرم خطی": "Linear Form", "فرم دوخطی": "Bilinear Form", "متقارن": "Symmetric", "دوگان": "Dual", "ماتریس وابسته": "Associated Matrix", "یک‌ونیم‌خطی": "Sesquilinear", "فضای ضرب داخلی": "Inner Product Space", "اقلیدسی": "Euclidean", "یکانی": "Unitary", "نُرم": "Norm", "متعامد": "Orthogonal", "نُرم اقلیدسی": "Euclidean Norm", "نرمال‌شده": "Normalized", "یکامتعامد": "Orthonormal", "پایه‌ی یکامتعامد": "Orthonormal Basis", "مکمل متعامد": "Orthogonal Complement", "الگوریتم گرام-اشمیت": "Gram–Schmidt Algorithm", "منفرد": "Singular", "وارون چپ": "Left Inverse", "چپ‌وارون‌پذیر": "Left-Invertible", "وارون راست": "Right Inverse", "تبدیل خطی": "Linear Transformation / Linear Map", "دامنه": "Domain", "هم‌دامنه": "Codomain", "هسته": "Null Space / Kernel", "برد": "Range", "یک‌به‌یک": "Injective / One-to-One", "پوشا": "Surjective / Onto", "دوسویی": "Bijective", "یکریختی": "Isomorphism", "یکریخت": "Isomorphic", "متشابه": "Similar", "دترمینان": "Determinant", "متناوب": "Alternating", "فرم چندخطی": "Multilinear Form", "جایگشت": "Permutation", "علامت": "Sign", "وارونگی‌ها": "Inversions", "زیرماتریسی": "Submatrix", "همسازه‌ی": "Cofactor", "الحاقی": "Adjugate", "قاعده‌ی کرامر": "Cramer's Rule", "پوچی": "Nullity", "فضای ستونی": "Column Space", "فضای سطری": "Row Space", "رتبه‌ی ستونی": "Column Rank", "رتبه‌ی سطری": "Row Rank", "ماتریس مقدماتی": "Elementary Matrix", "عملیات سطری": "Row Operations", "عمل سطری": "Row Operation", "حذف گاوسی": "Gaussian Elimination", "گاوس-جردن": "Gauss–Jordan Elimination", "نامساوی کوشی-شوارتز": "Cauchy–Schwarz Inequality", "کوشی-شوارتز": "Cauchy–Schwarz", "بردار یکه": "Unit Vector", "بازتاب": "Reflection", "دوران": "Rotation", "گرام-اشمیت": "Gram–Schmidt", "ماتریس تغییر پایه": "Change-of-Basis Matrix", "قضیه‌ی رتبه-پوچی": "Rank–Nullity Theorem", "رتبه-پوچی": "Rank–Nullity", "دستگاه همگن": "Homogeneous System", "ضرب ماتریسی": "Matrix Multiplication", "ماتریس همانی": "Identity Matrix", "نگاشت مختصات": "Coordinate Map", "تشابه": "Similarity", "استقلال خطی": "Linear Independence", "وابستگی خطی": "Linear Dependence"};
 (function () {
   const MACROS = {
