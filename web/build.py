@@ -527,7 +527,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     pdf_local = 'jozve.pdf'
     full = page.replace('{{PDF_URL}}', pdf_local).replace('{{SUMMARY_URL}}', 'kholase.pdf')
-    art = page.replace('{{PDF_URL}}', 'https://github.com/radanmohseni86-ctrl/Linear-algebra/blob/ccr-42ffc7e1-6vj25y/jozve.pdf').replace('{{SUMMARY_URL}}', 'https://github.com/radanmohseni86-ctrl/Linear-algebra/blob/ccr-42ffc7e1-6vj25y/kholase.pdf')
+    art = page.replace('{{PDF_URL}}', 'https://github.com/radanmohseni86-ctrl/Linear-algebra/blob/ccr-42ffc7e1-6vj25y/jozve.pdf').replace('{{SUMMARY_URL}}', 'https://github.com/radanmohseni86-ctrl/Linear-algebra/blob/ccr-42ffc7e1-6vj25y/kholase.pdf').replace(' download>', '>')
     head = ('<!doctype html>\n<html lang="fa" dir="rtl">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
             '<meta name="description" content="جزوه‌ی کامل درس جبر خطی (CE282) دانشگاه صنعتی شریف، با اثبات‌ها، مثال‌های حل‌شده و تمرین.">\n'
