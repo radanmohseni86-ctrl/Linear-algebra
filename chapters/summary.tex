@@ -3,23 +3,35 @@
 
 این پیوست همه‌ی قضیه‌ها، لم‌ها و نتیجه‌های فصل ۰ تا فصل ۱۲ (تا پایان تغییر پایه) را به ترتیب و بدون اثبات کنار هم آورده است؛ در پایان هر بخش هم نکته‌های کلیدی همان فصل آمده است. شماره‌ی هر قضیه همان شماره‌ی آن در متن جزوه است تا اثباتش را راحت پیدا کنید.
 
+بالای هر قضیه یک برچسب آمده که می‌گوید آن قضیه در اسلایدهای درس هست یا نه:
+\begin{itemize}
+  \item \slidebadge{s} --- در اسلاید آمده است و بدون اثبات می‌شود از آن استفاده کرد.
+  \item \slidebadge{p} --- فقط به‌طور ضمنی یا بخشی از آن در اسلاید آمده است. اگر استفاده‌اش کردی، یک خط توجیه هم بنویس.
+  \item \slidebadge{j} --- در اسلاید نیامده است. اگر استفاده‌اش کردی، اثباتش را هم بنویس.
+\end{itemize}
+فهرست کامل این دسته‌بندی در آخر همین پیوست آمده است (بخش «چه چیزهایی را بدون اثبات استفاده کنم؟»).
+
 \section{فصل ۱: دستگاه معادلات خطی، بردار و ماتریس}
 
 \begin{sumthm}[قضیه \sumnum{1}{2}\ (تعداد جواب‌ها)]
+\slidetag{s}{}
 یک دستگاه خطی روی $\R$ یا $\C$ یا جواب ندارد، یا یک جواب، یا بی‌شمار جواب دارد.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{1}{4}\ (ویژگی‌های ضرب داخلی)]
+\slidetag{p}{اسلاید ۱ فقط تقارن را گفته است. در اسلاید ۸ ضرب نقطه‌ای «ضرب داخلی استاندارد» است، پس بقیه‌ی ویژگی‌ها از اصول ضرب داخلی می‌آیند.}
 برای هر $\va,\vb,\vc\in\R^n$ و عدد $\alpha$:
 $\va\cdot\vb=\vb\cdot\va$، \ $\va\cdot(\vb+\vc)=\va\cdot\vb+\va\cdot\vc$، \ $(\alpha\va)\cdot\vb=\alpha(\va\cdot\vb)$، و $\va\cdot\va\ge0$ که فقط برای $\va=\zero$ صفر است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{1}{5}\ (ضرب داخلی و زاویه)]
+\slidetag{j}{در اسلاید فقط شهود «طول سایه» آمده است.}
 اگر $\theta$ زاویه‌ی بین دو بردار ناصفر $\va,\vb$ در $\R^2$ یا $\R^3$ باشد:
 $\va\cdot\vb=\norm{\va}\,\norm{\vb}\cos\theta$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{1}{10}\ (ترانهاده و وارون)]
+\slidetag{p}{یکتایی وارون و $(AB)^{-1}=B^{-1}A^{-1}$ در اسلاید ۱۰ هست، ولی این فرمول به‌صورت کلی نیامده است: $(AB)\T=B\T A\T$.}
 \begin{enumerate}
   \item $(AB)\T=B\T A\T$.
   \item ماتریس مربعی $A$ \term{وارون‌پذیر}{Invertible} است اگر ماتریسی مثل $A^{-1}$ باشد که $AA^{-1}=A^{-1}A=I$. وارون \enterm{Inverse} یکتاست و اگر $A,B$ وارون‌پذیر باشند، $(AB)^{-1}=B^{-1}A^{-1}$.
@@ -27,14 +39,17 @@ $\va\cdot\vb=\norm{\va}\,\norm{\vb}\cos\theta$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{1}{12}\ (وارون عمل سطری)]
+\slidetag{s}{}
 هر عمل سطری مقدماتی $e$ یک وارون $e_1$ از \textbf{همان نوع} دارد: $e_1(e(A))=e(e_1(A))=A$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{1}{14}]
+\slidetag{p}{صریح نیامده، ولی کل روش حذف گاوسی در اسلایدها بر همین پایه است.}
 اگر ماتریس‌های افزوده‌ی دو دستگاه هم‌ارز سطری باشند، دو دستگاه جواب‌های یکسانی دارند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{1}{17}]
+\slidetag{s}{}
 اگر $e$ یک عمل سطری مقدماتی و $E=e(I_m)$ باشد، برای هر ماتریس $m\times n$ مثل $A$:
 \[
 e(A)=EA .
@@ -42,10 +57,12 @@ e(A)=EA .
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{1}{19}]
+\slidetag{s}{}
 ماتریس $B$ با $A$ هم‌ارز سطری است اگر و تنها اگر $B=PA$ که $P$ حاصل‌ضرب چند ماتریس مقدماتی \enterm{Elementary Matrix} $m\times m$ است.
 \end{sumthm}
 
 \begin{sumlem}[نتیجه \sumnum{1}{20}]
+\slidetag{s}{}
 هر ماتریس مقدماتی وارون‌پذیر است و وارونش ماتریس مقدماتیِ عمل وارون است؛ پس $P$ در قضیه‌ی بالا وارون‌پذیر است.
 \end{sumlem}
 
@@ -61,42 +78,52 @@ e(A)=EA .
 \section{فصل ۲: فرم‌های پلکانی و حل دستگاه‌های خطی}
 
 \begin{sumthm}[قضیه \sumnum{2}{3}]
+\slidetag{s}{}
 هر ماتریس $m\times n$ با یک ماتریس سطری‌-تحویل‌یافته هم‌ارز سطری \enterm{Row Equivalent} است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{2}{6}]
+\slidetag{s}{}
 هر ماتریس با یک ماتریس RREF هم‌ارز سطری است.
 \end{sumthm}
 
 \begin{sumlem}[لم \sumnum{2}{8}\ (عملیات سطری روابط بین ستون‌ها را حفظ می‌کنند)]
+\slidetag{j}{}
 اگر $A$ و $B$ هم‌ارز سطری باشند، برای هر $\vx$: \ $A\vx=\zero\iff B\vx=\zero$.
 \end{sumlem}
 
 \begin{sumthm}[قضیه \sumnum{2}{10}\ (شرط سازگاری)]
+\slidetag{s}{}
 یک دستگاه خطی سازگار \enterm{Consistent} است اگر و تنها اگر آخرین ستون ماتریس افزوده \enterm{Augmented Matrix} محوری \emph{نباشد}؛ یعنی در فرم پلکانی آن سطری به شکل $\begin{bmatrix}0&\cdots&0&|&b\end{bmatrix}$ با $b\neq0$ وجود نداشته باشد.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{2}{11}\ (یکتایی)]
+\slidetag{s}{}
 اگر دستگاه سازگار باشد: بدون متغیر آزاد \enterm{Free Variable} \textbf{دقیقاً یک جواب} دارد و با دست‌کم یک متغیر آزاد \textbf{بی‌شمار جواب}.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{2}{14}]
+\slidetag{s}{}
 $A\vx=\zero$ جواب نابدیهی دارد اگر و تنها اگر دست‌کم یک متغیر آزاد داشته باشد.
 \end{sumthm}
 
 \begin{sumlem}[نتیجه \sumnum{2}{15}\ (مجهول‌های بیشتر از معادله‌ها)]
+\slidetag{p}{همان قضیه‌ی ۳ اسلاید ۵ است: بیش از $n$ بردار در $\R^n$ وابسته‌اند.}
 اگر دستگاه همگن \enterm{Homogeneous} $n$ مجهول و $m$ معادله داشته باشد و $n>m$، جواب نابدیهی دارد.
 \end{sumlem}
 
 \begin{sumthm}[قضیه \sumnum{2}{16}]
+\slidetag{s}{}
 $A\vx=\vb$ جواب دارد اگر و تنها اگر $\vb$ ترکیب خطی \enterm{Linear Combination} ستون‌های $A$ باشد.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{2}{17}\ (جواب عمومی)]
+\slidetag{s}{}
 اگر $\vp$ یک جواب $A\vx=\vb$ باشد، همه‌ی جواب‌ها به شکل $\vp+\vv_h$ هستند که $A\vv_h=\zero$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{2}{20}\ (وجود تجزیه‌ی $LU$)]
+\slidetag{s}{}
 اگر ماتریس مربعی $A$ را بتوان \textbf{بدون جابه‌جایی سطرها} به فرم پلکانی رساند، $A$ تجزیه‌ی $LU$ دارد.
 \end{sumthm}
 
@@ -120,6 +147,7 @@ A\vx=\vb\iff L\underbrace{(U\vx)}_{\vy}=\vb\iff
 \section{فصل ۳: فضای برداری}
 
 \begin{sumthm}[قضیه \sumnum{3}{3}\ (ویژگی‌های پایه)]
+\slidetag{j}{}
 در هر فضای برداری، برای هر $\vx,\vy,\vz\in V$ و $\alpha\in\F$:
 \begin{enumerate}
   \item \textbf{قانون حذف:} اگر $\vx+\vy=\vx+\vz$ آن‌گاه $\vy=\vz$.
@@ -142,6 +170,7 @@ A\vx=\vb\iff L\underbrace{(U\vx)}_{\vy}=\vb\iff
 \section{فصل ۴: زیرفضا}
 
 \begin{sumthm}[قضیه \sumnum{4}{2}\ (محک زیرفضا)]
+\slidetag{s}{}
 زیرمجموعه‌ی $H\subseteq V$ زیرفضاست اگر و تنها اگر
 \begin{enumerate}
   \item $\zero\in H$؛
@@ -152,22 +181,27 @@ A\vx=\vb\iff L\underbrace{(U\vx)}_{\vy}=\vb\iff
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{4}{4}]
+\slidetag{s}{}
 اشتراک هر تعداد زیرفضای $V$، زیرفضای $V$ است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{4}{5}\ (اجتماع زیرفضاها)]
+\slidetag{s}{}
 $W_1\cup W_2$ زیرفضاست اگر و تنها اگر $W_1\subseteq W_2$ یا $W_2\subseteq W_1$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{4}{7}]
+\slidetag{p}{زیرفضا بودن در اسلاید هست (قضیه‌ی ۶). «کوچک‌ترین زیرفضا» نیامده است.}
 $\Span\{\vv_1,\dots,\vv_p\}$ زیرفضای $V$ است و کوچک‌ترین زیرفضایی است که همه‌ی $\vv_i$ها را دارد.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{4}{10}]
+\slidetag{p}{زیرفضا بودن در اسلاید هست (قضیه‌ی ۷). «کوچک‌ترین زیرفضا» نیامده است.}
 $W_1+\dots+W_m$ زیرفضای $V$ و کوچک‌ترین زیرفضای شامل همه‌ی $W_i$هاست.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{4}{12}\ (محک جمع مستقیم)]
+\slidetag{s}{}
 $U+W$ جمع مستقیم است اگر و تنها اگر $U\cap W=\{\zero\}$.
 \end{sumthm}
 
@@ -192,35 +226,43 @@ $A\vx=\zero$ فقط جواب بدیهی دارد
 \end{keyformula}
 
 \begin{sumthm}[قضیه \sumnum{5}{3}]
+\slidetag{s}{}
 هر مجموعه‌ی شامل $\zero$ وابسته است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{5}{4}\ (مشخصه‌ی مجموعه‌های وابسته)]
+\slidetag{s}{}
 مجموعه‌ی $\{\vv_1,\dots,\vv_n\}$ ($n\ge2$) وابسته است اگر و تنها اگر یکی از بردارها ترکیب خطی بقیه باشد. در واقع اگر وابسته باشد و $\vv_1\neq\zero$، یک $\vv_j$ ($j>1$) ترکیب خطی \textbf{بردارهای قبل از خودش} است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{5}{5}]
+\slidetag{s}{}
 هر $p$ بردار در $\R^n$ با $p>n$ وابسته‌اند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{5}{7}\ (حذف بردار اضافی)]
+\slidetag{s}{}
 اگر $c_1\vv_1+\dots+c_n\vv_n=\zero$ و $c_1\neq0$، آن‌گاه
 $\Span\{\vv_1,\dots,\vv_n\}=\Span\{\vv_2,\dots,\vv_n\}$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{5}{8}\ (یکتایی نمایش)]
+\slidetag{s}{}
 اگر $\vv_1,\dots,\vv_n$ مستقل باشند، ضرایب نمایش $\vx=\beta_1\vv_1+\dots+\beta_n\vv_n$ یکتا هستند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{5}{9}]
+\slidetag{s}{}
 ابرمجموعه‌ی هر مجموعه‌ی وابسته، وابسته است؛ و زیرمجموعه‌ی ناتهی هر مجموعه‌ی مستقل، مستقل است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{5}{10}]
+\slidetag{s}{}
 بردارهای شکل برداری جواب عمومی $A\vx=\zero$ (یکی برای هر متغیر آزاد \enterm{Free Variable}) مستقل‌اند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{5}{13}]
+\slidetag{s}{}
 $1,x,\dots,x^n$ مستقل خطی‌اند.
 \end{sumthm}
 
@@ -236,10 +278,12 @@ $1,x,\dots,x^n$ مستقل خطی‌اند.
 \section{فصل ۶: پایه و بُعد}
 
 \begin{sumthm}[قضیه \sumnum{6}{4}\ (قضیه‌ی مجموعه‌ی مولد)]
+\slidetag{s}{}
 اگر $S=\{\vv_1,\dots,\vv_p\}$ زیرفضای $H\neq\{\zero\}$ را تولید کند، زیرمجموعه‌ای از $S$ پایه‌ی $H$ است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{6}{5}\ (مستقل‌ها حداکثر به تعداد مولدها)]
+\slidetag{s}{}
 اگر $V$ توسط $\{\vx_1,\dots,\vx_m\}$ تولید شود، هر مجموعه‌ی مستقل در $V$ حداکثر $m$ عضو دارد.
 \begin{center}
 \hl{تعداد بردارهای مستقل \ $\le$ \ تعداد بردارهای مولد}
@@ -247,30 +291,37 @@ $1,x,\dots,x^n$ مستقل خطی‌اند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{6}{6}\ (همه‌ی پایه‌ها هم‌اندازه‌اند)]
+\slidetag{s}{}
 هر دو پایه‌ی یک فضای متناهی‌البُعد تعداد عضو یکسانی دارند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{6}{8}]
+\slidetag{s}{}
 اگر $\dim V=m$، آن‌گاه (آ) هر مجموعه با بیش از $m$ بردار وابسته است؛ (ب) هیچ مجموعه با کمتر از $m$ بردار $V$ را تولید نمی‌کند.
 \end{sumthm}
 
 \begin{sumlem}[لم \sumnum{6}{9}]
+\slidetag{s}{}
 اگر $S$ مستقل باشد و $\vu\notin\Span(S)$، آن‌گاه $S\cup\{\vu\}$ مستقل است.
 \end{sumlem}
 
 \begin{sumthm}[قضیه \sumnum{6}{10}\ (گسترش به پایه)]
+\slidetag{s}{}
 اگر $W$ زیرفضای فضای متناهی‌البُعد $V$ باشد، هر زیرمجموعه‌ی مستقل $W$ متناهی است و به یک پایه‌ی $W$ گسترش می‌یابد.
 \end{sumthm}
 
 \begin{sumlem}[نتیجه \sumnum{6}{11}]
+\slidetag{s}{}
 در فضای متناهی‌البُعد $V$، هر مجموعه‌ی مستقل بخشی از یک پایه‌ی $V$ است ($W=V$).
 \end{sumlem}
 
 \begin{sumlem}[نتیجه \sumnum{6}{12}]
+\slidetag{s}{}
 اگر $W$ زیرفضای \term{سره}{Proper} ($W\neq V$) فضای متناهی‌البُعد $V$ باشد، $\dim W<\dim V$.
 \end{sumlem}
 
 \begin{sumthm}[قضیه \sumnum{6}{13}]
+\slidetag{s}{}
 اگر $\dim V=n$:
 \begin{enumerate}
   \item هر فهرست مستقل به یک پایه گسترش می‌یابد؛ هر فهرست مولد یک پایه در خود دارد.
@@ -279,6 +330,7 @@ $1,x,\dots,x^n$ مستقل خطی‌اند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{6}{14}\ (فرمول بُعد)]
+\slidetag{s}{}
 برای زیرفضاهای متناهی‌البُعد $W_1,W_2$:
 \begin{keyformula}
 \[
@@ -288,6 +340,7 @@ $1,x,\dots,x^n$ مستقل خطی‌اند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{6}{18}\ (نگاشت مختصات)]
+\slidetag{j}{}
 $\coord{\vu+\vv}{\mathcal{B}}=\coord{\vu}{\mathcal{B}}+\coord{\vv}{\mathcal{B}}$ و $\coord{c\vu}{\mathcal{B}}=c\coord{\vu}{\mathcal{B}}$. به‌علاوه $\vu_1,\dots,\vu_k$ مستقل‌اند اگر و تنها اگر بردارهای مختصاتشان مستقل باشند.
 \end{sumthm}
 
@@ -304,42 +357,52 @@ $\coord{\vu+\vv}{\mathcal{B}}=\coord{\vu}{\mathcal{B}}+\coord{\vv}{\mathcal{B}}$
 \section{فصل ۷: رتبه‌ی ماتریس و چهار زیرفضای اساسی}
 
 \begin{sumthm}[قضیه \sumnum{7}{2}]
+\slidetag{s}{}
 ماتریس‌های هم‌ارز سطری \enterm{Row Equivalent} فضای سطری \enterm{Row Space} یکسانی دارند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{7}{3}]
+\slidetag{s}{}
 اگر $B$ فرم پلکانی \enterm{Echelon Form} $A$ باشد، \textbf{سطرهای ناصفر $B$} پایه‌ای برای $\Row(A)$ هستند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{7}{4}\ (ستون‌های محوری)]
+\slidetag{s}{}
 ستون‌های محوری \enterm{Pivot Columns} \textbf{خودِ} $A$ (ستون‌هایی که در $\RREF(A)$ محوری‌اند) پایه‌ای برای $\Col(A)$ هستند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{7}{7}]
+\slidetag{s}{}
 $\Nul(A)$ زیرفضای $\F^n$ است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{7}{10}\ (رتبه-پوچی، نسخه‌ی ستونی)]
+\slidetag{s}{}
 $\nullity(A)+\ColRank(A)=n$.
 \end{sumthm}
 
 \begin{sumlem}[لم \sumnum{7}{11}]
+\slidetag{s}{}
 برای ماتریس حقیقی $A$: $\Nul(A\T A)=\Nul(A)$.
 \end{sumlem}
 
 \begin{sumlem}[لم \sumnum{7}{12}]
+\slidetag{s}{}
 $\ColRank(A\T A)=\ColRank(A)$.
 \end{sumlem}
 
 \begin{sumlem}[لم \sumnum{7}{13}]
+\slidetag{s}{}
 $\Col(BD)\subseteq\Col(B)$؛ پس $\ColRank(BD)\le\ColRank(B)$.
 \end{sumlem}
 
 \begin{sumthm}[قضیه \sumnum{7}{14}\ (رتبه‌ی ستونی = رتبه‌ی سطری)]
+\slidetag{s}{}
 برای هر ماتریس $A$: $\ColRank(A)=\RowRank(A)$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{7}{16}\ (قضیه‌ی رتبه-پوچی)]
+\slidetag{s}{}
 \begin{keyformula}
 \[
 \rank(A)+\nullity(A)=n=\text{\fa{تعداد ستون‌ها}}.
@@ -348,10 +411,12 @@ $\Col(BD)\subseteq\Col(B)$؛ پس $\ColRank(BD)\le\ColRank(B)$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{7}{17}]
+\slidetag{s}{}
 $\rank(AB)\le\min\{\rank(A),\rank(B)\}$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{7}{19}\ (قضیه‌ی ماتریس وارون‌پذیر)]
+\slidetag{p}{همه‌ی بندها جز (ح) در «قضیه‌ی ماتریس وارون‌پذیر» اسلاید ۱۰ هست. بند (ح)، یعنی حاصل‌ضرب ماتریس‌های مقدماتی، نیامده است.}
 برای $A_{n\times n}$ این گزاره‌ها هم‌ارزند:
 \begin{multicols}{2}
 \begin{enumerate}[label=(\alph*)]
@@ -368,6 +433,7 @@ $\rank(AB)\le\min\{\rank(A),\rank(B)\}$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{7}{20}\ (تعامد)]
+\slidetag{s}{}
 $\Nul(A)\perp\Row(A)$ و $\Nul(A\T)\perp\Col(A)$.
 \end{sumthm}
 
@@ -384,18 +450,22 @@ $\Nul(A)\perp\Row(A)$ و $\Nul(A\T)\perp\Col(A)$.
 \section{فصل ۸: فرم‌های خطی، ضرب داخلی و نُرم}
 
 \begin{sumthm}[قضیه \sumnum{8}{2}]
+\slidetag{s}{}
 برای بردار ثابت $\va$، تابع $f(\vx)=\va\T\vx$ خطی است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{8}{3}]
+\slidetag{s}{}
 برعکس، هر تابع خطی $f:\R^n\to\R$ به شکل $f(\vx)=\va\T\vx$ است، با $\va=\big(f(\ve_1),\dots,f(\ve_n)\big)$ که \textbf{یکتاست}.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{8}{7}]
+\slidetag{p}{بخش اول، قضیه‌ی ۴ اسلاید ۸ است. بخش دوم، یعنی شرط تقارن ($f$ متقارن است اگر و تنها اگر $A\T=A$)، نیامده است.}
 هر فرم دوخطی روی $\R^n\times\R^n$ به شکل $f(\vv,\vw)=\vv\T A\vw$ با $A_{ij}=f(\ve_i,\ve_j)$ است؛ و $f$ متقارن است اگر و تنها اگر $A\T=A$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{8}{14}\ (نامساوی کوشی-شوارتز)]
+\slidetag{p}{به‌صورت قضیه نیامده، ولی در اثبات قضیه‌ی ۴ اسلاید ۸ از آن استفاده شده است.}
 با $\norm{\vx}=\sqrt{\inner{\vx}{\vx}}$:
 \begin{keyformula}
 \[
@@ -406,14 +476,17 @@ $\Nul(A)\perp\Row(A)$ و $\Nul(A\T)\perp\Col(A)$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{8}{15}]
+\slidetag{s}{}
 $\norm{\vx}=\sqrt{\inner{\vx}{\vx}}$ یک نُرم است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{8}{17}\ (نُرم مجموع)]
+\slidetag{s}{}
 در $\R^n$: $\norm{\vx+\vy}^2=\norm{\vx}^2+2\vx\T\vy+\norm{\vy}^2$. پس $\vx\perp\vy$ اگر و تنها اگر $\norm{\vx+\vy}^2=\norm{\vx}^2+\norm{\vy}^2$ (\textbf{فیثاغورس}).
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{8}{19}]
+\slidetag{p}{به‌صورت قضیه نیامده. فقط جدول مقایسه‌ی نُرم و فاصله در اسلاید ۸ هست.}
 اگر $\norm{\cdot}$ نُرم باشد، $d(\vx,\vy)=\norm{\vx-\vy}$ متر است.
 \end{sumthm}
 
@@ -434,10 +507,12 @@ $\vu\perp\vv\iff\norm{\vu+\vv}^2=\norm{\vu}^2+\norm{\vv}^2$.
 \end{keyformula}
 
 \begin{sumthm}[قضیه \sumnum{9}{2}]
+\slidetag{s}{}
 اگر $S=\{\va_1,\dots,\va_k\}$ مجموعه‌ای متعامد از بردارهای \textbf{ناصفر} در $\R^n$ باشد، $S$ مستقل خطی \enterm{Linearly Independent} است و پایه‌ای برای $\Span(S)$ است. به‌ویژه اگر $k=n$، $S$ پایه‌ای برای $\R^n$ است.
 \end{sumthm}
 
 \begin{sumlem}[نتیجه \sumnum{9}{3}\ (ضرایب با ضرب داخلی)]
+\slidetag{s}{}
 اگر $\va_1,\dots,\va_k$ متعامد و ناصفر باشند و $\vy=c_1\va_1+\dots+c_k\va_k$، آن‌گاه
 \[
 c_j=\frac{\vy\T\va_j}{\va_j\T\va_j}.
@@ -451,18 +526,22 @@ c_j=\frac{\vy\T\va_j}{\va_j\T\va_j}.
 \end{sumlem}
 
 \begin{sumthm}[قضیه \sumnum{9}{6}]
+\slidetag{s}{}
 اگر هر بردار پایه‌ی $W_1$ بر هر بردار پایه‌ی $W_2$ عمود باشد، $W_1\perp W_2$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{9}{9}]
+\slidetag{s}{}
 $W^\perp$ زیرفضای $\R^n$ است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{9}{10}]
+\slidetag{s}{}
 $W\cap W^\perp=\{\zero\}$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{9}{13}\ (درستی گرام-اشمیت)]
+\slidetag{s}{}
 اگر $\va_1,\dots,\va_k$ مستقل باشند، الگوریتم متوقف نمی‌شود و برای هر $i$:
 \begin{enumerate}
   \item $\vq_1,\dots,\vq_i$ یکامتعامدند؛
@@ -473,10 +552,12 @@ $W\cap W^\perp=\{\zero\}$.
 \end{sumthm}
 
 \begin{sumlem}[نتیجه \sumnum{9}{14}\ (وجود پایه‌ی یکامتعامد)]
+\slidetag{s}{}
 هر فضای ضرب داخلی متناهی‌البُعد \enterm{Finite-Dimensional} یک پایه‌ی یکامتعامد دارد.
 \end{sumlem}
 
 \begin{sumthm}[قضیه \sumnum{9}{15}]
+\slidetag{p}{در اسلاید ۷ و شکل چهار زیرفضا (اسلاید ۹) فقط «عمود بودن» آمده است. برابری با مکمل متعامد نیامده است.}
 برای $A_{m\times n}$ حقیقی:
 \begin{keyformula}
 \[
@@ -502,26 +583,32 @@ $W\cap W^\perp=\{\zero\}$.
 \section{فصل ۱۰: وارون ماتریس}
 
 \begin{sumthm}[قضیه \sumnum{10}{2}\ (یکتایی وارون)]
+\slidetag{s}{}
 وارون ماتریس مربعی یکتاست.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{3}]
+\slidetag{s}{}
 ماتریس مربعی وارون‌پذیر است اگر و تنها اگر ستون‌هایش مستقل باشند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{5}\ (وارون چپ و استقلال ستون‌ها)]
+\slidetag{s}{}
 ماتریس چپ‌وارون‌پذیر است اگر و تنها اگر ستون‌هایش مستقل باشند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{8}\ (وارون راست و استقلال سطرها)]
+\slidetag{s}{}
 ماتریس راست‌وارون‌پذیر است اگر و تنها اگر سطرهایش مستقل باشند. چنین ماتریسی پهن یا مربعی است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{10}]
+\slidetag{s}{}
 برای ماتریس مربعی $A$: اگر $A$ وارون چپ یا راست داشته باشد، وارون‌پذیر است و آن وارون همان $A^{-1}$ است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{11}\ (روش گاوس-جردن برای وارون)]
+\slidetag{s}{}
 فرض کنید $A$ ماتریس $n\times n$ باشد و عملیات سطری $e_1,\dots,e_k$ (با ماتریس‌های مقدماتی $E_1,\dots,E_k$) ماتریس $[A\,|\,I]$ را به $[R\,|\,X]$ ببرند، که $R=\RREF(A)$. آن‌گاه:
 \begin{enumerate}
   \item اگر $R=I$، ماتریس $A$ وارون‌پذیر است و $X=A^{-1}$.
@@ -530,10 +617,12 @@ $W\cap W^\perp=\{\zero\}$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{13}\ (ماتریس مقدماتی)]
+\slidetag{s}{}
 هر ماتریس مقدماتی \enterm{Elementary Matrix} وارون‌پذیر است و وارونش ماتریس مقدماتیِ همان نوع است که آن را به $I$ برمی‌گرداند (نتیجه‌ی \ref{cor:elem-invertible}).
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{14}]
+\slidetag{s}{}
 اگر $A$ و $B$ وارون‌پذیر $n\times n$ باشند، $k$ عدد صحیح مثبت و $c\neq0$:
 \begin{enumerate}
   \item $A^{-1}$ وارون‌پذیر است و $(A^{-1})^{-1}=A$.
@@ -545,14 +634,17 @@ $W\cap W^\perp=\{\zero\}$.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{15}\ (دستگاه مربعی)]
+\slidetag{s}{}
 $A\vx=\vb$ ($n$ معادله، $n$ مجهول) \textbf{دقیقاً یک جواب} $C\vb$ دارد اگر و تنها اگر $A$ وارون‌پذیر و $C=A^{-1}$ باشد.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{16}\ (ماتریس مثلثی)]
+\slidetag{s}{}
 ماتریس بالامثلثی یا پایین‌مثلثی با درایه‌های قطری ناصفر وارون‌پذیر است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{10}{17}]
+\slidetag{s}{}
 (الف) اگر $M$ وارون‌پذیر باشد، $\rank(M)=\rank(M^{-1})=n$. (ب) اگر $A_{m\times n}$ و $B_{n\times n}$ وارون‌پذیر باشد، $\rank(AB)=\rank(A)$.
 \end{sumthm}
 
@@ -569,22 +661,27 @@ $A\vx=\vb$ ($n$ معادله، $n$ مجهول) \textbf{دقیقاً یک جوا�
 \section{فصل ۱۱: تبدیل خطی}
 
 \begin{sumthm}[قضیه \sumnum{11}{2}\ (تعیین تبدیل با تصویر پایه)]
+\slidetag{s}{}
 اگر $(\vv_1,\dots,\vv_n)$ پایه‌ی \enterm{Basis} مرتب \enterm{Ordered Basis} $V$ باشد و $\vw_1,\dots,\vw_n\in W$ دلخواه، تبدیل خطی یکتای $T:V\to W$ با $T(\vv_i)=\vw_i$ وجود دارد.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{11}{4}]
+\slidetag{s}{}
 $S+T$، $\lambda T$ و $ST$ خطی‌اند و $\mathcal{L}(V,W)$ با این جمع و ضرب اسکالر یک فضای برداری است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{11}{6}]
+\slidetag{s}{}
 $\Null(T)$ زیرفضای $V$ و $\Range(T)$ زیرفضای $W$ است.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{11}{9}]
+\slidetag{s}{}
 $T$ یک‌به‌یک است اگر و تنها اگر $\Null(T)=\{\zero\}$ (یعنی $T(\vx)=\zero$ فقط جواب بدیهی دارد).
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{11}{10}\ (رتبه-پوچی برای تبدیل خطی)]
+\slidetag{s}{}
 اگر $V$ متناهی‌البُعد \enterm{Finite-Dimensional} و $T\in\mathcal{L}(V,W)$ باشد، $\Range(T)$ متناهی‌البُعد است و
 \begin{keyformula}
 \[
@@ -594,23 +691,28 @@ $T$ یک‌به‌یک است اگر و تنها اگر $\Null(T)=\{\zero\}$ (ی
 \end{sumthm}
 
 \begin{sumlem}[نتیجه \sumnum{11}{11}]
+\slidetag{s}{}
 تبدیل خطی به فضایی با بُعد \enterm{Dimension} کمتر هرگز یک‌به‌یک نیست و تبدیل خطی به فضایی با بُعد بیشتر هرگز پوشا نیست.
 \end{sumlem}
 
 \begin{sumthm}[قضیه \sumnum{11}{13}]
+\slidetag{s}{}
 وارون تبدیل وارون‌پذیر یکتاست و با $T^{-1}$ نشان داده می‌شود.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{11}{15}]
+\slidetag{s}{}
 (الف) $T$ وارون‌پذیر است اگر و تنها اگر یک‌به‌یک و پوشا باشد.
 (ب) اگر $\dim V=\dim W<\infty$، سه شرط «وارون‌پذیر»، «یک‌به‌یک» و «پوشا» هم‌ارزند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{11}{17}]
+\slidetag{s}{}
 دو فضای متناهی‌البُعد روی $\F$ یکریختند اگر و تنها اگر بُعد یکسان داشته باشند.
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{11}{19}\ (قضیه‌ی ماتریس وارون‌پذیر، نسخه‌ی کامل)]
+\slidetag{s}{}
 برای $A_{n\times n}$ این‌ها هم‌ارزند:
 \begin{enumerate}
   \item $A$ وارون‌پذیر (منفرد نیست) است؛ $A$ هم‌ارز سطری \enterm{Row Equivalent} $I_n$ است؛ $A$ دارای $n$ محور است.
@@ -633,6 +735,7 @@ $T$ یک‌به‌یک است اگر و تنها اگر $\Null(T)=\{\zero\}$ (ی
 \section{فصل ۱۲: تغییر پایه}
 
 \begin{sumthm}[قضیه \sumnum{12}{2}\ (ماتریس تغییر پایه)]
+\slidetag{s}{}
 اگر $\mathcal{B}=\{\vb_1,\dots,\vb_n\}$ و $\mathcal{C}=\{\vc_1,\dots,\vc_n\}$ دو پایه‌ی $V$ باشند، ماتریس یکتای $n\times n$ مثل $P_{\mathcal{C}\leftarrow\mathcal{B}}$ هست که
 \begin{keyformula}
 \[
@@ -645,6 +748,7 @@ $P_{\mathcal{C}\leftarrow\mathcal{B}}=\begin{bmatrix}\coord{\vb_1}{\mathcal{C}}&
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{12}{6}\ (ماتریس تبدیل در پایه‌ی دلخواه)]
+\slidetag{s}{}
 فرض کنید $T\in\mathcal{L}(V,W)$ و $\mathcal{E}=\{\ve_1,\dots,\ve_n\}$ و $\mathcal{B}=\{\vb_1,\dots,\vb_m\}$ پایه‌های $V$ و $W$ باشند. ماتریس
 \[
 [T]_{\mathcal{B}\leftarrow\mathcal{E}}=\begin{bmatrix}\coord{T\ve_1}{\mathcal{B}}&\cdots&\coord{T\ve_n}{\mathcal{B}}\end{bmatrix}\quad(m\times n)
@@ -658,6 +762,7 @@ $P_{\mathcal{C}\leftarrow\mathcal{B}}=\begin{bmatrix}\coord{\vb_1}{\mathcal{C}}&
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{12}{8}\ (تشابه)]
+\slidetag{s}{}
 فرض کنید $T:\R^n\to\R^n$ با $T(\vx)=A\vx$ و $\mathcal{B}=\{\vv_1,\dots,\vv_n\}$ پایه‌ای از $\R^n$ و $P=\begin{bmatrix}\vv_1&\cdots&\vv_n\end{bmatrix}$ باشد. آن‌گاه
 \begin{keyformula}
 \[
@@ -667,6 +772,7 @@ $P_{\mathcal{C}\leftarrow\mathcal{B}}=\begin{bmatrix}\coord{\vb_1}{\mathcal{C}}&
 \end{sumthm}
 
 \begin{sumthm}[قضیه \sumnum{12}{9}]
+\slidetag{p}{صریح نیامده، ولی در مثال یکریختی اسلاید ۱۱ و ۱۲ از آن استفاده شده است.}
 اگر $\dim V=\dim W=n$ و $T\in\mathcal{L}(V,W)$، آن‌گاه $T$ وارون‌پذیر است اگر و تنها اگر $[T]_{\mathcal{B}\leftarrow\mathcal{E}}$ وارون‌پذیر باشد.
 \end{sumthm}
 
@@ -679,3 +785,70 @@ $P_{\mathcal{C}\leftarrow\mathcal{B}}=\begin{bmatrix}\coord{\vb_1}{\mathcal{C}}&
 \end{itemize}
 \end{summary}
 
+\section{چه چیزهایی را بدون اثبات استفاده کنم؟}
+\label{sec:allowed}
+
+سر امتحان از هر چیزی که در اسلایدهای درس گفته شده می‌توان بدون اثبات استفاده کرد. این دسته‌بندی با مقایسه‌ی تک‌تک قضیه‌های جزوه با اسلایدهای نیم‌سال اول ۱۴۰۵--۱۴۰۶ (سایت درس، اسلاید ۱ تا ۱۲) انجام شده است. شماره‌ی هر اسلاید همان شماره‌ی فصل جزوه است. اگر استاد چیز دیگری گفته باشد، حرف استاد ملاک است.
+
+\subsection*{در اسلاید آمده‌اند (بدون اثبات قابل استفاده)}
+
+\begin{itemize}
+  \item \textbf{فصل ۱:} \sumnum{1}{2}، \sumnum{1}{12}، \sumnum{1}{17}، \sumnum{1}{19}، \sumnum{1}{20}
+  \item \textbf{فصل ۲:} \sumnum{2}{3}، \sumnum{2}{6}، \sumnum{2}{10}، \sumnum{2}{11}، \sumnum{2}{14}، \sumnum{2}{16}، \sumnum{2}{17}، \sumnum{2}{20}
+  \item \textbf{فصل ۴:} \sumnum{4}{2}، \sumnum{4}{4}، \sumnum{4}{5}، \sumnum{4}{12}
+  \item \textbf{فصل ۵:} \sumnum{5}{3}، \sumnum{5}{4}، \sumnum{5}{5}، \sumnum{5}{7}، \sumnum{5}{8}، \sumnum{5}{9}، \sumnum{5}{10}، \sumnum{5}{13}
+  \item \textbf{فصل ۶:} \sumnum{6}{4}، \sumnum{6}{5}، \sumnum{6}{6}، \sumnum{6}{8}، \sumnum{6}{9}، \sumnum{6}{10}، \sumnum{6}{11}، \sumnum{6}{12}، \sumnum{6}{13}، \sumnum{6}{14}
+  \item \textbf{فصل ۷:} \sumnum{7}{2}، \sumnum{7}{3}، \sumnum{7}{4}، \sumnum{7}{7}، \sumnum{7}{10}، \sumnum{7}{11}، \sumnum{7}{12}، \sumnum{7}{13}، \sumnum{7}{14}، \sumnum{7}{16}، \sumnum{7}{17}، \sumnum{7}{20}
+  \item \textbf{فصل ۸:} \sumnum{8}{2}، \sumnum{8}{3}، \sumnum{8}{15}، \sumnum{8}{17}
+  \item \textbf{فصل ۹:} \sumnum{9}{2}، \sumnum{9}{3}، \sumnum{9}{6}، \sumnum{9}{9}، \sumnum{9}{10}، \sumnum{9}{13}، \sumnum{9}{14}
+  \item \textbf{فصل ۱۰:} \sumnum{10}{2}، \sumnum{10}{3}، \sumnum{10}{5}، \sumnum{10}{8}، \sumnum{10}{10}، \sumnum{10}{11}، \sumnum{10}{13}، \sumnum{10}{14}، \sumnum{10}{15}، \sumnum{10}{16}، \sumnum{10}{17}
+  \item \textbf{فصل ۱۱:} \sumnum{11}{2}، \sumnum{11}{4}، \sumnum{11}{6}، \sumnum{11}{9}، \sumnum{11}{10}، \sumnum{11}{11}، \sumnum{11}{13}، \sumnum{11}{15}، \sumnum{11}{17}، \sumnum{11}{19}
+  \item \textbf{فصل ۱۲:} \sumnum{12}{2}، \sumnum{12}{6}، \sumnum{12}{8}
+\end{itemize}
+
+\subsection*{ضمنی یا بخشی در اسلاید (با یک خط توجیه)}
+
+\begin{itemize}
+  \item \textbf{قضیه \sumnum{1}{4}} (ویژگی‌های ضرب داخلی): اسلاید ۱ فقط تقارن را گفته است. در اسلاید ۸ ضرب نقطه‌ای «ضرب داخلی استاندارد» است، پس بقیه‌ی ویژگی‌ها از اصول ضرب داخلی می‌آیند.
+  \item \textbf{قضیه \sumnum{1}{10}} (ترانهاده و وارون): یکتایی وارون و $(AB)^{-1}=B^{-1}A^{-1}$ در اسلاید ۱۰ هست، ولی این فرمول به‌صورت کلی نیامده است: $(AB)\T=B\T A\T$.
+  \item \textbf{قضیه \sumnum{1}{14}}: صریح نیامده، ولی کل روش حذف گاوسی در اسلایدها بر همین پایه است.
+  \item \textbf{نتیجه \sumnum{2}{15}} (مجهول‌های بیشتر از معادله‌ها): همان قضیه‌ی ۳ اسلاید ۵ است: بیش از $n$ بردار در $\R^n$ وابسته‌اند.
+  \item \textbf{قضیه \sumnum{4}{7}}: زیرفضا بودن در اسلاید هست (قضیه‌ی ۶). «کوچک‌ترین زیرفضا» نیامده است.
+  \item \textbf{قضیه \sumnum{4}{10}}: زیرفضا بودن در اسلاید هست (قضیه‌ی ۷). «کوچک‌ترین زیرفضا» نیامده است.
+  \item \textbf{قضیه \sumnum{7}{19}} (قضیه‌ی ماتریس وارون‌پذیر): همه‌ی بندها جز (ح) در «قضیه‌ی ماتریس وارون‌پذیر» اسلاید ۱۰ هست. بند (ح)، یعنی حاصل‌ضرب ماتریس‌های مقدماتی، نیامده است.
+  \item \textbf{قضیه \sumnum{8}{7}}: بخش اول، قضیه‌ی ۴ اسلاید ۸ است. بخش دوم، یعنی شرط تقارن ($f$ متقارن است اگر و تنها اگر $A\T=A$)، نیامده است.
+  \item \textbf{قضیه \sumnum{8}{14}} (نامساوی کوشی-شوارتز): به‌صورت قضیه نیامده، ولی در اثبات قضیه‌ی ۴ اسلاید ۸ از آن استفاده شده است.
+  \item \textbf{قضیه \sumnum{8}{19}}: به‌صورت قضیه نیامده. فقط جدول مقایسه‌ی نُرم و فاصله در اسلاید ۸ هست.
+  \item \textbf{قضیه \sumnum{9}{15}}: در اسلاید ۷ و شکل چهار زیرفضا (اسلاید ۹) فقط «عمود بودن» آمده است. برابری با مکمل متعامد نیامده است.
+  \item \textbf{قضیه \sumnum{12}{9}}: صریح نیامده، ولی در مثال یکریختی اسلاید ۱۱ و ۱۲ از آن استفاده شده است.
+\end{itemize}
+
+\subsection*{در اسلاید نیامده‌اند (اگر استفاده کردی، اثبات کن)}
+
+\begin{itemize}
+  \item \textbf{قضیه \sumnum{1}{5}} (ضرب داخلی و زاویه): در اسلاید فقط شهود «طول سایه» آمده است.
+  \item \textbf{لم \sumnum{2}{8}} (عملیات سطری روابط بین ستون‌ها را حفظ می‌کنند)
+  \item \textbf{قضیه \sumnum{3}{3}} (ویژگی‌های پایه)
+  \item \textbf{قضیه \sumnum{6}{18}} (نگاشت مختصات)
+\end{itemize}
+
+\subsection*{نکته‌های دیگری از اسلایدها}
+
+این‌ها هم در اسلایدها آمده‌اند و بدون اثبات قابل استفاده‌اند، هرچند در فهرست قضیه‌های بالا نیستند:
+\begin{itemize}
+  \item \textbf{اسلاید ۱:} هم‌ارزی سطری بازتابی، متقارن و متعدی است.
+  \item \textbf{اسلاید ۵:} هر مجموعه با $p\le n$ بردار در $\R^n$ ممکن است مستقل باشد.
+  \item \textbf{اسلاید ۶:} برای سه زیرفضا فقط نامساوی برقرار است و برابری لزوماً درست نیست:\[\begin{aligned}\dim(W_1+W_2+W_3)\le{}&\dim W_1+\dim W_2+\dim W_3-\dim(W_1\cap W_2)\\&-\dim(W_2\cap W_3)-\dim(W_1\cap W_3)+\dim(W_1\cap W_2\cap W_3).\end{aligned}\]
+  \item \textbf{اسلاید ۷:} جدول چهار زیرفضا: ابعاد $\Row(A)$، $\Nul(A)$، $\Col(A)$ و $\Nul(A\T)$ به ترتیب $r$، $n-r$، $r$ و $m-r$ است. $A\vx=\vb$ جواب دارد اگر و تنها اگر $\vb\in\Col(A)$، و جواب عمومی $\vx_p+\Nul(A)$ است.
+  \item \textbf{اسلاید ۸:} هر ضرب داخلی یک نُرم می‌سازد، ولی هر نُرمی از یک ضرب داخلی نمی‌آید. همچنین برای هر $\vv$ داریم $\inner{\zero}{\vv}=0$ و $\inner{\vv}{\zero}=0$.
+  \item \textbf{اسلاید ۹:} گرام-اشمیت زودتر متوقف می‌شود اگر و تنها اگر بردارها وابسته باشند. دو زیرفضا می‌توانند بر هم عمود باشند، بی‌آنکه مکمل متعامد هم باشند.
+  \item \textbf{اسلاید ۱۰:} هر بردار ستونی ناصفر وارون چپ دارد و وارون چپ یکتا نیست. ماتریس پهن وارون چپ ندارد.
+  \item \textbf{اسلاید ۱۰:} اگر ستون‌های $A$ یکامتعامد باشند، $A\T$ وارون چپ آن است.
+  \item \textbf{اسلاید ۱۰:} اگر $A\vx=\vb$ سازگار باشد و $BA=I$، جواب یکتا و برابر $\vx=B\vb$ است. اگر $AX=I$، آن‌گاه $\vx=X\vb$ یک جواب است.
+  \item \textbf{اسلاید ۱۰:} برای ماتریس $2\times2$: اگر $ad-bc\neq0$، وارون برابر $\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ است؛ و $A$ وارون‌پذیر است اگر و تنها اگر $\det A\neq0$.
+  \item \textbf{اسلاید ۱۰:} $(A\T)^{-1}=(A^{-1})\T$، $(cA)^{-1}=\frac1cA^{-1}$ و $A^kA^l=A^{k+l}$ برای هر $k,l$ صحیح.
+  \item \textbf{اسلاید ۱۱:} $T(\zero)=\zero$ و $T$ ترکیب‌های خطی را حفظ می‌کند. ترکیب $ST$ دو نگاشت خطی، خطی است. انتقال با $\vb\neq\zero$ خطی نیست.
+  \item \textbf{اسلاید ۱۱:} ماتریس دوران، تصویر روی خط ($P$) و بازتاب ($R=2P-I$) در $\R^2$.
+  \item \textbf{اسلاید ۱۱:} برای ماتریس مربعی، تبدیل $\vx\mapsto A\vx$ یک‌به‌یک است اگر و تنها اگر پوشا باشد. اگر $T:\R^m\to\R^n$ یک‌به‌یک و پوشا باشد، $m=n$.
+  \item \textbf{اسلاید ۱۱:} وارون یک یکریختی و ترکیب دو یکریختی، یکریختی است. پس یکریختی رابطه‌ای متعدی است.
+\end{itemize}

@@ -188,6 +188,12 @@
 
 \makeatletter
 \newcommand{\sumnum}[2]{\number#1\@SepMark\number#2}
+\newcommand{\slidemark}[2]{\tikz[baseline=-0.6ex]\fill[#1] (0,0) circle (2.4pt);\,\textcolor{#1}{\textbf{#2}}}
+\def\slidebadge@s{\slidemark{thmcolor}{در اسلاید}}
+\def\slidebadge@p{\slidemark{excolor}{ضمنی در اسلاید}}
+\def\slidebadge@j{\slidemark{warncolor}{خارج از اسلاید}}
+\newcommand{\slidebadge}[1]{\leavevmode\csname slidebadge@#1\endcsname}
+\newcommand{\slidetag}[2]{\par\noindent{\small\slidebadge{#1}\if\relax\detokenize{#2}\relax\else\ \textcolor{muted}{#2}\fi}\par\smallskip}
 \makeatother
 
 \newtcolorbox{sumthm}[1][]{jozvebase, colback=thmbg, colframe=thmcolor,

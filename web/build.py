@@ -39,6 +39,7 @@ UNNUMBERED = {'sumthm': '', 'sumlem': '', 'note': 'نکته', 'warning': 'مرا
 PROOFS = {'proof': 'اثبات', 'solution': 'پاسخ'}
 
 APPX = {'a': 'آ', 'b': 'ب'}
+BADGES = {'s': 'در اسلاید', 'p': 'ضمنی در اسلاید', 'j': 'خارج از اسلاید'}
 SUMMARY_DL = ('<p class="sum-dl"><a class="btn btn-primary" href="{{SUMMARY_URL}}" target="_blank" rel="noopener" download>'
               'دانلود <span lang="en">PDF</span> خلاصه‌ی میان‌ترم</a></p>')
 FA_DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
@@ -236,6 +237,8 @@ class Converter:
         s = re.sub(r'\\vspace\{[^}]*\}', '', s)
         s = re.sub(r'\\(semifont|lightfont|headfont|mediumfont|small|normalsize|large|Large|scriptsize|footnotesize)(?![A-Za-z])', '', s)
 
+        s = replace_cmd(s, 'slidetag', 2, lambda k, note: '\n\nJZTAG%s %s\n\n' % (k.strip(), note))
+        s = replace_cmd(s, 'slidebadge', 1, lambda k: 'JZBADGE%s ' % k.strip())
         s = replace_cmd(s, 'sumnum', 2, lambda a, b: fa('%s-%s' % (a.strip(), b.strip())))
         s = replace_cmd(s, 'ref', 1, self.ref_text)
         s = replace_cmd(s, 'term', 2, lambda a, b: '\\textbf{%s} \\foreignlanguage{english}{(%s)}' % (a, b))
@@ -364,6 +367,11 @@ class Converter:
         h = re.sub(r'<p>JZPROOF:(\w+)</p>\s*(<p>JZBOXTITLE (.*?)</p>)?', proof, h, flags=re.S)
         h = h.replace('<p>JZKEY</p>', '<div class="keyformula"><div class="box-body">')
         h = h.replace('<p>JZCLOSE</p>', '</div></div>')
+
+        def badge(k):
+            return '<span class="slide-badge badge-%s">%s</span>' % (k, BADGES[k])
+        h = re.sub(r'<p>JZTAG([spj])\s*(.*?)</p>', lambda m: '<p class="slide-tag">%s %s</p>' % (badge(m.group(1)), m.group(2)), h, flags=re.S)
+        h = re.sub(r'JZBADGE([spj])\s*', lambda m: badge(m.group(1)) + ' ', h)
         h = re.sub(r'(<span class="proof-label">[^<]*</span> )\s*<p>', r'<p>\1', h)
 
         def gl(m):

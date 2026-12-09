@@ -392,3 +392,9 @@ main { min-width: 0; padding-block: 1.5rem 4rem; }
 .term-tip[hidden] { display: none; }
 .hero-hint { margin: .9rem 0 0; color: var(--hero-sub); font-size: .82rem; }
 .sum-dl { margin: 0 0 1.6rem; }
+.slide-tag { font-size: .88em; color: var(--muted); margin: 0 0 .6rem; }
+.slide-badge { display: inline-flex; align-items: center; gap: .35em; font-weight: 700; white-space: nowrap; }
+.slide-badge::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: currentColor; }
+.badge-s { color: var(--c-thm); }
+.badge-p { color: var(--c-ex); }
+.badge-j { color: var(--c-warn); }
