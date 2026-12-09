@@ -10,3 +10,4 @@ build/
 _part.tex
 site/
 web/node_modules/
+__pycache__/
