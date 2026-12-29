@@ -29,6 +29,9 @@ CHAPTERS = [
     ('ch-11', 'chapters/ch11-linear-maps.tex', 11),
     ('ch-12', 'chapters/ch12-change-of-basis.tex', 12),
     ('ch-13', 'chapters/ch13-determinant.tex', 13),
+    ('ch-14', 'chapters/ch14-eigen.tex', 14),
+    ('ch-15', 'chapters/ch15-diagonalization.tex', 15),
+    ('ch-16', 'chapters/ch16-symmetric.tex', 16),
     ('summary', 'chapters/summary.tex', 'a'),
     ('appendix', 'chapters/appendix.tex', 'b'),
 ]

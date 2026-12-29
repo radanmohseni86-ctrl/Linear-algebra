@@ -1,0 +1,258 @@
+\chapter{قطری‌سازی}
+\label{ch:diagonalization}
+
+کار با ماتریس قطری خیلی ساده است. در این فصل می‌بینیم چه وقت می‌شود با عوض کردن پایه، یک ماتریس را قطری کرد، و آخر سر به قضیه‌ی کیلی-همیلتون می‌رسیم. در این فصل $\F$ یعنی $\R$ یا $\C$ و ماتریس‌ها $n\times n$ هستند.
+
+\section{ماتریس‌های متشابه}
+
+\begin{definition}[تشابه و قطری‌شدنی]
+$A$ و $B$ \textbf{متشابه} \enterm{Similar} هستند اگر ماتریس وارون‌پذیر $Q$ باشد که $A=Q^{-1}BQ$. ماتریس $A$ را \term{قطری‌شدنی}{Diagonalizable} می‌نامیم اگر با یک ماتریس قطری $D$ متشابه باشد:
+\begin{keyformula}
+\[
+A=QDQ^{-1},\qquad D=Q^{-1}AQ .
+\]
+\end{keyformula}
+\end{definition}
+
+طبق قضیه‌ی \ref{thm:similarity}، $A$ و $Q^{-1}AQ$ یک تبدیل خطی را در دو پایه نشان می‌دهند: پایه‌ی استاندارد و پایه‌ی ستون‌های $Q$. مثلاً
+\[
+\begin{bmatrix}-12&15\\-10&13\end{bmatrix}=\begin{bmatrix}-2&3\\1&-1\end{bmatrix}\begin{bmatrix}3&0\\0&-2\end{bmatrix}\begin{bmatrix}-2&3\\1&-1\end{bmatrix}^{-1}.
+\]
+
+\begin{theorem}[ناورداهای تشابه]\label{thm:similar-invariants}
+اگر $A=Q^{-1}BQ$، آن‌گاه $A$ و $B$ این‌ها را یکسان دارند: چندجمله‌ای مشخصه (پس مقدارهای ویژه با همان تکرار)، دترمینان، رد \enterm{Trace} و رتبه. اگر وارون‌پذیر باشند، $A^{-1}$ و $B^{-1}$ هم متشابه‌اند.
+\end{theorem}
+\begin{proof}
+$\lambda I-A=Q^{-1}(\lambda I-B)Q$؛ پس طبق قضیه‌ی \ref{thm:det-product}،
+\[
+p_A(\lambda)=\det Q^{-1}\,p_B(\lambda)\,\det Q=p_B(\lambda).
+\]
+دترمینان و رد ضرایب $p$ هستند (قضیه‌ی \ref{thm:char-coeffs}). ضرب در ماتریس وارون‌پذیر رتبه را عوض نمی‌کند (قضیه‌ی \ref{thm:rank-inverse}). و $A^{-1}=(Q^{-1}BQ)^{-1}=Q^{-1}B^{-1}Q$.
+\end{proof}
+
+چون $A-\lambda I=Q^{-1}(B-\lambda I)Q$ هم هست، $\dim\Nul(A-\lambda I)=\dim\Nul(B-\lambda I)$. نتیجه‌ی دیگر: اگر $D=Q^{-1}AQ$ قطری باشد، مقدارهای ویژه‌ی $A$ درایه‌های قطر $D$ هستند.
+
+\begin{warning}
+\begin{itemize}
+  \item مقدارهای ویژه‌ی یکسان برای تشابه کافی نیست: $\begin{bmatrix}2&1\\0&2\end{bmatrix}$ و $2I$ متشابه نیستند، چون $Q^{-1}(2I)Q=2I$.
+  \item تشابه با هم‌ارزی سطری فرق دارد. عملیات سطری معمولاً مقدارهای ویژه را عوض می‌کند: با نصف کردن سطر دوم، $\operatorname{diag}(1,2)$ به $I$ تبدیل می‌شود.
+\end{itemize}
+\end{warning}
+
+\section{چندگانگی جبری و هندسی}
+
+\begin{definition}[چندگانگی]
+\term{چندگانگی جبری}{Algebraic Multiplicity} $\lambda$، $a_\lambda$، تعداد دفعاتی است که $\lambda$ ریشه‌ی $p_A$ است. \term{چندگانگی هندسی}{Geometric Multiplicity} $g_\lambda=\dim E_\lambda$ است، یعنی بیشترین تعداد بردار ویژه‌ی مستقل برای $\lambda$.
+\end{definition}
+
+\begin{example}
+برای $I_2$ و $B=\begin{bmatrix}1&1\\0&1\end{bmatrix}$، در هر دو $p(\lambda)=(\lambda-1)^2$ و $a_1=2$. اما در $I_2$، $E_1=\R^2$ و $g_1=2$؛ در $B$، $E_1=\Span\{\ve_1\}$ و $g_1=1$.
+\end{example}
+
+\begin{theorem}[هندسی $\le$ جبری]\label{thm:geo-le-alg}
+برای هر مقدار ویژه: $1\le g_\lambda\le a_\lambda$.
+\end{theorem}
+\begin{proof}
+$g_\lambda\ge1$ چون بردار ویژه وجود دارد. قرار دهید $g=g_\lambda$ و پایه‌ی $\vv_1,\dots,\vv_g$ از $E_\lambda$ را به پایه‌ی $\F^n$ گسترش دهید (قضیه‌ی \ref{thm:extend-basis}) و ستون‌های $P$ بگیرید. چون $A\vv_i=\lambda\vv_i$،
+\[
+P^{-1}AP=\begin{bmatrix}\lambda I_g&B\\0&C\end{bmatrix}.
+\]
+با بسط پی‌درپی $\det(tI-P^{-1}AP)$ روی $g$ ستون اول، $p_A(t)=(t-\lambda)^g\det(tI-C)$ (قضیه‌های \ref{thm:similar-invariants} و \ref{thm:cofactor}). پس $\lambda$ دست‌کم $g$ بار ریشه است.
+\end{proof}
+
+\section{قطری‌سازی}
+
+\begin{theorem}[محک قطری‌شدنی بودن]\label{thm:diag-criterion}
+$A$ قطری‌شدنی است اگر و تنها اگر $n$ بردار ویژه‌ی مستقل خطی داشته باشد.
+\end{theorem}
+\begin{proof}
+برای $Q=[\vq_1\,\cdots\,\vq_n]$ و $D=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$:
+\[
+AQ=[A\vq_1\,\cdots\,A\vq_n],\qquad QD=[\lambda_1\vq_1\,\cdots\,\lambda_n\vq_n].
+\]
+پس $AQ=QD$ یعنی هر $\vq_i$ (ناصفر) بردار ویژه‌ی $\lambda_i$ است. و $D=Q^{-1}AQ$ وقتی معنا دارد که $Q$ وارون‌پذیر باشد، یعنی ستون‌ها مستقل باشند.\footnote{در اسلاید «$\Lambda=Q^{-1}AQ\T$» نوشته شده بود؛ درستش $\Lambda=Q^{-1}AQ$ است.}
+\end{proof}
+
+ستون‌های $Q$ را \term{پایه‌ی ویژه}{Eigenbasis} $\F^n$ می‌نامیم.
+
+\begin{theorem}[استقلال بردارهای ویژه]\label{thm:distinct-indep}
+بردارهای ویژه‌ی متناظر با مقدارهای ویژه‌ی متمایز مستقل خطی‌اند.
+\end{theorem}
+\begin{proof}
+استقرا روی $k$. برای $k=1$ روشن است. فرض کنید $c_1\vv_1+\dots+c_k\vv_k=\zero$ و $A-\lambda_kI$ را اثر دهید:
+\[
+\sum_{i<k}c_i(\lambda_i-\lambda_k)\vv_i=\zero .
+\]
+طبق فرض استقرا $c_i(\lambda_i-\lambda_k)=0$؛ چون $\lambda_i\neq\lambda_k$، $c_i=0$ برای $i<k$. پس $c_k\vv_k=\zero$ و $c_k=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:distinct-diag}
+ماتریس $n\times n$ با $n$ مقدار ویژه‌ی متمایز قطری‌شدنی است.
+\end{corollary}
+
+عکس آن درست نیست: $I$ قطری است ولی فقط یک مقدار ویژه دارد.
+
+\begin{theorem}[شرط‌های هم‌ارز]\label{thm:diag-equiv}
+این‌ها هم‌ارزند:
+\begin{enumerate}
+  \item $A$ قطری‌شدنی است.
+  \item $\sum_\lambda g_\lambda=n$.
+  \item $\sum_\lambda a_\lambda=n$ (همه‌ی ریشه‌ها در $\F$) و برای هر $\lambda$: $g_\lambda=a_\lambda$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+اول: اجتماع پایه‌های $E_\lambda$ها مستقل است. اگر ترکیب خطی آن‌ها صفر شود، آن را $\vw_1+\dots+\vw_k=\zero$ با $\vw_j\in E_{\lambda_j}$ بنویسید. اگر بعضی $\vw_j$ها ناصفر بودند، بردارهای ویژه‌ی متمایزِ وابسته داشتیم (تناقض با قضیه‌ی \ref{thm:distinct-indep}). پس همه $\vw_j=\zero$ و ضرایب هر پایه صفرند. بنابراین $\sum g_\lambda\le n$.
+
+از (۱) به (۲): $n$ بردار ویژه‌ی مستقل داریم و در هر $E_\lambda$ حداکثر $g_\lambda$ تا از آن‌هاست؛ پس $n\le\sum g_\lambda\le n$.
+
+از (۲) به (۱): اجتماع پایه‌ها $n$ بردار ویژه‌ی مستقل است (قضیه‌ی \ref{thm:diag-criterion}).
+
+(۲)$\iff$(۳): همیشه $\sum g_\lambda\le\sum a_\lambda\le n$ (قضیه‌ی \ref{thm:geo-le-alg} و درجه‌ی $p_A$). $\sum g_\lambda=n$ اگر و تنها اگر هر دو نامساوی تساوی باشند.
+\end{proof}
+
+پس برای مقدارهای ویژه‌ی تکراری، قطری‌شدنی بودن به تعداد بردارهای ویژه‌ی مستقل بستگی دارد.
+
+\begin{note}[روش قطری‌سازی]
+\begin{enumerate}
+  \item مقدارهای ویژه را از $\det(\lambda I-A)=0$ پیدا کنید.
+  \item برای هر $\lambda$ یک پایه‌ی $E_\lambda$ بسازید. اگر جمع بُعدها کمتر از $n$ شد، $A$ قطری‌شدنی نیست.
+  \item بردارها را ستون‌های $Q$ و مقدارها را به \textbf{همان ترتیب} روی قطر $D$ بگذارید.
+\end{enumerate}
+\end{note}
+
+$Q$ یکتا نیست: می‌توان ترتیب را عوض کرد، ستون‌ها را در عدد ناصفر ضرب کرد یا پایه‌ی دیگری از $E_\lambda$ گرفت.
+
+\begin{example}
+آیا $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ قطری‌شدنی است؟
+\end{example}
+\begin{solution}
+مثلثی است؛ پس فقط $\lambda=0$ با $a_0=2$. اما $E_0=\Nul(N)=\Span\{\ve_1\}$ و $g_0=1$. قطری‌شدنی نیست.
+\end{solution}
+
+\begin{example}
+مقدارهای ویژه‌ی هر دو ماتریس زیر $-2,-2,-3$ هستند. کدام قطری‌شدنی است؟
+\[
+A=\begin{bmatrix}0&-6&-4\\5&-11&-6\\-6&9&4\end{bmatrix},\qquad B=\begin{bmatrix}4&8&-2\\-3&-6&1\\9&12&-5\end{bmatrix}
+\]
+\end{example}
+\begin{solution}
+برای $A$: $\rank(A+2I)=2$؛ پس $g_{-2}=1<a_{-2}=2$. فقط دو بردار ویژه‌ی مستقل $(0,2,-3)$ و $(2,-1,3)$ داریم و $A$ قطری‌شدنی \textbf{نیست}.
+
+برای $B$: $g_{-2}=2$ با بردارهای $(4,-3,0)$ و $(1,0,3)$، و برای $-3$ بردار $(2,-1,3)$:
+\[
+R=\begin{bmatrix}4&1&2\\-3&0&-1\\0&3&3\end{bmatrix},\qquad BR=R\operatorname{diag}(-2,-2,-3),\qquad \det R=3\neq0 .
+\]
+پس $B$ قطری‌شدنی است. ماتریس $\begin{bmatrix}5&3&2\\-3&-3&-1\\3&-3&3\end{bmatrix}$ هم همین کار را می‌کند.
+\end{solution}
+
+\begin{example}[مقدار ویژه‌ی مختلط]
+$A=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ (دوران $90$ درجه) را قطری کنید.
+\end{example}
+\begin{solution}
+$p(\lambda)=\lambda^2+1$؛ پس $\lambda=\pm i$ با بردارهای ویژه‌ی $(1,-i)$ و $(1,i)$:
+\[
+Q=\begin{bmatrix}1&1\\-i&i\end{bmatrix},\qquad Q^{-1}AQ=\begin{bmatrix}i&0\\0&-i\end{bmatrix}.
+\]
+روی $\R$ قطری‌شدنی نیست ولی روی $\C$ هست.\footnote{اسلاید ماتریس $Q$ را $B$ نامیده و گفته «ستون‌های $Q$ بردارهای ویژه‌ی $B$ هستند»؛ این روش برای رسیدن به فرم قطری است، نه برای هر دو ماتریس متشابه دلخواه.}
+\end{solution}
+
+\section{توان ماتریس}
+
+\begin{theorem}[توان ماتریس قطری‌شدنی]\label{thm:diag-power}
+اگر $A=QDQ^{-1}$، آن‌گاه برای هر $k\ge0$:
+\begin{keyformula}
+\[
+A^k=QD^kQ^{-1},\qquad D^k=\operatorname{diag}(\lambda_1^k,\dots,\lambda_n^k).
+\]
+\end{keyformula}
+\end{theorem}
+\begin{proof}
+استقرا: $A^{k+1}=(QD^kQ^{-1})(QDQ^{-1})=QD^{k+1}Q^{-1}$، چون $Q^{-1}Q=I$.
+\end{proof}
+
+\begin{example}
+$A^k$ را برای $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ بیابید.
+\end{example}
+\begin{solution}
+مقدارهای ویژه $3$ و $1$ با بردارهای $(1,1)$ و $(1,-1)$:
+\[
+A^k=\begin{bmatrix}1&1\\1&-1\end{bmatrix}\begin{bmatrix}3^k&0\\0&1\end{bmatrix}\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\frac12\begin{bmatrix}3^k+1&3^k-1\\3^k-1&3^k+1\end{bmatrix}.
+\]
+\end{solution}
+
+\section{قضیه‌ی کیلی-همیلتون}
+
+\begin{theorem}[کیلی-همیلتون]\label{thm:cayley-hamilton}
+هر ماتریس مربعی در چندجمله‌ای مشخصه‌ی خودش صدق می‌کند:
+\begin{keyformula}
+\[
+p_A(A)=A^n+c_{n-1}A^{n-1}+\dots+c_1A+c_0I=0 .
+\]
+\end{keyformula}
+\end{theorem}
+\begin{proof}
+قرار دهید $B(t)=\operatorname{adj}(tI-A)$. درایه‌هایش همسازه‌اند؛ پس $B(t)=\sum_{j=0}^{n-1}B_jt^j$ با ماتریس‌های ثابت $B_j$. برای هر $t$ که مقدار ویژه نباشد، قضیه‌ی \ref{thm:adj-inverse} می‌دهد
+\[
+B(t)\,(tI-A)=p_A(t)\,I .
+\]
+دو طرف چندجمله‌ای‌اند و در بی‌نهایت نقطه برابرند؛ پس ضریب‌هایشان برابرند. با $B_{-1}=B_n=0$ و $c_n=1$، ضریب $t^j$ می‌گوید $B_{j-1}-B_jA=c_jI$. دو طرف را از راست در $A^j$ ضرب و روی $j=0,\dots,n$ جمع کنید:
+\[
+p_A(A)=\sum_{j=0}^{n}c_jA^j=\sum_{j=0}^{n}\big(B_{j-1}A^j-B_jA^{j+1}\big)=0,
+\]
+چون جمله‌ها دوبه‌دو حذف می‌شوند.
+\end{proof}
+
+\begin{warning}
+«$p_A(A)=\det(AI-A)=0$» اثبات نیست: $p_A(A)$ یک ماتریس است، ولی $\det(\cdot)$ یک عدد.
+\end{warning}
+
+کاربردها:
+\begin{itemize}
+  \item هر توان بالای $A$ را می‌توان بر حسب $I,A,\dots,A^{n-1}$ نوشت، حتی وقتی $A$ قطری‌شدنی نیست.
+  \item اگر $A$ وارون‌پذیر باشد، $c_0\neq0$ و
+  \[
+  A^{-1}=-\frac1{c_0}\left(A^{n-1}+c_{n-1}A^{n-2}+\dots+c_1I\right).
+  \]
+\end{itemize}
+
+\begin{example}
+برای $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$، $A^{-1}$ و برای $B=\begin{bmatrix}1&1\\0&1\end{bmatrix}$، $B^k$ را بیابید.
+\end{example}
+\begin{solution}
+$p_A(\lambda)=\lambda^2-4\lambda+3$؛ پس $A^2-4A+3I=0$ و
+\[
+A^{-1}=\frac13(4I-A)=\frac13\begin{bmatrix}2&-1\\-1&2\end{bmatrix}.
+\]
+برای $B$: $p_B(\lambda)=(\lambda-1)^2$؛ پس $N=B-I$ در $N^2=0$ صدق می‌کند و با بسط دوجمله‌ای
+\[
+B^k=(I+N)^k=I+kN=\begin{bmatrix}1&k\\0&1\end{bmatrix}.
+\]
+\end{solution}
+
+\section{جمع‌بندی و تمرین}
+
+\begin{summary}
+\begin{itemize}
+  \item متشابه‌ها $p_A$، مقدارهای ویژه، دترمینان، رد و رتبه‌ی یکسان دارند.
+  \item $1\le g_\lambda\le a_\lambda$.
+  \item قطری‌شدنی $\iff$ $n$ بردار ویژه‌ی مستقل $\iff$ $g_\lambda=a_\lambda$ و همه‌ی ریشه‌ها در $\F$.
+  \item $n$ مقدار ویژه‌ی متمایز، پس قطری‌شدنی.
+  \item $A^k=QD^kQ^{-1}$؛ کیلی-همیلتون: $p_A(A)=0$.
+\end{itemize}
+\end{summary}
+
+\subsection*{تمرین‌ها}
+\begin{enumerate}
+  \item آیا $\begin{bmatrix}3&1\\0&2\end{bmatrix}$ قطری‌شدنی است؟ اگر بله، $Q$ و $D$ را بنویسید.
+  \item به ازای چه $k$ ماتریس $\begin{bmatrix}1&k\\0&1\end{bmatrix}$ قطری‌شدنی است؟
+  \item ثابت کنید اگر $A$ قطری‌شدنی و تنها مقدار ویژه‌اش $5$ باشد، $A=5I$.
+  \item برای $A=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ با کیلی-همیلتون $A^3$ را بر حسب $A$ و $I$ بنویسید.
+\end{enumerate}
+
+\subsection*{پاسخ‌های کوتاه}
+\begin{enumerate}
+  \item بله؛ $Q=\begin{bmatrix}1&-1\\0&1\end{bmatrix}$ و $D=\operatorname{diag}(3,2)$.
+  \item فقط $k=0$.
+  \item $D=5I$ و $A=Q(5I)Q^{-1}=5I$.
+  \item $A^2=5A+2I$؛ پس $A^3=5A^2+2A=27A+10I$.
+\end{enumerate}

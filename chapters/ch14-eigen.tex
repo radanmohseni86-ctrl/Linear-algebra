@@ -1,0 +1,237 @@
+\chapter{مقدار ویژه و بردار ویژه}
+\label{ch:eigen}
+
+بیشتر بردارها زیر تبدیل $\vx\mapsto A\vx$ هم طولشان عوض می‌شود و هم جهتشان. اما بعضی بردارها روی خط خودشان می‌مانند و فقط کشیده یا فشرده می‌شوند. همین بردارها رفتار $A$ را لو می‌دهند. در این فصل همه‌ی ماتریس‌ها \textbf{مربعی} $n\times n$ هستند.
+
+\section{مرور و انگیزه}
+
+ماتریس قطری هر محور را جداگانه می‌کشد؛ مثلاً $\begin{bmatrix}0.5&0\\0&2\end{bmatrix}$ محور اول را نصف و محور دوم را دو برابر می‌کند. هدف این فصل و فصل بعد این است که برای ماتریس‌های دیگر هم چنین «محورهایی» پیدا کنیم.
+
+\begin{definition}[ماتریس متعامد]
+ماتریس مربعی $Q$ را \term{ماتریس متعامد}{Orthogonal Matrix} می‌نامیم اگر ستون‌هایش یکامتعامد \enterm{Orthonormal} باشند؛ یعنی $Q\T Q=I$، یا معادلاً $Q^{-1}=Q\T$.
+\end{definition}
+
+ماتریس متعامد طول را عوض نمی‌کند: $\norm{Q\vx}^2=\vx\T Q\T Q\vx=\norm{\vx}^2$. دوران، بازتاب و ماتریس‌های جایگشت از این نوع‌اند.
+
+\begin{example}[انگیزه]
+برای $A=\begin{bmatrix}3&-2\\1&0\end{bmatrix}$ و $\vu=(-1,1)$، $\vv=(0,2)$ و $\vw=(2,1)$ داریم
+\[
+A\vu=\begin{bmatrix}-5\\-1\end{bmatrix},\qquad A\vv=\begin{bmatrix}-4\\0\end{bmatrix},\qquad A\vw=\begin{bmatrix}4\\2\end{bmatrix}=2\vw .
+\]
+جهت $\vu$ و $\vv$ عوض شده، اما $\vw$ روی خط خودش مانده و فقط دو برابر شده است.
+\begin{center}
+\begin{tikzpicture}[scale=0.62,>=Latex]
+  \draw[->, gray] (-5.6,0)--(5,0);
+  \draw[->, gray] (0,-1.6)--(0,2.8);
+  \draw[->, thick, primary] (0,0)--(-1,1) node[above left] {$\vu$};
+  \draw[->, thick, primary, dashed] (0,0)--(-5,-1) node[below] {$A\vu$};
+  \draw[->, thick, warncolor] (0,0)--(0,2) node[right] {$\vv$};
+  \draw[->, thick, warncolor, dashed] (0,0)--(-4,0) node[above] {$A\vv$};
+  \draw[->, very thick, excolor, dashed] (0,0)--(4,2) node[above] {$A\vw$};
+  \draw[->, very thick, excolor] (0,0)--(2,1) node[below right] {$\vw$};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\section{تعریف}
+
+\begin{definition}[بردار ویژه و مقدار ویژه]\label{def:eigen}
+بردار $\vv\neq\zero$ یک \term{بردار ویژه}{Eigenvector} برای $A$ است اگر برای یک اسکالر $\lambda$:
+\begin{keyformula}
+\[
+A\vv=\lambda\vv .
+\]
+\end{keyformula}
+$\lambda$ را \term{مقدار ویژه}{Eigenvalue} می‌نامیم و می‌گوییم $\vv$ بردار ویژه‌ی \textbf{متناظر} با $\lambda$ است.
+\end{definition}
+
+\begin{warning}
+بردار ویژه طبق تعریف صفر نیست (چون $A\zero=\lambda\zero$ برای هر $\lambda$ درست است و چیزی نمی‌گوید). اما مقدار ویژه می‌تواند صفر باشد.
+\end{warning}
+
+\begin{example}
+نشان دهید $7$ مقدار ویژه‌ی $B=\begin{bmatrix}1&6\\5&2\end{bmatrix}$ است و بردارهای ویژه‌اش را بیابید.
+\end{example}
+\begin{solution}
+باید $(B-7I)\vx=\zero$ جواب ناصفر داشته باشد:
+\[
+B-7I=\begin{bmatrix}-6&6\\5&-5\end{bmatrix}\ \Rightarrow\ x_1=x_2 .
+\]
+پس همه‌ی بردارهای $t(1,1)$ با $t\neq0$ بردار ویژه‌ی $\lambda=7$ هستند.
+\end{solution}
+
+\begin{definition}[فضای ویژه]
+$A\vv=\lambda\vv$ همان $(A-\lambda I)\vv=\zero$ است. فضای پوچ
+\[
+E_\lambda=\Nul(A-\lambda I)
+\]
+را \term{فضای ویژه‌ی}{Eigenspace} $\lambda$ می‌نامیم.
+\end{definition}
+
+$E_\lambda$ یک زیرفضاست (قضیه‌ی \ref{thm:null-subspace}) و شامل بردار صفر و همه‌ی بردارهای ویژه‌ی $\lambda$ است. یک پایه‌ی آن از بردارهای ویژه‌ی مستقل ساخته می‌شود.\footnote{در اسلاید نوشته شده «بردار ویژه پایه‌ی فضای ویژه است». دقیق‌تر: یک پایه‌ی $E_\lambda$ از بردارهای ویژه تشکیل می‌شود و ممکن است بیش از یک بردار لازم باشد.}
+
+\section{چندجمله‌ای مشخصه}
+
+\begin{theorem}[پیدا کردن مقدارهای ویژه]\label{thm:char-eq}
+$\lambda$ مقدار ویژه‌ی $A$ است اگر و تنها اگر $\det(\lambda I-A)=0$.
+\end{theorem}
+\begin{proof}
+$\lambda$ مقدار ویژه است $\iff$ $(A-\lambda I)\vv=\zero$ جواب $\vv\neq\zero$ دارد $\iff$ $A-\lambda I$ منفرد \enterm{Singular} است (قضیه‌ی \ref{thm:imt}) $\iff$ $\det(A-\lambda I)=0$ (قضیه‌ی \ref{thm:det-invertible}). و $\det(\lambda I-A)=(-1)^n\det(A-\lambda I)$.\footnote{در اسلاید «$A\vv-\lambda\vv I=0$» نوشته شده بود؛ درستش $A\vv-\lambda I\vv=\zero$ است.}
+\end{proof}
+
+\begin{definition}[چندجمله‌ای مشخصه و طیف]
+$p_A(\lambda)=\det(\lambda I-A)$ را \term{چندجمله‌ای مشخصه}{Characteristic Polynomial} و $p_A(\lambda)=0$ را \term{معادله‌ی مشخصه}{Characteristic Equation} می‌نامیم. مجموعه‌ی مقدارهای ویژه، $\sigma(A)$، \term{طیف}{Spectrum} ماتریس است.
+\end{definition}
+
+به جای $\det(A-\lambda I)$ از $\det(\lambda I-A)$ استفاده می‌کنیم تا ضریب $\lambda^n$ همیشه $1$ باشد.
+
+\begin{note}[روش کار]
+\begin{enumerate}
+  \item مقدارهای ویژه: ریشه‌های $\det(\lambda I-A)=0$.
+  \item برای هر $\lambda$: جواب‌های ناصفر $(\lambda I-A)\vx=\zero$ (پایه‌ی $E_\lambda$).
+\end{enumerate}
+\end{note}
+برای بررسی جواب کافی است ببینیم $A\vx=\lambda\vx$.
+
+\begin{example}
+مقدارهای ویژه، فضاهای ویژه و طیف $A=\begin{bmatrix}3&-2\\1&0\end{bmatrix}$ را بیابید.
+\end{example}
+\begin{solution}
+$p_A(\lambda)=(\lambda-3)\lambda+2=\lambda^2-3\lambda+2=(\lambda-1)(\lambda-2)$؛ پس $\sigma(A)=\{1,2\}$. از $(A-I)\vx=\zero$ داریم $x_1=x_2$ و از $(A-2I)\vx=\zero$ داریم $x_1=2x_2$:
+\[
+E_1=\Span\{(1,1)\},\qquad E_2=\Span\{(2,1)\}.
+\]
+اگر دو بردار ویژه را ستون‌های $Q$ و مقدارها را روی قطر $\Lambda$ بگذاریم:
+\[
+AQ=Q\Lambda:\qquad \begin{bmatrix}3&-2\\1&0\end{bmatrix}\begin{bmatrix}1&2\\1&1\end{bmatrix}=\begin{bmatrix}1&2\\1&1\end{bmatrix}\begin{bmatrix}1&0\\0&2\end{bmatrix}.
+\]
+\end{solution}
+
+\section{ضرایب، جمع و ضرب مقدارهای ویژه}
+
+\begin{theorem}[شکل چندجمله‌ای مشخصه]\label{thm:char-coeffs}
+\[
+p_A(\lambda)=\lambda^n+c_{n-1}\lambda^{n-1}+\dots+c_1\lambda+c_0,
+\]
+که $c_{n-1}=-\tr(A)$ و $c_0=(-1)^n\det A$.
+\end{theorem}
+\begin{proof}
+در فرمول جایگشتی $\det(\lambda I-A)$، جایگشت همانی جمله‌ی $\prod_{i}(\lambda-a_{ii})$ را می‌دهد. هر جایگشت دیگر دست‌کم دو عدد را جابه‌جا می‌کند؛ پس دست‌کم دو درایه‌ی غیرقطری (بدون $\lambda$) دارد و درجه‌اش حداکثر $n-2$ است. بنابراین $\lambda^n$ و $\lambda^{n-1}$ فقط از $\prod_i(\lambda-a_{ii})$ می‌آیند: ضریب‌ها $1$ و $-\sum a_{ii}$ هستند. برای جمله‌ی ثابت: $c_0=p_A(0)=\det(-A)=(-1)^n\det A$.
+\end{proof}
+
+طبق قضیه‌ی اساسی جبر، $p_A$ روی $\C$ (بخش \ref{sec:complex}) کاملاً تجزیه می‌شود:
+\[
+p_A(\lambda)=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n).
+\]
+پس هر ماتریس $n\times n$ با احتساب تکرار دقیقاً $n$ مقدار ویژه دارد، ولی ممکن است بعضی از آن‌ها مختلط باشند، حتی وقتی $A$ حقیقی است.
+
+\begin{theorem}[جمع و ضرب مقدارهای ویژه]\label{thm:trace-det}
+\begin{keyformula}
+\[
+\lambda_1+\dots+\lambda_n=\tr(A),\qquad \lambda_1\lambda_2\cdots\lambda_n=\det A .
+\]
+\end{keyformula}
+\end{theorem}
+\begin{proof}
+در $\prod(\lambda-\lambda_i)$ ضریب $\lambda^{n-1}$ برابر $-\sum\lambda_i$ و جمله‌ی ثابت $(-1)^n\prod\lambda_i$ است. با قضیه‌ی \ref{thm:char-coeffs} مقایسه کنید.
+\end{proof}
+
+برای $2\times2$ یعنی $p_A(\lambda)=\lambda^2-\tr(A)\,\lambda+\det A$.
+
+\begin{theorem}[مقدار ویژه‌ی صفر]\label{thm:zero-eig}
+$0\in\sigma(A)$ اگر و تنها اگر $\det A=0$. پس $A$ وارون‌پذیر است اگر و تنها اگر $0$ مقدار ویژه‌ی آن نباشد.
+\end{theorem}
+\begin{proof}
+طبق قضیه‌ی \ref{thm:char-eq}، $0$ مقدار ویژه است $\iff$ $\det(-A)=0$ $\iff$ $\det A=0$. حکم دوم از قضیه‌ی \ref{thm:det-invertible}.
+\end{proof}
+
+\section{ویژگی‌ها}
+
+\begin{theorem}[توان، انتقال و وارون]\label{thm:eig-ops}
+اگر $A\vv=\lambda\vv$، آن‌گاه با همان $\vv$: $A^k\vv=\lambda^k\vv$ و $(A+cI)\vv=(\lambda+c)\vv$؛ و اگر $A$ وارون‌پذیر باشد، $A^{-1}\vv=\lambda^{-1}\vv$.
+\end{theorem}
+\begin{proof}
+$A^2\vv=A(\lambda\vv)=\lambda^2\vv$ و با استقرا $A^k\vv=\lambda^k\vv$. دومی روشن است. برای سومی، $\lambda\neq0$ (قضیه‌ی \ref{thm:zero-eig}) و از $\vv=A^{-1}A\vv=\lambda A^{-1}\vv$ نتیجه می‌شود.
+\end{proof}
+
+\begin{theorem}[ماتریس مثلثی]\label{thm:eig-triangular}
+مقدارهای ویژه‌ی ماتریس مثلثی (و قطری) درایه‌های قطر اصلی آن‌اند.
+\end{theorem}
+\begin{proof}
+$\lambda I-A$ هم مثلثی است؛ پس $\det(\lambda I-A)=\prod_i(\lambda-a_{ii})$.
+\end{proof}
+
+\begin{theorem}[بردارهای ویژه‌ی ماتریس مثلثی]\label{thm:eigvec-triangular}
+اگر $A$ بالامثلثی (پایین‌مثلثی) با قطر \textbf{متمایز} باشد، ماتریس $Q$ در $AQ=Q\Lambda$ را می‌توان وارون‌پذیر و بالامثلثی (پایین‌مثلثی) گرفت. برای ماتریس قطری، $\ve_i$ها بردار ویژه‌اند.\footnote{اسلاید شرط متمایز بودن قطر را نگفته است. بدون آن ممکن است $Q$ وارون‌پذیر وجود نداشته باشد؛ مثال: $\begin{bmatrix}1&1\\0&1\end{bmatrix}$.}
+\end{theorem}
+\begin{proof}
+حالت قطری: $A\ve_i=a_{ii}\ve_i$. حالت بالامثلثی: برای ستون $k$ام بردار $\vv_k=(\vx,1,0,\dots,0)$ با $\vx\in\F^{k-1}$ را بگیرید. بلوک $k\times k$ بالای سمت چپ $A$ را $\begin{bmatrix}T&\vb\\0&a_{kk}\end{bmatrix}$ بنویسید. چون سطرهای پایین‌تر روی $k$ مؤلفه‌ی اول صفرند، $(A-a_{kk}I)\vv_k=\zero$ همان $(T-a_{kk}I)\vx=-\vb$ است. $T-a_{kk}I$ مثلثی با قطر ناصفر است؛ پس وارون‌پذیر است (قضیه‌ی \ref{thm:triangular-inv}) و $\vx$ پیدا می‌شود. ماتریس $Q=[\vv_1\,\cdots\,\vv_n]$ بالامثلثی با قطر ۱ است؛ پس وارون‌پذیر است. حالت پایین‌مثلثی مشابه است.
+\end{proof}
+
+\begin{theorem}[ماتریس‌های خاص]\label{thm:eig-special}
+\begin{enumerate}
+  \item تصویر ($P^2=P$): مقدارهای ویژه فقط $0$ و $1$ هستند. اگر $\rank(P)=r$، آن‌گاه $\dim E_1=r$ و $\dim E_0=n-r$.
+  \item بازتاب ($R^2=I$): مقدارهای ویژه فقط $1$ و $-1$ هستند.
+  \item متعامد (از جمله جایگشت): هر مقدار ویژه $\abs{\lambda}=1$ دارد؛ پس مقدارهای ویژه‌ی \textbf{حقیقی} فقط $\pm1$ هستند.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(۱) از $P\vv=\lambda\vv$ داریم $\lambda\vv=P^2\vv=\lambda^2\vv$؛ پس $\lambda\in\{0,1\}$. $E_0=\Nul(P)$ بُعد $n-r$ دارد. و $E_1=\Col(P)$: اگر $\vy=P\vx$ آن‌گاه $P\vy=P^2\vx=\vy$، و اگر $P\vv=\vv$ آن‌گاه $\vv\in\Col(P)$. (۲) $\vv=R^2\vv=\lambda^2\vv$؛ پس $\lambda^2=1$. (۳) $Q$ طول را حفظ می‌کند (برای بردار مختلط هم $(Q\vv)^*(Q\vv)=\vv^*Q\T Q\vv=\vv^*\vv$)؛ پس $\abs{\lambda}\norm{\vv}=\norm{\vv}$.
+\end{proof}
+
+در ماتریس جایگشت، بردار $(1,\dots,1)$ همیشه بردار ویژه‌ی $\lambda=1$ است؛ اما $-1$ همیشه مقدار ویژه نیست.\footnote{اسلاید برای ماتریس جایگشت «$1,-1$» نوشته است؛ مثلاً جایگشت دوری $3\times3$ مقدار ویژه‌ی $-1$ ندارد.}
+
+\begin{theorem}[مقدارهای ویژه‌ی $AB$ و $BA$]\label{thm:eig-AB-BA}
+برای $A_{m\times n}$ و $B_{n\times m}$، ماتریس‌های $AB$ و $BA$ مقدارهای ویژه‌ی \textbf{ناصفر} یکسان دارند.
+\end{theorem}
+\begin{proof}
+فرض کنید $AB\vv=\lambda\vv$ با $\vv\neq\zero$ و $\lambda\neq0$. قرار دهید $\vw=B\vv$. اگر $\vw=\zero$ بود، $\lambda\vv=AB\vv=\zero$ می‌شد؛ پس $\vw\neq\zero$. حالا $BA\vw=B(AB\vv)=\lambda B\vv=\lambda\vw$. برعکس هم با جابه‌جا کردن $A$ و $B$.
+\end{proof}
+
+\section{مثال‌ها}
+
+\begin{example}
+مقدارهای ویژه (با تعداد تکرار) و بردارهای ویژه را بیابید:
+\begin{enumerate}
+  \item $A=\begin{bmatrix}1&0&0\\0&0&0\\0&0&1\end{bmatrix}$
+  \item ماتریس $6\times6$ با $p(\lambda)=\lambda^6-4\lambda^5-12\lambda^4$ (فقط مقدارها)
+  \item $C=\begin{bmatrix}2&1\\-1&0\end{bmatrix}$
+  \item $D=\begin{bmatrix}-2&1\\-2&0\end{bmatrix}$
+\end{enumerate}
+\end{example}
+\begin{solution}
+\begin{enumerate}
+  \item قطری است: $\lambda=1$ دو بار با $E_1=\Span\{\ve_1,\ve_3\}$ و $\lambda=0$ یک بار با $E_0=\Span\{\ve_2\}$.
+  \item $p(\lambda)=\lambda^4(\lambda-6)(\lambda+2)$: مقدار $0$ چهار بار، $6$ و $-2$ هر کدام یک بار.
+  \item $p(\lambda)=(\lambda-1)^2$: مقدار $1$ دو بار، ولی فقط $E_1=\Span\{(1,-1)\}$.
+  \item $p(\lambda)=\lambda^2+2\lambda+2$: ریشه‌ها $-1\pm i$. بردارهای ویژه $(1,1+i)$ برای $-1+i$ و $(1,1-i)$ برای $-1-i$. ماتریس حقیقی مقدار ویژه‌ی مختلط دارد.
+\end{enumerate}
+\end{solution}
+
+\section{جمع‌بندی و تمرین}
+
+\begin{summary}
+\begin{itemize}
+  \item $A\vv=\lambda\vv$ با $\vv\neq\zero$؛ $E_\lambda=\Nul(A-\lambda I)$.
+  \item مقدارهای ویژه ریشه‌های $p_A(\lambda)=\det(\lambda I-A)$ هستند.
+  \item $\sum\lambda_i=\tr(A)$ و $\prod\lambda_i=\det A$؛ $A$ وارون‌پذیر $\iff$ $0\notin\sigma(A)$.
+  \item مثلثی: مقدارها روی قطرند. تصویر: $0,1$. بازتاب: $\pm1$. متعامد: $\abs{\lambda}=1$.
+  \item $AB$ و $BA$ مقدارهای ویژه‌ی ناصفر یکسان دارند.
+\end{itemize}
+\end{summary}
+
+\subsection*{تمرین‌ها}
+\begin{enumerate}
+  \item مقدارها و بردارهای ویژه‌ی $\begin{bmatrix}4&1\\2&3\end{bmatrix}$ را بیابید.
+  \item ماتریس $3\times3$ دو مقدار ویژه‌ی $2$ و $3$ دارد و $\tr(A)=8$. $\det A$ را بیابید.
+  \item اگر $\sigma(A)=\{1,2,4\}$ و $A$ از مرتبه‌ی ۳ باشد، $\det(A^2+I)$ را بیابید.
+  \item ثابت کنید $A$ و $A\T$ مقدارهای ویژه‌ی یکسان دارند.
+\end{enumerate}
+
+\subsection*{پاسخ‌های کوتاه}
+\begin{enumerate}
+  \item $\lambda=5$ با $(1,1)$ و $\lambda=2$ با $(1,-2)$.
+  \item مقدار سوم $8-5=3$؛ پس $\det A=2\cdot3\cdot3=18$.
+  \item مقدارهای ویژه‌ی $A^2+I$ برابر $2,5,17$ هستند؛ پس $170$.
+  \item $\det(\lambda I-A\T)=\det\big((\lambda I-A)\T\big)=\det(\lambda I-A)$.
+\end{enumerate}

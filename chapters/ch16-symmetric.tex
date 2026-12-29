@@ -1,0 +1,329 @@
+\chapter{ماتریس متقارن و فرم درجه‌دوم}
+\label{ch:symmetric}
+
+ماتریس‌های متقارن بهترین ماتریس‌ها هستند: مقدارهای ویژه‌شان حقیقی است و همیشه با یک پایه‌ی یکامتعامد قطری می‌شوند. از همین، فرم‌های درجه‌دوم و ماتریس‌های معین مثبت را می‌شناسیم. در این فصل ماتریس‌ها حقیقی‌اند، مگر خلافش گفته شود.
+
+\section{ماتریس متقارن}
+
+\begin{definition}[ماتریس متقارن]
+$A$ \term{متقارن}{Symmetric} است اگر $A\T=A$. چنین ماتریسی مربعی است و درایه‌های دو طرف قطر آن جفت‌جفت برابرند.
+\end{definition}
+
+مثلاً $\begin{bmatrix}1&0\\0&-3\end{bmatrix}$ و $\begin{bmatrix}a&b&c\\b&d&e\\c&e&f\end{bmatrix}$ متقارن‌اند و $\begin{bmatrix}1&-3\\3&0\end{bmatrix}$ نیست.
+
+\begin{theorem}[مقدارهای ویژه‌ی حقیقی]\label{thm:sym-real}
+همه‌ی مقدارهای ویژه‌ی ماتریس متقارن حقیقی، حقیقی‌اند.
+\end{theorem}
+\begin{proof}
+فرض کنید $A\vv=\lambda\vv$ با $\vv\in\C^n$ ناصفر و $\vv^*=\conj{\vv}\T$. عدد $\vv^*A\vv$ حقیقی است، چون $\conj{\vv^*A\vv}=(\vv^*A\vv)^*=\vv^*A^*\vv=\vv^*A\vv$. از طرفی $\vv^*A\vv=\lambda\,\vv^*\vv$ و $\vv^*\vv=\sum\abs{v_i}^2>0$. پس $\lambda$ حقیقی است.
+\end{proof}
+
+\begin{theorem}[تعامد بردارهای ویژه]\label{thm:sym-orth}
+در ماتریس متقارن، بردارهای ویژه‌ی متناظر با مقدارهای ویژه‌ی متمایز بر هم عمودند.
+\end{theorem}
+\begin{proof}
+اگر $A\vu=\lambda\vu$ و $A\vw=\mu\vw$، آن‌گاه
+\[
+\lambda\,\vu\T\vw=(A\vu)\T\vw=\vu\T A\vw=\mu\,\vu\T\vw .
+\]
+پس $(\lambda-\mu)\,\vu\T\vw=0$ و چون $\lambda\neq\mu$، $\vu\T\vw=0$.
+\end{proof}
+
+\begin{definition}[قطری‌شدنی متعامد]
+$A$ \term{قطری‌شدنی متعامد}{Orthogonally Diagonalizable} است اگر ماتریس متعامد $Q$ و قطری $\Lambda$ باشند که
+\begin{keyformula}
+\[
+A=Q\Lambda Q\T .
+\]
+\end{keyformula}
+یعنی $A$ یک پایه‌ی \textbf{یکامتعامد} از بردارهای ویژه دارد.\footnote{اسلاید فقط «بردارهای ویژه متعامد باشند» گفته است؛ لازم است $n$ تا باشند و پایه بسازند.}
+\end{definition}
+
+\begin{theorem}[قضیه‌ی طیفی]\label{thm:spectral}
+ماتریس حقیقی $A$ قطری‌شدنی متعامد است اگر و تنها اگر متقارن باشد.
+\end{theorem}
+\begin{proof}
+اگر $A=Q\Lambda Q\T$، آن‌گاه $A\T=Q\Lambda\T Q\T=A$.
+
+برعکس، استقرا روی $n$. برای $n=1$ روشن است. $A$ مقدار ویژه‌ی حقیقی $\lambda$ دارد (قضیه‌ی \ref{thm:sym-real})؛ بردار ویژه‌ی یکه‌ی $\vq_1$ را بگیرید و آن را با گرام-اشمیت به پایه‌ی یکامتعامد $\R^n$ گسترش دهید (قضیه‌های \ref{thm:extend-basis} و \ref{thm:gram-schmidt}). $Q_1$ ماتریس این پایه است. $Q_1\T AQ_1$ متقارن است و ستون اولش $Q_1\T A\vq_1=\lambda Q_1\T\vq_1=\lambda\ve_1$. از تقارن، سطر اول هم همین است:
+\[
+Q_1\T AQ_1=\begin{bmatrix}\lambda&0\\0&A'\end{bmatrix},\qquad (A')\T=A' .
+\]
+طبق فرض استقرا $A'=Q'\Lambda'(Q')\T$. حالا $Q=Q_1\begin{bmatrix}1&0\\0&Q'\end{bmatrix}$ متعامد است و $Q\T AQ=\operatorname{diag}(\lambda,\Lambda')$.
+\end{proof}
+
+\begin{corollary}\label{cor:sym-mult}
+برای ماتریس متقارن حقیقی، برای هر $\lambda$: $g_\lambda=a_\lambda$.
+\end{corollary}
+\begin{proof}
+قطری‌شدنی است؛ قضیه‌ی \ref{thm:diag-equiv}.
+\end{proof}
+
+\begin{example}
+$A=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}$ را قطری متعامد کنید.
+\end{example}
+\begin{solution}
+$A=I+J$ که $J$ ماتریس تمام‌یک است؛ مقدارها $4$ (بردار $(1,1,1)$) و $1$ دو بار. $E_1$ صفحه‌ی $x+y+z=0$ است با پایه‌ی $(1,-1,0),(1,0,-1)$. این دو عمود نیستند؛ گرام-اشمیت می‌دهد $(1,-1,0)$ و $(1,1,-2)$. بعد از نرمال‌سازی:
+\[
+Q=\begin{bmatrix}\tfrac1{\sqrt3}&\tfrac1{\sqrt2}&\tfrac1{\sqrt6}\\[2pt]\tfrac1{\sqrt3}&-\tfrac1{\sqrt2}&\tfrac1{\sqrt6}\\[2pt]\tfrac1{\sqrt3}&0&-\tfrac2{\sqrt6}\end{bmatrix}
+\]
+و $\Lambda=\operatorname{diag}(4,1,1)$.
+\end{solution}
+
+\section{فرم درجه‌دوم}
+
+\term{فرم درجه‌دوم}{Quadratic Form} یک چندجمله‌ای همگن درجه‌ی دو است؛ مثلاً $7x_1x_2+3x_2x_4$ هست ولی $x_1-3x_1x_2$ نیست. ساده‌ترین مثال ناصفر $Q(x)=x^2$ است، و $\norm{\vx}^2$ هم یک فرم درجه‌دوم است.
+
+\begin{definition}[فرم درجه‌دوم]
+تابع $Q:V\to\R$ فرم درجه‌دوم است اگر یک فرم دوخطی $f$ باشد که $Q(\vx)=f(\vx,\vx)$. روی $\R^n$ با ماتریس \textbf{متقارن} $A$:
+\begin{keyformula}
+\[
+Q(\vx)=\vx\T A\vx=\sum_{i=1}^n\sum_{j=1}^n a_{ij}x_ix_j .
+\]
+\end{keyformula}
+$A$ را \textbf{ماتریس فرم} می‌نامیم.
+\end{definition}
+
+\begin{theorem}[ماتریس متقارن یکتا]\label{thm:qf-symmetric}
+برای هر ماتریس $M$، ماتریس $\frac12(M+M\T)$ متقارن است و همان فرم را می‌دهد. ماتریس متقارن هر فرم یکتاست.
+\end{theorem}
+\begin{proof}
+$\vx\T M\T\vx=(\vx\T M\vx)\T=\vx\T M\vx$ (عدد است)؛ پس $\vx\T\tfrac12(M+M\T)\vx=\vx\T M\vx$. برای متقارن $A$: $a_{ii}=Q(\ve_i)$ و $2a_{ij}=Q(\ve_i+\ve_j)-Q(\ve_i)-Q(\ve_j)$؛ پس $Q$ همه‌ی درایه‌ها را مشخص می‌کند.
+\end{proof}
+
+پس ضریب $x_i^2$ روی قطر می‌رود و ضریب $x_ix_j$ \textbf{نصف} می‌شود و در دو جای $(i,j)$ و $(j,i)$ می‌نشیند.
+
+\begin{example}
+$\operatorname{diag}(4,3)$ فرم $4x_1^2+3x_2^2$ را می‌دهد (بدون جمله‌ی ضربدری \enterm{Cross-Product Term}) و $\begin{bmatrix}3&-2\\-2&7\end{bmatrix}$ فرم $3x_1^2-4x_1x_2+7x_2^2$ را.
+\end{example}
+
+\begin{example}
+$Q(\vx)=5x_1^2+3x_2^2+2x_3^2-x_1x_2+8x_2x_3$ را به شکل $\vx\T A\vx$ بنویسید.
+\end{example}
+\begin{solution}
+\[
+A=\begin{bmatrix}5&-\frac12&0\\-\frac12&3&4\\0&4&2\end{bmatrix}.
+\]
+\end{solution}
+
+\subsection*{تغییر متغیر}
+
+\textbf{تغییر متغیر} \enterm{Change of Variable} یعنی $\vx=P\vy$ با $P$ وارون‌پذیر؛ $\vy=P^{-1}\vx$ مختصات $\vx$ نسبت به ستون‌های $P$ است. در این صورت
+\[
+\vx\T A\vx=\vy\T(P\T AP)\vy,
+\]
+پس ماتریس جدید فرم $P\T AP$ است.
+
+\begin{theorem}[محورهای اصلی]\label{thm:principal-axes}
+با تغییر متغیر متعامد $\vx=Q\vy$ که $A=Q\Lambda Q\T$، جمله‌های ضربدری حذف می‌شوند:
+\begin{keyformula}
+\[
+\vx\T A\vx=\vy\T\Lambda\vy=\lambda_1y_1^2+\dots+\lambda_ny_n^2 .
+\]
+\end{keyformula}
+\end{theorem}
+\begin{proof}
+$Q\T AQ=\Lambda$ (قضیه‌ی \ref{thm:spectral}).
+\end{proof}
+
+\begin{example}
+جمله‌ی ضربدری $x_1^2-8x_1x_2-5x_2^2$ را حذف کنید.
+\end{example}
+\begin{solution}
+$A=\begin{bmatrix}1&-4\\-4&-5\end{bmatrix}$ مقدارهای ویژه‌ی $3$ و $-7$ دارد با بردارهای $\frac1{\sqrt5}(2,-1)$ و $\frac1{\sqrt5}(1,2)$. با $\vx=Q\vy$ فرم برابر $3y_1^2-7y_2^2$ می‌شود.
+\end{solution}
+
+\section{دسته‌بندی}
+
+\begin{definition}[نوع‌ها]
+ماتریس متقارن $A$ (و فرم $Q(\vx)=\vx\T A\vx$) را می‌نامیم:
+\begin{itemize}
+  \item \term{معین مثبت}{Positive Definite} ($A\succ0$) اگر برای هر $\vx\neq\zero$: $\vx\T A\vx>0$؛
+  \item \term{نیمه‌معین مثبت}{Positive Semidefinite} ($A\succeq0$) اگر برای هر $\vx$: $\vx\T A\vx\ge0$؛
+  \item \term{معین منفی}{Negative Definite} ($A\prec0$) اگر برای هر $\vx\neq\zero$: $\vx\T A\vx<0$؛
+  \item \term{نیمه‌معین منفی}{Negative Semidefinite} ($A\preceq0$) اگر برای هر $\vx$: $\vx\T A\vx\le0$؛
+  \item \term{نامعین}{Indefinite} اگر هم مقدار مثبت بگیرد هم منفی.\footnote{در اسلاید «برای همه‌ی بردارهای ناصفر $A\in\R^n$» نوشته شده؛ منظور بردار $\vx\in\R^n$ است.}
+\end{itemize}
+\end{definition}
+
+نمودار $z=Q(x_1,x_2)$ برای چند نمونه:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+فرم & نوع & شکل \\
+\hline
+$3x_1^2+7x_2^2$ & معین مثبت & کاسه رو به بالا \\
+\hline
+$3x_1^2$ & نیمه‌معین مثبت & ناودان \\
+\hline
+$3x_1^2-7x_2^2$ & نامعین & زین اسب \\
+\hline
+$-3x_1^2-7x_2^2$ & معین منفی & کاسه رو به پایین \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{intuition}
+$\vx\T A\vx=\vx\cdot(A\vx)$؛ پس زاویه‌ی $\theta$ بین $\vx$ و $A\vx$ (وقتی $A\vx\neq\zero$) از $\cos\theta=\dfrac{\vx\cdot A\vx}{\norm{\vx}\,\norm{A\vx}}$ به دست می‌آید. معین مثبت یعنی $A$ هیچ بردار ناصفری را $90$ درجه یا بیشتر نمی‌چرخاند.
+\end{intuition}
+
+\begin{theorem}[دسته‌بندی با مقدارهای ویژه]\label{thm:qf-eigen}
+فرم $\vx\T A\vx$:
+\begin{itemize}
+  \item معین مثبت است $\iff$ همه‌ی $\lambda_i>0$؛ معین منفی $\iff$ همه‌ی $\lambda_i<0$؛
+  \item نیمه‌معین مثبت $\iff$ همه‌ی $\lambda_i\ge0$؛ نیمه‌معین منفی $\iff$ همه‌ی $\lambda_i\le0$؛
+  \item نامعین $\iff$ هم مقدار ویژه‌ی مثبت دارد هم منفی.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+با $\vy=Q\T\vx$ داریم $Q(\vx)=\sum\lambda_iy_i^2$ (قضیه‌ی \ref{thm:principal-axes}) و $\vy\neq\zero\iff\vx\neq\zero$. با $\vy=\ve_i$ مقدار $\lambda_i$ به دست می‌آید؛ پس هر کدام از شرط‌ها هم لازم و هم کافی است.
+\end{proof}
+
+\begin{theorem}[هم‌ارزی‌های معین مثبت]\label{thm:pd-equiv}
+برای $A$ متقارن این‌ها هم‌ارزند:
+\begin{enumerate}
+  \item $A$ معین مثبت است.
+  \item همه‌ی مقدارهای ویژه‌ی $A$ مثبت‌اند.
+  \item $A=Q\Lambda Q\T$ با $Q$ متعامد و قطر $\Lambda$ مثبت.
+  \item $A=B\T B$ برای یک $B$ وارون‌پذیر.
+\end{enumerate}
+برای \textbf{نیمه‌معین مثبت}: «مثبت» را «نامنفی» بخوانید و شرط وارون‌پذیری $B$ را بردارید.
+\end{theorem}
+\begin{proof}
+(۱)$\iff$(۲) از قضیه‌ی \ref{thm:qf-eigen}. از (۲) به (۳): قضیه‌ی \ref{thm:spectral}. از (۳) به (۴): $B=\Lambda^{1/2}Q\T$ وارون‌پذیر است و $B\T B=A$. از (۴) به (۱): $\vx\T B\T B\vx=\norm{B\vx}^2>0$ برای $\vx\neq\zero$. حالت نیمه‌معین همین است با $\ge$.
+\end{proof}
+
+برای ماتریس مختلط خودالحاق \enterm{Self-Adjoint} ($A^*=A$) همین‌ها با $B^*$ و ماتریس یکانی \enterm{Unitary} $U$ درست‌اند.
+
+\section{آزمون‌های معین مثبت بودن}
+
+پنج راه: (۱) تعریف، $\vx\T A\vx>0$؛ (۲) $A=S\T S$ با ستون‌های مستقل؛ (۳) مقدارهای ویژه‌ی مثبت؛ (۴) کهادهای پیشروی مثبت؛ (۵) محورهای مثبت.
+
+\begin{theorem}[آزمون $S\T S$]\label{thm:sts-pd}
+برای $S_{m\times n}$، ماتریس $S\T S$ معین مثبت است اگر و تنها اگر ستون‌های $S$ مستقل باشند.
+\end{theorem}
+\begin{proof}
+$\vx\T S\T S\vx=\norm{S\vx}^2$ که برای $\vx\neq\zero$ همیشه مثبت است $\iff$ $\Nul(S)=\{\zero\}$.
+\end{proof}
+
+\textbf{کهاد پیشرو} \enterm{Leading Principal Minor} $\Delta_k$ دترمینان بلوک $k\times k$ بالای سمت چپ $A$ است.
+
+\begin{lemma}[تجزیه‌ی $LDL\T$]\label{lem:ldlt}
+اگر در حذف گاوسی $A$ متقارن، بدون جابه‌جایی سطر، محورهای $d_1,\dots,d_n$ همه ناصفر باشند، $A=LDL\T$ با $L$ پایین‌مثلثی واحد و $D=\operatorname{diag}(d_i)$. همچنین $\Delta_k=d_1d_2\cdots d_k$.
+\end{lemma}
+\begin{proof}
+$A=LU$ و قطر $U$ همان محورهاست. $U=DM$ با $M$ بالامثلثی واحد. چون $A=A\T$، داریم $LDM=M\T DL\T$؛ پس
+\[
+L^{-1}M\T D=DM L^{-\mathsf T}.
+\]
+طرف چپ پایین‌مثلثی و طرف راست بالامثلثی است؛ پس هر دو قطری‌اند و برابر $D$. از $L^{-1}M\T D=D$ نتیجه می‌شود $M\T=L$. برای کهاد، چون $L$ پایین‌مثلثی است، بلوک $k$ام $A$ برابر حاصل‌ضرب بلوک‌های $k$ام $L$ و $U$ است.
+\end{proof}
+
+\begin{theorem}[سیلوستر و محورها]\label{thm:sylvester}
+برای $A$ متقارن این‌ها هم‌ارزند:
+\begin{enumerate}
+  \item $A$ معین مثبت است.
+  \item همه‌ی کهادهای پیشرو مثبت‌اند (\term{معیار سیلوستر}{Sylvester's Criterion}).
+  \item حذف گاوسی بدون جابه‌جایی، همه‌ی محورها را مثبت می‌دهد.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+از (۱) به (۲): برای $\vy\in\R^k$ ناصفر، $\vx=(\vy,\zero)$ می‌دهد $\vy\T A_k\vy=\vx\T A\vx>0$؛ پس بلوک $A_k$ معین مثبت است و دترمینانش، حاصل‌ضرب مقدارهای ویژه‌ی مثبت، مثبت است.
+
+از (۲) به (۳): استقرا. فرض کنید $k-1$ محور اول مثبت‌اند. عمل‌های حذف (افزودن مضرب یک سطر به سطر پایین‌تر) کهادهای پیشرو را عوض نمی‌کنند و بلوک $k$ام را بالامثلثی می‌کنند. پس $\Delta_k=d_1\cdots d_k$ و $d_k=\Delta_k/\Delta_{k-1}>0$ (با $\Delta_0=1$).
+
+از (۳) به (۱): طبق لم \ref{lem:ldlt}، با $\vy=L\T\vx\neq\zero$ داریم $\vx\T A\vx=\vy\T D\vy=\sum d_iy_i^2>0$.
+\end{proof}
+
+\begin{warning}
+فقط $\det A>0$ کافی نیست: $-I_2$ دترمینان $1$ دارد ولی معین منفی است. اگر $A$ معین مثبت باشد $\det A>0$، ولی عکسش درست نیست.
+\end{warning}
+
+\begin{example}
+معین مثبت بودن $A=\begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix}$ را با کهادها و محورها بررسی کنید.
+\end{example}
+\begin{solution}
+$\Delta_1=2$، $\Delta_2=3$، $\Delta_3=4$؛ محورها $2,\ \frac32,\ \frac43$. همه مثبت‌اند؛ پس معین مثبت است.
+\end{solution}
+
+\textbf{کهاد اصلی} \enterm{Principal Minor} دترمینان زیرماتریسی است که از حذف تعدادی سطر و \textbf{همان} ستون‌ها (یا هیچ‌کدام) به دست می‌آید. مثلاً در $3\times3$: سه درایه‌ی قطری، سه دترمینان $2\times2$ و خود $\det A$.
+
+\begin{theorem}[سیلوستر برای نیمه‌معین]\label{thm:sylvester-psd}
+$A$ متقارن نیمه‌معین مثبت است اگر و تنها اگر همه‌ی کهادهای اصلی آن نامنفی باشند.
+\end{theorem}
+\begin{proof}
+اگر $A\succeq0$، هر زیرماتریس اصلی (با همان استدلال قضیه‌ی قبل) نیمه‌معین مثبت است؛ پس دترمینانش $\ge0$.
+
+برعکس، برای $\varepsilon>0$ و هر بلوک پیشروی $A_k$، با خطی بودن دترمینان در ستون‌های $\va_j+\varepsilon\ve_j$ و بسط روی ستون‌های $\ve_j$:
+\[
+\det(A_k+\varepsilon I)=\sum_{S}\varepsilon^{\abs{S}}\,M_S,
+\]
+که $S$ روی زیرمجموعه‌های ستون‌ها می‌گردد و $M_S$ کهاد اصلی بعد از حذف سطر و ستون‌های $S$ است (کهاد تهی $1$). همه‌ی جمله‌ها نامنفی‌اند و جمله‌ی $\varepsilon^k$ مثبت است؛ پس طبق سیلوستر $A+\varepsilon I\succ0$. یعنی $\vx\T A\vx>-\varepsilon\norm{\vx}^2$ برای $\vx\neq\zero$. با $\varepsilon\to0$، $\vx\T A\vx\ge0$.
+\end{proof}
+
+\begin{warning}
+برای نیمه‌معین، کهادهای \textbf{پیشرو}ی نامنفی کافی نیست: $\begin{bmatrix}0&0\\0&-1\end{bmatrix}$.
+\end{warning}
+
+\begin{theorem}[علامت محورها و مقدارهای ویژه]\label{thm:pivot-signs}
+اگر حذف گاوسی ماتریس متقارن $A$ \textbf{بدون جابه‌جایی سطر} انجام شود و محورها ناصفر باشند، تعداد محورهای مثبت (منفی) برابر تعداد مقدارهای ویژه‌ی مثبت (منفی) است.\footnote{اسلاید این را بدون اثبات آورده و شرط «بدون جابه‌جایی» را نگفته است. با جابه‌جایی درست نیست: $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ بعد از جابه‌جایی محورهای $1,1$ دارد ولی مقدارهای ویژه‌اش $\pm1$ است.}
+\end{theorem}
+\begin{proof}
+برای ماتریس متقارن $M$، $p(M)$ را بیشترین بُعد زیرفضایی بگیرید که $\vx\T M\vx>0$ برای هر بردار ناصفرش. برای قطری $D$ با $k$ درایه‌ی مثبت، پوشش $\ve_i$های متناظر نشان می‌دهد $p(D)\ge k$. و هر زیرفضای با بُعد بیشتر از $k$، پوشش بقیه‌ی $\ve_i$ها (بُعد $n-k$) را در بردار ناصفری قطع می‌کند (قضیه‌ی \ref{thm:dim-formula}) که آن‌جا $\vx\T D\vx\le0$. پس $p(D)=k$. اگر $P$ وارون‌پذیر باشد، $p(P\T DP)=p(D)$، چون $\vx\mapsto P\vx$ زیرفضاها را با همان بُعد جابه‌جا می‌کند. حالا $A=Q\Lambda Q\T=LDL\T$ (لم \ref{lem:ldlt})؛ پس تعداد $\lambda_i>0$ برابر $p(A)$ و برابر تعداد $d_i>0$ است. برای منفی‌ها همین را برای $-A$ بنویسید.
+\end{proof}
+
+\section{ویژگی‌ها و ماتریس گرام}
+
+\begin{theorem}[ویژگی‌ها]\label{thm:pd-props}
+فرض کنید $A,B$ متقارن و (نیمه‌)معین مثبت و $c>0$.
+\begin{enumerate}
+  \item $A+B$، $cA$ و $A\T$ (نیمه‌)معین مثبت‌اند.
+  \item برای هر $P_{n\times m}$، $P\T AP$ نیمه‌معین مثبت است. اگر $A\succ0$: $P\T AP\succ0\iff\rank(P)=m$.
+  \item ماتریس معین (مثبت یا منفی) وارون‌پذیر است و اگر $A\succ0$، $A^{-1}\succ0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(۱) از $\vx\T(A+B)\vx=\vx\T A\vx+\vx\T B\vx$ و $\vx\T cA\vx=c\,\vx\T A\vx$؛ و $A\T=A$. (۲) $\vx\T P\T AP\vx=(P\vx)\T A(P\vx)\ge0$. اگر $A\succ0$، این عدد مثبت است $\iff$ $P\vx\neq\zero$؛ و $\Nul(P)=\{\zero\}\iff\rank(P)=m$. (۳) اگر $A\vx=\zero$ آن‌گاه $\vx\T A\vx=0$؛ پس $\vx=\zero$. مقدارهای ویژه‌ی $A^{-1}$ برابر $1/\lambda_i>0$ هستند (قضیه‌ی \ref{thm:eig-ops}).
+\end{proof}
+
+\begin{definition}[ماتریس گرام]
+برای $A_{m\times n}$، ماتریس $A\T A$ را \term{ماتریس گرام}{Gram Matrix} می‌نامیم.
+\end{definition}
+
+\begin{theorem}[ویژگی‌های ماتریس گرام]\label{thm:gram}
+$A\T A$ متقارن و نیمه‌معین مثبت است؛ مقدارهای ویژه‌اش حقیقی و نامنفی‌اند؛ پایه‌ی یکامتعامدی از بردارهای ویژه دارد؛ و معین مثبت است $\iff$ $\rank(A)=n$.
+\end{theorem}
+\begin{proof}
+$(A\T A)\T=A\T A$ و $\vx\T A\T A\vx=\norm{A\vx}^2\ge0$. بقیه از قضیه‌های \ref{thm:pd-equiv}، \ref{thm:spectral} و \ref{thm:sts-pd}.
+\end{proof}
+
+همچنین $\rank(A\T A)=\rank(A)$ (لم \ref{lem:ATA-rank}).
+
+\section{جمع‌بندی و تمرین}
+
+\begin{summary}
+\begin{itemize}
+  \item متقارن: مقدارهای ویژه حقیقی، بردارهای ویژه‌ی متمایز عمود، $g_\lambda=a_\lambda$.
+  \item قضیه‌ی طیفی: متقارن $\iff$ $A=Q\Lambda Q\T$.
+  \item $\vx\T A\vx$ با $\vx=Q\vy$ به $\sum\lambda_iy_i^2$ تبدیل می‌شود.
+  \item معین مثبت $\iff$ $\lambda_i>0$ $\iff$ کهادهای پیشرو $>0$ $\iff$ محورها $>0\iff A=B\T B$ با $B$ وارون‌پذیر.
+  \item نیمه‌معین مثبت $\iff$ $\lambda_i\ge0$ $\iff$ همه‌ی کهادهای اصلی $\ge0$.
+  \item علامت محورها (بدون جابه‌جایی) همان علامت مقدارهای ویژه است.
+\end{itemize}
+\end{summary}
+
+\subsection*{تمرین‌ها}
+\begin{enumerate}
+  \item نوع $2x_1^2+2x_1x_2+2x_2^2$ را مشخص کنید.
+  \item به ازای چه $k$ ماتریس $\begin{bmatrix}1&k\\k&4\end{bmatrix}$ معین مثبت است؟ نیمه‌معین مثبت؟
+  \item $A=\begin{bmatrix}3&1\\1&3\end{bmatrix}$ را به شکل $Q\Lambda Q\T$ بنویسید.
+  \item ثابت کنید اگر $A$ معین مثبت باشد، درایه‌های قطرش مثبت‌اند.
+\end{enumerate}
+
+\subsection*{پاسخ‌های کوتاه}
+\begin{enumerate}
+  \item $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ با مقدارهای $1,3$؛ معین مثبت.
+  \item معین مثبت $\iff$ $\abs{k}<2$؛ نیمه‌معین $\iff$ $\abs{k}\le2$.
+  \item $Q=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$ و $\Lambda=\operatorname{diag}(4,2)$.
+  \item $a_{ii}=\ve_i\T A\ve_i>0$.
+\end{enumerate}

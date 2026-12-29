@@ -270,7 +270,7 @@ $1,x,\dots,x^n$ مستقل خطی‌اند.
 \begin{itemize}
   \item مستقل: $\sum\lambda_i\vv_i=\zero$ فقط جواب بدیهی دارد؛ یعنی هیچ برداری ترکیب خطی بقیه نیست.
   \item ستون‌های $A$ مستقل‌اند $\iff$ همه‌ی ستون‌ها محوری‌اند.
-  \item شامل $\zero$ یا بیش از $n$ بردار در $\R^n$ $\Rightarrow$ وابسته.
+  \item شامل $\zero$ یا بیش از $n$ بردار در $\R^n$ باشد، وابسته است.
   \item بردار وابسته را می‌شود بدون تغییر پوشش حذف کرد؛ نمایش بر حسب بردارهای مستقل یکتاست.
 \end{itemize}
 \end{summary}
@@ -442,7 +442,7 @@ $\Nul(A)\perp\Row(A)$ و $\Nul(A\T)\perp\Col(A)$.
   \item عملیات سطری $\Row$ و $\Nul$ را حفظ می‌کنند، اما $\Col$ را نه.
   \item پایه‌ها: سطرهای ناصفر فرم پلکانی ($\Row$)، ستون‌های محوری خودِ $A$ ($\Col$)، بردارهای جواب برداری-پارامتری ($\Nul$).
   \item $\rank(A)=\ColRank=\RowRank$ و $\rank(A)+\nullity(A)=n$؛ $\rank(AB)\le\min(\rank A,\rank B)$.
-  \item $A_{n\times n}$ وارون‌پذیر $\iff\rank A=n\iff\Nul(A)=\{\zero\}\iff\RREF(A)=I$.
+  \item $A_{n\times n}$ وارون‌پذیر $\iff$ $\rank A=n$ $\iff$ $\Nul(A)=\{\zero\}$ $\iff$ $\RREF(A)=I$.
   \item $\Nul(A)\perp\Row(A)$ و $\Nul(A\T)\perp\Col(A)$؛ بُعدها: $r,\ n-r,\ r,\ m-r$.
 \end{itemize}
 \end{summary}
@@ -726,7 +726,7 @@ $T$ یک‌به‌یک است اگر و تنها اگر $\Null(T)=\{\zero\}$ (ی
 \begin{itemize}
   \item $T$ خطی است اگر $T(\alpha\vx+\beta\vy)=\alpha T\vx+\beta T\vy$؛ $T(\zero)=\zero$ و $T$ با تصویر پایه یکتا تعیین می‌شود. ماتریس هر تبدیل $\R^n\to\R^m$ ستون‌هایش $T(\ve_j)$ است.
   \item دوران $R_\theta$، تصویر $P=\vu\vu\T$ ($P^2=P$) و بازتاب $2P-I$ ($R^2=I$) نمونه‌های اصلی در $\R^2$ هستند. انتقال خطی نیست.
-  \item $\Null(T)$ و $\Range(T)$ زیرفضا هستند؛ $T$ یک‌به‌یک است $\iff\Null(T)=\{\zero\}$.
+  \item $\Null(T)$ و $\Range(T)$ زیرفضا هستند؛ $T$ یک‌به‌یک است $\iff$ $\Null(T)=\{\zero\}$.
   \item $\dim V=\dim\Null(T)+\dim\Range(T)$؛ به فضای کوچک‌تر یک‌به‌یک نیست و به فضای بزرگ‌تر پوشا نیست.
   \item $T$ وارون‌پذیر $\iff$ یک‌به‌یک و پوشا؛ در بُعد برابر کافی است یکی را بررسی کنیم. دو فضای متناهی‌البُعد یکریختند $\iff$ هم‌بُعدند.
 \end{itemize}

@@ -277,12 +277,12 @@ $A$ وارون‌پذیر \enterm{Invertible} است اگر و تنها اگر $
 
 \begin{summary}[فهرست ویژگی‌ها]
 \begin{enumerate}
-  \item سطر یا ستون صفر $\Rightarrow\det A=0$ (خطی بودن)؛ دترمینان ماتریس صفر $0$ است.
-  \item دو سطر یا ستون برابر، یا یکی مضرب دیگری $\Rightarrow\det A=0$.
+  \item اگر سطر یا ستونی صفر باشد $\det A=0$ (خطی بودن)؛ دترمینان ماتریس صفر $0$ است.
+  \item اگر دو سطر یا ستون برابر، یا یکی مضرب دیگری باشد، $\det A=0$.
   \item جابه‌جایی دو سطر یا ستون علامت را عوض می‌کند؛ $\det I=1$.
   \item افزودن مضرب یک سطر به سطر دیگر دترمینان را عوض نمی‌کند؛ ضرب یک سطر در $k$ آن را $k$ برابر می‌کند و $\det(kA)=k^n\det A$.
   \item ماتریس مثلثی: $\det A=a_{11}a_{22}\cdots a_{nn}$ (در فرمول جایگشتی فقط جایگشت همانی جمله‌ی ناصفر می‌دهد). پس $\det I=1$.
-  \item سطرها (ستون‌ها) وابسته $\iff\det A=0$؛ و $\det A\T=\det A$.
+  \item سطرها (ستون‌ها) وابسته $\iff$ $\det A=0$؛ و $\det A\T=\det A$.
   \item برای ماتریس متعامد \enterm{Orthogonal Matrix} $Q$ ($Q\T Q=I$): $(\det Q)^2=1$ و $\abs{\det Q}=1$.\footnote{در اسلاید «$\abs{\det U}=I$» آمده بود؛ مقدار درست عدد ۱ است.}
 \end{enumerate}
 \end{summary}
@@ -335,10 +335,10 @@ A^{-1}=\frac{1}{\det A}\operatorname{adj}A,\qquad (A^{-1})_{ij}=\frac{C_{ji}}{\d
 \begin{summary}
 \begin{itemize}
   \item $\abs{\det A}$ ضریب تغییر حجم تبدیل $\vx\mapsto A\vx$ است؛ علامت آن جهت را نشان می‌دهد.
-  \item فرم متناوب: ورودی‌های برابر $\Rightarrow0$؛ معادلاً جابه‌جایی ورودی‌ها علامت را عوض می‌کند. روی ورودی‌های وابسته صفر است.
+  \item فرم متناوب: با ورودی‌های برابر صفر است؛ معادلاً جابه‌جایی ورودی‌ها علامت را عوض می‌کند. روی ورودی‌های وابسته صفر است.
   \item $\det A=\sum\operatorname{sign}(\sigma)A_{\sigma(1),1}\cdots A_{\sigma(n),n}$: تنها فرم $n$-خطی متناوب روی ستون‌ها با $\det I=1$.
   \item بسط همسازه‌ای روی هر سطر یا ستون؛ $\det A\T=\det A$؛ $\det(AB)=\det A\det B$.
-  \item $A$ وارون‌پذیر $\iff\det A\neq0$؛ کرامر: $x_j=\det A_j(\vb)/\det A$؛ $A^{-1}=\operatorname{adj}A/\det A$.
+  \item $A$ وارون‌پذیر $\iff$ $\det A\neq0$؛ کرامر: $x_j=\det A_j(\vb)/\det A$؛ $A^{-1}=\operatorname{adj}A/\det A$.
 \end{itemize}
 \end{summary}
 
